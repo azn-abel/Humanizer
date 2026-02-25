@@ -1,36 +1,50 @@
 namespace Humanizer;
 
 /// <summary>
-/// Class to hold a ByteSize and a measurement interval, for the purpose of calculating the rate of transfer
+/// Class to hold a ByteSize and a measurement interval, for the purpose of calculating the rate of transfer.
 /// </summary>
 /// <remarks>
-/// Create a ByteRate with given quantity of bytes across an interval
+/// Create a ByteRate with given quantity of bytes across an interval.
 /// </remarks>
-public class ByteRate(ByteSize size, TimeSpan interval)
+public class ByteRate
 {
     /// <summary>
-    /// Quantity of bytes
+    /// Initializes a new instance of the <see cref="ByteRate"/> class.
     /// </summary>
-    public ByteSize Size { get; } = size;
+    /// <param name="size">The quantity of bytes.</param>
+    /// <param name="interval">The interval that bytes were transferred in.</param>
+    public ByteRate(ByteSize size, TimeSpan interval)
+    {
+        Size = size;
+        Interval = interval;
+    }
 
     /// <summary>
-    /// Interval that bytes were transferred in
+    /// Quantity of bytes.
     /// </summary>
-    public TimeSpan Interval { get; } = interval;
+    public ByteSize Size { get; }
 
     /// <summary>
-    /// Calculate rate for the quantity of bytes and interval defined by this instance
+    /// Interval that bytes were transferred in.
     /// </summary>
-    /// <param name="timeUnit">Unit of time to calculate rate for (defaults is per second)</param>
+    public TimeSpan Interval { get; }
+
+    /// <summary>
+    /// Calculate rate for the quantity of bytes and interval defined by this instance.
+    /// </summary>
+    /// <param name="timeUnit">Unit of time to calculate rate for (defaults is per second).</param>
+    /// <returns>A human-readable string representing the byte rate.</returns>
     public string Humanize(TimeUnit timeUnit = TimeUnit.Second) =>
         Humanize(null, timeUnit);
 
     /// <summary>
-    /// Calculate rate for the quantity of bytes and interval defined by this instance
+    /// Calculate rate for the quantity of bytes and interval defined by this instance.
     /// </summary>
-    /// <param name="timeUnit">Unit of time to calculate rate for (defaults is per second)</param>
-    /// <param name="format">The string format to use for the number of bytes</param>
+    /// <param name="format">The string format to use for the number of bytes.</param>
+    /// <param name="timeUnit">Unit of time to calculate rate for (defaults is per second).</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
+    /// <returns>A human-readable string representing the byte rate.</returns>
+    /// <exception cref="NotSupportedException">Thrown when the timeUnit is not supported.</exception>
     public string Humanize(string? format, TimeUnit timeUnit = TimeUnit.Second, CultureInfo? culture = null)
     {
         var displayInterval = timeUnit switch

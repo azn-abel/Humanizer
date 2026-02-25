@@ -1,8 +1,16 @@
 ﻿namespace bnBD;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Bengali (Bangladesh).
+/// </summary>
 [UseCulture("bn-BD")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding word representation.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [InlineData(0, "শূন্য")]
     [InlineData(1, "এক")]
     [InlineData(10, "দশ")]
@@ -37,6 +45,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal words.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "শূন্য তম")]
     [InlineData(1, "প্রথম")]

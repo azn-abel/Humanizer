@@ -1,19 +1,31 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Polish word representation.
+/// </summary>
 class PolishNumberToWordsConverter(CultureInfo culture) :
     GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps hundreds in Polish.
+    /// </summary>
     static readonly string[] HundredsMap =
     [
         "zero", "sto", "dwieście", "trzysta", "czterysta", "pięćset", "sześćset", "siedemset", "osiemset", "dziewięćset"
     ];
 
+    /// <summary>
+    /// Maps tens in Polish.
+    /// </summary>
     static readonly string[] TensMap =
     [
         "zero", "dziesięć", "dwadzieścia", "trzydzieści", "czterdzieści", "pięćdziesiąt", "sześćdziesiąt",
         "siedemdziesiąt", "osiemdziesiąt", "dziewięćdziesiąt"
     ];
 
+    /// <summary>
+    /// Maps units in Polish.
+    /// </summary>
     static readonly string[] UnitsMap =
     [
         "zero", "jeden", "dwa", "trzy", "cztery", "pięć", "sześć", "siedem", "osiem", "dziewięć", "dziesięć",
@@ -21,6 +33,9 @@ class PolishNumberToWordsConverter(CultureInfo culture) :
         "osiemnaście", "dziewiętnaście"
     ];
 
+    /// <summary>
+    /// Maps powers of thousand in Polish.
+    /// </summary>
     static readonly string[][] PowersOfThousandMap =
     [
         ["tysiąc", "tysiące", "tysięcy"],
@@ -31,8 +46,18 @@ class PolishNumberToWordsConverter(CultureInfo culture) :
         ["trylion", "tryliony", "trylionów"]
     ];
 
+    /// <summary>
+    /// The maximum possible divisor for the conversion.
+    /// </summary>
     const long MaxPossibleDivisor = 1_000_000_000_000_000_000;
 
+    /// <summary>
+    /// Converts a number to its word representation in Polish.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input == 0)
@@ -46,9 +71,21 @@ class PolishNumberToWordsConverter(CultureInfo culture) :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Polish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender) =>
         number.ToString(culture);
 
+    /// <summary>
+    /// Collects parts of the number for conversion.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     static void CollectParts(List<string> parts, long input, GrammaticalGender gender)
     {
         var inputSign = 1;
@@ -92,6 +129,12 @@ class PolishNumberToWordsConverter(CultureInfo culture) :
         }
     }
 
+    /// <summary>
+    /// Collects parts of a number under one thousand for conversion.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     static void CollectPartsUnderThousand(List<string> parts, int number, GrammaticalGender gender)
     {
         var hundredsDigit = number / 100;
@@ -134,6 +177,12 @@ class PolishNumberToWordsConverter(CultureInfo culture) :
         }
     }
 
+    /// <summary>
+    /// Gets the name form of a power of thousand based on the multiplier.
+    /// </summary>
+    /// <param name="multiplier">The multiplier for the power of thousand.</param>
+    /// <param name="power">The index of the power of thousand.</param>
+    /// <returns>The name form of the power of thousand.</returns>
     static string GetPowerOfThousandNameForm(int multiplier, int power)
     {
         const int singularIndex = 0;

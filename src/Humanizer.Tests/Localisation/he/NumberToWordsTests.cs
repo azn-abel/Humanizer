@@ -1,8 +1,16 @@
 ﻿namespace he;
 
+/// <summary>
+/// Tests for converting numbers to words in Hebrew.
+/// </summary>
 [UseCulture("he")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "אפס")]
     [InlineData(1, "אחת")]
@@ -50,6 +58,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding masculine word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected masculine word representation of the number.</param>
     [Theory]
     [InlineData(0, "אפס")]
     [InlineData(1, "אחד")]
@@ -97,6 +110,11 @@ public class NumberToWordsTests
     public void ToWordsMasculine(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of negative numbers to their corresponding word representation.
+    /// </summary>
+    /// <param name="number">The negative number to convert.</param>
+    /// <param name="expected">The expected word representation of the negative number.</param>
     [Theory]
     [InlineData(-2, "מינוס שתיים")]
     public void NegativeToWords(int number, string expected) =>

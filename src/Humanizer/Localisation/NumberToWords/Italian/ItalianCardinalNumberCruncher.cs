@@ -1,7 +1,25 @@
 namespace Humanizer;
 
-class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+/// <summary>
+/// Converts cardinal numbers to their Italian word representation.
+/// </summary>
+class ItalianCardinalNumberCruncher
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ItalianCardinalNumberCruncher"/> class.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for conversion.</param>
+    public ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+    {
+        this.fullNumber = number;
+        this.gender = gender;
+    }
+
+    /// <summary>
+    /// Converts the number to its Italian word representation.
+    /// </summary>
+    /// <returns>The Italian word representation of the number.</returns>
     public string Convert()
     {
         // it's easier to treat zero as a completely distinct case
@@ -26,10 +44,24 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
         return words.TrimEnd();
     }
 
-    readonly int fullNumber = number;
-    readonly List<int> threeDigitParts = SplitEveryThreeDigits(number);
-    readonly GrammaticalGender gender = gender;
+    /// <summary>
+    /// The full number to convert.
+    /// </summary>
+    readonly int fullNumber;
 
+    /// <summary>
+    /// The list of three-digit parts of the number.
+    /// </summary>
+    readonly List<int> threeDigitParts = SplitEveryThreeDigits(number);
+
+    /// <summary>
+    /// The grammatical gender for conversion.
+    /// </summary>
+    readonly GrammaticalGender gender;
+
+    /// <summary>
+    /// The next set of three-digit numbers to convert.
+    /// </summary>
     protected ThreeDigitSets _nextSet = ThreeDigitSets.Units;
 
     /// <summary>
@@ -91,7 +123,7 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
                 break;
 
             default:
-                throw new ArgumentOutOfRangeException("Unknow ThreeDigitSet: " + _nextSet);
+                throw new ArgumentOutOfRangeException("Unknown ThreeDigitSet: " + _nextSet);
         }
 
         return converter;

@@ -1,25 +1,84 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Icelandic word representation.
+/// </summary>
 class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// Map of units in Icelandic.
+    /// </summary>
     static readonly string[] UnitsMap = ["núll", string.Empty, string.Empty, string.Empty, string.Empty, "fimm", "sex", "sjö", "átta", "níu", "tíu", "ellefu", "tólf", "þrettán", "fjórtán", "fimmtán", "sextán", "sautján", "átján", "nítján"];
+    
+    /// <summary>
+    /// Map of feminine units in Icelandic.
+    /// </summary>
     static readonly string[] FeminineUnitsMap = [string.Empty, "ein", "tvær", "þrjár", "fjórar"];
+    
+    /// <summary>
+    /// Map of masculine units in Icelandic.
+    /// </summary>
     static readonly string[] MasculineUnitsMap = [string.Empty, "einn", "tveir", "þrír", "fjórir"];
+    
+    /// <summary>
+    /// Map of neuter units in Icelandic.
+    /// </summary>
     static readonly string[] NeuterUnitsMap = [string.Empty, "eitt", "tvö", "þrjú", "fjögur"];
+    
+    /// <summary>
+    /// Map of tens in Icelandic.
+    /// </summary>
     static readonly string[] TensMap = [string.Empty, "tíu", "tuttugu", "þrjátíu", "fjörutíu", "fimmtíu", "sextíu", "sjötíu", "áttatíu", "níutíu"];
+    
+    /// <summary>
+    /// Map of units ordinal prefixes in Icelandic.
+    /// </summary>
     static readonly string[] UnitsOrdinalPrefixes = ["núllt", "fyrst", string.Empty, "þriðj", "fjórð", "fimmt", "sjött", "sjöund", "áttund", "níund", "tíund", "elleft", "tólft", "þrettánd", "fjórtánd", "fimmtánd", "sextánd", "sautjánd", "átjánd", "nítjánd"];
+    
+    /// <summary>
+    /// Map of tens ordinal prefixes in Icelandic.
+    /// </summary>
     static readonly string[] TensOrdinalPrefixes = [string.Empty, "tíund", "tuttugast", "þrítugast", "fertugast", "fimmtugast", "sextugast", "sjötugast", "áttugast", "nítugast"];
+    
+    /// <summary>
+    /// String used to separate parts of the number.
+    /// </summary>
     const string AndSplit = "og";
 
+    /// <summary>
+    /// Represents a fact about a power of ten.
+    /// </summary>
     class Fact
     {
+        /// <summary>
+        /// Gets or sets the power of ten.
+        /// </summary>
         public long Power { get; set; }
+        
+        /// <summary>
+        /// Gets or sets the grammatical gender.
+        /// </summary>
         public GrammaticalGender Gender { get; set; }
+        
+        /// <summary>
+        /// Gets or sets the plural form.
+        /// </summary>
         public required string Plural { get; set; }
+        
+        /// <summary>
+        /// Gets or sets the singular form.
+        /// </summary>
         public required string Single { get; set; }
+        
+        /// <summary>
+        /// Gets or sets the ordinal prefix.
+        /// </summary>
         public required string OrdinalPrefix { get; set; }
     }
 
+    /// <summary>
+    /// Map of powers of ten and their corresponding facts.
+    /// </summary>
     static readonly Dictionary<int, Fact> PowerOfTenMap = new()
     {
         {
@@ -104,12 +163,28 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     };
 
+    /// <summary>
+    /// Determines if "and" should be split in the number representation.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <returns>True if "and" should be split; otherwise, false.</returns>
     static bool IsAndSplitNeeded(int number) =>
         number <= 20 || number % 10 == 0 && number < 100 || number % 100 == 0;
 
+    /// <summary>
+    /// Gets the ordinal ending based on the grammatical gender.
+    /// </summary>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <returns>The ordinal ending as a string.</returns>
     static string GetOrdinalEnding(GrammaticalGender gender) =>
         gender == GrammaticalGender.Masculine ? "i" : "a";
 
+    /// <summary>
+    /// Gets the units for a given number and gender.
+    /// </summary>
+    /// <param name="builder">The list to add the units to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender.</param>
     static void GetUnits(List<string?> builder, long number, GrammaticalGender gender)
     {
         if (number is > 0 and < 5)
@@ -129,6 +204,14 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects the ordinal parts of a number.
+    /// </summary>
+    /// <param name="builder">The list to add the parts to.</param>
+    /// <param name="threeDigitPart">The three-digit part of the number.</param>
+    /// <param name="conversionRule">The conversion rule fact.</param>
+    /// <param name="partGender">The gender of the part.</param>
+    /// <param name="ordinalGender">The gender for the ordinal.</param>
     static void CollectOrdinalParts(List<string?> builder, int threeDigitPart, Fact conversionRule, GrammaticalGender partGender, GrammaticalGender ordinalGender)
     {
         var hundreds = threeDigitPart / 100;
@@ -199,6 +282,12 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects the ordinal parts under one hundred.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <returns>The ordinal parts as a string.</returns>
     static string? CollectOrdinalPartsUnderAHundred(int number, GrammaticalGender gender)
     {
         if (number is >= 0 and < 20)
@@ -225,6 +314,13 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         return null;
     }
 
+    /// <summary>
+    /// Collects parts of the number based on the rule.
+    /// </summary>
+    /// <param name="parts">The list to add parts to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="needsAnd">Indicates if "and" is needed.</param>
+    /// <param name="rule">The conversion rule fact.</param>
     static void CollectParts(List<string?> parts, ref long number, ref bool needsAnd, Fact rule)
     {
         var remainder = number / rule.Power;
@@ -244,6 +340,12 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects a part of the number based on the rule.
+    /// </summary>
+    /// <param name="parts">The list to add parts to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="rule">The conversion rule fact.</param>
     static void CollectPart(List<string?> parts, long number, Fact rule)
     {
         if (number == 1)
@@ -257,6 +359,12 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects a part of the number under one thousand.
+    /// </summary>
+    /// <param name="builder">The list to add parts to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender.</param>
     static void CollectPartUnderOneThousand(List<string?> builder, long number, GrammaticalGender gender)
     {
         var hundreds = number / 100;
@@ -286,7 +394,6 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
                 }
 
                 builder.Add(TensMap[tens]);
-
             }
         }
         else if (hundredRemainder != 0)
@@ -300,6 +407,14 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects the ordinal representation of a number.
+    /// </summary>
+    /// <param name="parts">The list to add parts to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="needsAnd">Indicates if "and" is needed.</param>
+    /// <param name="rule">The conversion rule fact.</param>
+    /// <param name="gender">The grammatical gender.</param>
     static void CollectOrdinal(List<string?> parts, ref int number, ref bool needsAnd, Fact rule, GrammaticalGender gender)
     {
         var remainder = number / rule.Power;
@@ -339,6 +454,13 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Converts a number to its Icelandic word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <param name="addAnd">Indicates if "and" should be added.</param>
+    /// <returns>The Icelandic word representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -374,6 +496,12 @@ class IcelandicNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its Icelandic ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <returns>The Icelandic ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 0)

@@ -1,8 +1,16 @@
 ﻿namespace fr;
 
+/// <summary>
+/// Contains tests for converting numbers to words in French.
+/// </summary>
 [UseCulture("fr-FR")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of integers to their French word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected French word representation of the number.</param>
     [Theory]
     [InlineData(0, "zéro")]
     [InlineData(1, "un")]
@@ -65,6 +73,12 @@ public class NumberToWordsTests
     public void ToWordsInt(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their French word representation with grammatical gender.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected French word representation of the number.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     [Theory]
     [InlineData(1, "une", GrammaticalGender.Feminine)]
     [InlineData(1, "un", GrammaticalGender.Masculine)]
@@ -97,6 +111,11 @@ public class NumberToWordsTests
     public void ToWordsIntWithGender(int number, string expected, GrammaticalGender gender) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of long integers to their French word representation.
+    /// </summary>
+    /// <param name="number">The long integer number to convert.</param>
+    /// <param name="expected">The expected French word representation of the number.</param>
     [Theory]
     [InlineData(1L, "un")]
     [InlineData(11L, "onze")]
@@ -120,6 +139,11 @@ public class NumberToWordsTests
     public void ToWordsLong(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their ordinal French word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="words">The expected ordinal French word representation of the number.</param>
     [Theory]
     [InlineData(0, "zérotième")]
     [InlineData(1, "premier")]
@@ -167,6 +191,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their ordinal French word representation with grammatical gender.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal French word representation of the number.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     [Theory]
     [InlineData(1, "première", GrammaticalGender.Feminine)]
     [InlineData(1, "premier", GrammaticalGender.Masculine)]

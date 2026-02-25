@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Romanian ordinal word representation.
+/// </summary>
 class RomanianOrdinalNumberConverter
 {
     /// <summary>
@@ -36,11 +39,32 @@ class RomanianOrdinalNumberConverter
         },
     };
 
+    /// <summary>
+    /// The prefix used for feminine ordinal numbers.
+    /// </summary>
     readonly string femininePrefix = "a";
+
+    /// <summary>
+    /// The prefix used for masculine ordinal numbers.
+    /// </summary>
     readonly string masculinePrefix = "al";
+
+    /// <summary>
+    /// The suffix used for feminine ordinal numbers.
+    /// </summary>
     readonly string feminineSuffix = "a";
+
+    /// <summary>
+    /// The suffix used for masculine ordinal numbers.
+    /// </summary>
     readonly string masculineSuffix = "lea";
 
+    /// <summary>
+    /// Converts a number to its Romanian ordinal word representation based on the specified grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The Romanian ordinal word representation of the number.</returns>
     public string Convert(int number, GrammaticalGender gender)
     {
         // it's easier to treat zero as a completely distinct case
@@ -132,6 +156,12 @@ class RomanianOrdinalNumberConverter
         );
     }
 
+    /// <summary>
+    /// Gets the part of the ordinal number based on the specified grammatical gender.
+    /// </summary>
+    /// <param name="multiGenderPart">The multi-gender part of the ordinal number.</param>
+    /// <param name="gender">The grammatical gender to use for selection.</param>
+    /// <returns>The appropriate part of the ordinal number based on the gender.</returns>
     static string GetPartByGender(string multiGenderPart, GrammaticalGender gender)
     {
         if (multiGenderPart.Contains('|'))

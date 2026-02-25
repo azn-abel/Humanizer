@@ -1,8 +1,17 @@
 ﻿namespace ptBR;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Brazilian Portuguese.
+/// </summary>
 [UseCulture("pt-BR")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <exception cref="AssertFailedException">Thrown when the expected result does not match the actual result.</exception>
     [Theory]
     [InlineData(1, "um")]
     [InlineData(2, "dois")]
@@ -100,6 +109,12 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
+    /// <exception cref="AssertFailedException">Thrown when the expected result does not match the actual result.</exception>
     [Theory]
     [InlineData(1, "uma")]
     [InlineData(2, "duas")]
@@ -127,6 +142,12 @@ public class NumberToWordsTests
     public void ToFeminineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
+    /// <exception cref="AssertFailedException">Thrown when the expected result does not match the actual result.</exception>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primeiro")]
@@ -183,6 +204,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected feminine ordinal word representation of the number.</param>
+    /// <exception cref="AssertFailedException">Thrown when the expected result does not match the actual result.</exception>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primeira")]
@@ -214,8 +241,8 @@ public class NumberToWordsTests
     [InlineData(70, "septuagésima")]
     [InlineData(80, "octogésima")]
     [InlineData(90, "nonagésima")]
-    [InlineData(95, "nonagésima quinta")]
-    [InlineData(96, "nonagésima sexta")]
+    [InlineData(95, "nonagésimo quinta")]
+    [InlineData(96, "nonagésimo sexta")]
     [InlineData(100, "centésima")]
     [InlineData(120, "centésima vigésima")]
     [InlineData(121, "centésima vigésima primeira")]

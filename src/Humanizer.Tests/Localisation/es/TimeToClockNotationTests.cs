@@ -1,10 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace es;
 
+/// <summary>
+/// Contains tests for converting time to clock notation in Spanish.
+/// </summary>
 [UseCulture("es-ES")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of time to clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(0, 0, "medianoche")]
     [InlineData(0, 7, "las doce y siete de la noche")]
@@ -34,6 +43,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of time to rounded clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(0, 0, "medianoche")]
     [InlineData(0, 7, "las doce y cinco de la noche")]

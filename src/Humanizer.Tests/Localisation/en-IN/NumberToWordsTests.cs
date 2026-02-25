@@ -1,8 +1,16 @@
 ﻿namespace enIN;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in the en-IN culture.
+/// </summary>
 [UseCulture("en-IN")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of a number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "")]
     [InlineData(1, "one")]
@@ -44,10 +52,14 @@ public class NumberToWordsTests
     [InlineData(1000000000000, "one lakh crore")]
     [InlineData(45678912345678, "forty five lakh sixty seven thousand eight hundred and ninety one crore twenty three lakh forty five thousand six hundred and seventy eight")]
     [InlineData(-7516, "(Negative) seven thousand five hundred and sixteen")]
-
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of a number to its feminine word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(1, "one")]
     [InlineData(3501, "three thousand five hundred and one")]

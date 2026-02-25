@@ -1,8 +1,16 @@
 ﻿namespace el;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Greek.
+/// </summary>
 [UseCulture("el")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the <see cref="ToWordsInt(int, string)"/> method with various integer inputs.
+    /// </summary>
+    /// <param name="number">The integer number to convert to words.</param>
+    /// <param name="expected">The expected string representation of the number in words.</param>
     [InlineData(1, "ένα")]
     [InlineData(10, "δέκα")]
     [InlineData(11, "έντεκα")]
@@ -24,7 +32,6 @@ public class NumberToWordsTests
     [InlineData(69, "εξήντα εννέα")]
     [InlineData(619, "εξακόσια δεκαεννέα")]
     [InlineData(1190, "χίλια εκατόν ενενήντα")]
-
     [Theory]
     public void ToWordsInt(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());

@@ -1,7 +1,20 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// A static class that detects the grammatical number form in Lithuanian based on a given number.
+/// </summary>
 static class LithuanianNumberFormDetector
 {
+    /// <summary>
+    /// Detects the Lithuanian number form for a given number.
+    /// </summary>
+    /// <param name="number">The number to detect the grammatical form for.</param>
+    /// <returns>
+    /// The detected <see cref="LithuanianNumberForm"/> which can be Singular, Plural, or GenitivePlural.
+    /// </returns>
+    /// <remarks>
+    /// The method uses the last two digits of the number to determine the correct form.
+    /// </remarks>
     public static LithuanianNumberForm Detect(long number)
     {
         var tens = number % 100 / 10;

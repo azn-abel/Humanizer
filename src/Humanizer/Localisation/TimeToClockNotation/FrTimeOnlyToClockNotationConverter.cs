@@ -2,8 +2,17 @@
 
 namespace Humanizer;
 
+/// <summary>
+/// Converts a <see cref="TimeOnly"/> to a clock notation in French.
+/// </summary>
 class FrTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
 {
+    /// <summary>
+    /// Converts the specified <see cref="TimeOnly"/> to a clock notation string.
+    /// </summary>
+    /// <param name="time">The time to convert.</param>
+    /// <param name="roundToNearestFive">The rounding option for the minutes.</param>
+    /// <returns>A string representing the time in clock notation.</returns>
     public string Convert(TimeOnly time, ClockNotationRounding roundToNearestFive)
     {
         var normalizedMinutes = (int)(roundToNearestFive == ClockNotationRounding.NearestFiveMinutes
@@ -17,6 +26,11 @@ class FrTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
             _ => $"{GetHourExpression(time.Hour)} {normalizedMinutes.ToWords(GrammaticalGender.Feminine)}"
         };
 
+        /// <summary>
+        /// Gets the hour expression in French based on the hour value.
+        /// </summary>
+        /// <param name="hour">The hour to convert.</param>
+        /// <returns>A string representing the hour in French.</returns>
         static string GetHourExpression(int hour) =>
             hour switch
             {

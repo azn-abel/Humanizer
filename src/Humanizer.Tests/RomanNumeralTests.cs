@@ -1,5 +1,10 @@
-﻿public class RomanNumeralTests
+public class RomanNumeralTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its Roman numeral representation.
+    /// </summary>
+    /// <param name="input">The integer value to convert to a Roman numeral.</param>
+    /// <param name="expected">The expected Roman numeral representation of the input.</param>
     [Theory]
     [InlineData(1, "I")]
     [InlineData(2, "II")]
@@ -23,6 +28,11 @@
     public void ToRoman(int input, string expected) =>
         Assert.Equal(expected, input.ToRoman());
 
+    /// <summary>
+    /// Tests the conversion of a Roman numeral to its integer representation.
+    /// </summary>
+    /// <param name="expected">The expected integer value of the input Roman numeral.</param>
+    /// <param name="input">The Roman numeral to convert to an integer.</param>
     [Theory]
     [InlineData(1, "I")]
     [InlineData(2, "II")]

@@ -1,5 +1,10 @@
-﻿public class StringDehumanizeTests
+public class StringDehumanizeTests
 {
+    /// <summary>
+    /// Tests the dehumanization of various string inputs into PascalCase format.
+    /// </summary>
+    /// <param name="input">The input string to be dehumanized.</param>
+    /// <param name="expectedResult">The expected PascalCase result after dehumanization.</param>
     [Theory]
     [InlineData("", "")]
     [InlineData("Pascal case sentence is pascalized", "PascalCaseSentenceIsPascalized")]

@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts cardinal numbers to their Romanian text representation.
+/// </summary>
 class RomanianCardinalNumberConverter
 {
     /// <summary>
@@ -91,6 +94,12 @@ class RomanianCardinalNumberConverter
         More = 4
     }
 
+    /// <summary>
+    /// Converts a number to its Romanian text representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Romanian text representation of the number.</returns>
     public string Convert(int number, GrammaticalGender gender)
     {
         if (number == 0)
@@ -161,6 +170,7 @@ class RomanianCardinalNumberConverter
     /// During number conversion to text, finds out the converter
     /// to use for the next three-digit set.
     /// </summary>
+    /// <param name="currentSet">The current three-digit set being processed.</param>
     /// <returns>The next conversion function to use.</returns>
     Func<int, GrammaticalGender, string>? GetNextPartConverter(ThreeDigitSets currentSet) =>
         currentSet switch
@@ -224,6 +234,12 @@ class RomanianCardinalNumberConverter
         return words;
     }
 
+    /// <summary>
+    /// Gets the part of the number by gender.
+    /// </summary>
+    /// <param name="multiGenderPart">The multi-gender part string.</param>
+    /// <param name="gender">The grammatical gender to use.</param>
+    /// <returns>The appropriate part based on the gender.</returns>
     static string GetPartByGender(string multiGenderPart, GrammaticalGender gender)
     {
         if (multiGenderPart.Contains('|'))
@@ -245,9 +261,19 @@ class RomanianCardinalNumberConverter
         return multiGenderPart;
     }
 
+    /// <summary>
+    /// Checks if the number is above 20.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <returns>True if the number is 20 or above; otherwise, false.</returns>
     static bool IsAbove20(int number) =>
         number >= 20;
 
+    /// <summary>
+    /// Converts hundreds to text.
+    /// </summary>
+    /// <param name="hundreds">The hundreds to convert.</param>
+    /// <returns>The text representation of the hundreds.</returns>
     string HundredsToText(int hundreds)
     {
         if (hundreds == 0)

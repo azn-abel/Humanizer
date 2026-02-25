@@ -1,8 +1,16 @@
 ﻿namespace bg;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Bulgarian.
+/// </summary>
 [UseCulture("bg")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation in Bulgarian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "нула")]
     [InlineData(1, "едно")]
@@ -55,6 +63,11 @@ public class NumberToWordsTests
     public void ToWordsBg(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in masculine form in Bulgarian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нулев")]
     [InlineData(1, "първи")]
@@ -101,6 +114,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsMasculine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in feminine form in Bulgarian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нулева")]
     [InlineData(1, "първа")]
@@ -147,6 +165,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in neuter form in Bulgarian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нулево")]
     [InlineData(1, "първо")]

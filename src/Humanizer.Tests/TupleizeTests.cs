@@ -1,8 +1,16 @@
 // ReSharper disable IdentifierTypo
 // ReSharper disable StringLiteralTypo
 
+/// <summary>
+/// Contains unit tests for the Tupleize functionality.
+/// </summary>
 public class TupleizeTests
 {
+    /// <summary>
+    /// Tests the Tupleize method with various integer inputs to ensure it returns the correct named tuple representation.
+    /// </summary>
+    /// <param name="n">The integer input to be converted to a named tuple.</param>
+    /// <param name="expected">The expected named tuple representation as a string.</param>
     [Theory]
     [InlineData(1, "single")]
     [InlineData(2, "double")]
@@ -19,6 +27,10 @@ public class TupleizeTests
     public void Given_int_with_named_tuple_gives_correct_result(int n, string expected) =>
         Assert.Equal(expected, n.Tupleize());
 
+    /// <summary>
+    /// Tests the Tupleize method with other integer inputs to ensure it returns the correct n-tuple representation.
+    /// </summary>
+    /// <param name="n">The integer input to be converted to an n-tuple.</param>
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]

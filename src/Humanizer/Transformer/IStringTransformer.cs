@@ -9,5 +9,6 @@ public interface IStringTransformer
     /// Transform the input
     /// </summary>
     /// <param name="input">String to be transformed</param>
+    /// <returns>The transformed string</returns>
     string Transform(string input);
 }

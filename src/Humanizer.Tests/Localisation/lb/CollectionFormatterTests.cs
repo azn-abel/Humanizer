@@ -1,8 +1,14 @@
 ﻿namespace lb;
 
+/// <summary>
+/// Tests for the <see cref="CollectionFormatter"/> class.
+/// </summary>
 [UseCulture("lb-LU")]
 public class CollectionFormatterTests
 {
+    /// <summary>
+    /// Tests the humanization of a collection with one item.
+    /// </summary>
     [Fact]
     public void OneItem()
     {
@@ -11,6 +17,9 @@ public class CollectionFormatterTests
         Assert.Equal(humanized, collection.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a collection with two items.
+    /// </summary>
     [Fact]
     public void TwoItems()
     {
@@ -19,6 +28,9 @@ public class CollectionFormatterTests
         Assert.Equal(humanized, collection.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a collection with more than two items.
+    /// </summary>
     [Fact]
     public void MoreThanTwoItems()
     {

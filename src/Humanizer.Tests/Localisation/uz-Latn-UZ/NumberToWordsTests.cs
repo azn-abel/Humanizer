@@ -1,8 +1,19 @@
 ﻿namespace uzLatn;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in the Uzbek (Latin) language.
+/// </summary>
 [UseCulture("uz-Latn-UZ")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <remarks>
+    /// This method uses various inline data to test the conversion of numbers from 0 to 1 billion and beyond.
+    /// </remarks>
     [Theory]
     [InlineData(0, "nol")]
     [InlineData(1, "bir")]
@@ -63,6 +74,14 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal words.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
+    /// <remarks>
+    /// This method uses various inline data to test the conversion of numbers from 0 to 1 billion and beyond.
+    /// </remarks>
     [Theory]
     [InlineData(0, "nolinchi")]
     [InlineData(1, "birinchi")]

@@ -2,8 +2,18 @@
 
 namespace Humanizer;
 
+/// <summary>
+/// Converts a <see cref="TimeOnly"/> to a clock notation in German.
+/// </summary>
 class GermanTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
 {
+    /// <summary>
+    /// Converts the specified <see cref="TimeOnly"/> to a string representation in clock notation.
+    /// </summary>
+    /// <param name="time">The time to convert.</param>
+    /// <param name="roundToNearestFive">Specifies whether to round the minutes to the nearest five.</param>
+    /// <returns>A string representing the time in German clock notation.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the time is out of range.</exception>
     public string Convert(TimeOnly time, ClockNotationRounding roundToNearestFive)
     {
         switch (time)

@@ -1,11 +1,9 @@
-// Done by Jesse Slicer https://github.com/jslicer
-
 using System.Diagnostics;
 
 namespace Humanizer;
 
 /// <summary>
-/// Contains extension methods for changing a number to Roman representation (ToRoman) and from Roman representation back to the number (FromRoman)
+/// Contains extension methods for changing a number to Roman representation (ToRoman) and from Roman representation back to the number (FromRoman).
 /// </summary>
 public static partial class RomanNumeralExtensions
 {
@@ -26,6 +24,11 @@ public static partial class RomanNumeralExtensions
         new("I", 1   ),
     ];
 
+    /// <summary>
+    /// Gets the integer value of a Roman numeral character.
+    /// </summary>
+    /// <param name="c">The Roman numeral character.</param>
+    /// <returns>The integer value of the Roman numeral character.</returns>
     static int GetRomanNumeralCharValue(char c)
     {
         Debug.Assert(char.ToUpperInvariant(c) is 'M' or 'D' or 'C' or 'L' or 'X' or 'V' or 'I', "Invalid Roman numeral character");
@@ -192,6 +195,13 @@ public static partial class RomanNumeralExtensions
         return builder[..pos].ToString();
     }
 
+    /// <summary>
+    /// Checks if the provided Roman numeral character span is invalid.
+    /// </summary>
+    /// <param name="input">The Roman numeral character span to check.</param>
+    /// <returns>
+    /// True if the Roman numeral is invalid; otherwise, false.
+    /// </returns>
     static bool IsInvalidRomanNumeral(CharSpan input) =>
         !ValidRomanNumeral().IsMatch(input);
 }

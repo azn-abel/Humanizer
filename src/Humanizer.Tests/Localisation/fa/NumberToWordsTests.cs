@@ -1,8 +1,16 @@
 ﻿namespace fa;
 
+/// <summary>
+/// Tests for converting numbers to words in Farsi.
+/// </summary>
 [UseCulture("fa")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of a number to its Farsi word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Farsi word representation of the number.</param>
     [Theory]
     [InlineData(1, "یک")]
     [InlineData(10, "ده")]
@@ -38,6 +46,11 @@ public class NumberToWordsTests
     public void ToWordsFarsi(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of a number to its ordinal Farsi word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal Farsi word representation of the number.</param>
     [Theory]
     [InlineData(0, "صفرم")]
     [InlineData(1, "اول")]

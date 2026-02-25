@@ -1,8 +1,16 @@
 ﻿namespace az;
 
+/// <summary>
+/// Tests for converting numbers to words in Azerbaijani.
+/// </summary>
 [UseCulture("az")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words.
+    /// </summary>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <param name="number">The number to convert to words.</param>
     [Theory]
     [InlineData("sıfır", 0)]
     [InlineData("bir", 1)]
@@ -18,6 +26,11 @@ public class NumberToWordsTests
     public void ToWords(string expected, int number) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal words.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "sıfırıncı")]
     [InlineData(1, "birinci")]

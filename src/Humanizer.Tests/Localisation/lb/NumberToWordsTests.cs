@@ -1,8 +1,16 @@
 ﻿namespace lb;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Luxembourgish.
+/// </summary>
 [UseCulture("lb-LU")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "null")]
     [InlineData(1, "een")]
@@ -50,6 +58,11 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of feminine numbers to their corresponding words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(1, "eng")]
     [InlineData(2, "zwou")]
@@ -58,6 +71,11 @@ public class NumberToWordsTests
     public void ToWordsFeminine(long number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nullten")]
     [InlineData(1, "éischten")]
@@ -102,6 +120,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of feminine numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nullt")]
     [InlineData(1, "éischt")]
@@ -126,6 +149,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of neuter numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected neuter ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nullt")]
     [InlineData(1, "éischt")]

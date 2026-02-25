@@ -32,9 +32,19 @@ public static partial class StringHumanizeExtensions
     private static Regex FreestandingSpacingCharRegex() => FreestandingSpacingCharRegexField;
 #endif
 
+    /// <summary>
+    /// Transforms a string from underscore or dash separated words into a space-separated format.
+    /// </summary>
+    /// <param name="input">The input string to transform.</param>
+    /// <returns>A string with words separated by spaces.</returns>
     static string FromUnderscoreDashSeparatedWords(string input) =>
         string.Join(" ", input.Split(['_', '-']));
 
+    /// <summary>
+    /// Transforms a PascalCase string into a human-readable format.
+    /// </summary>
+    /// <param name="input">The input string in PascalCase to transform.</param>
+    /// <returns>A human-readable version of the input string.</returns>
     static string FromPascalCase(string input)
     {
         var result = string.Join(" ", PascalCaseWordPartsRegex()
@@ -134,15 +144,39 @@ public static partial class StringHumanizeExtensions
             .ApplyCase(casing);
 
 #if NET
+    /// <summary>
+    /// Concatenates two character spans into a single string.
+    /// </summary>
+    /// <param name="left">The left character span.</param>
+    /// <param name="right">The right character span.</param>
+    /// <returns>A concatenated string.</returns>
     internal static string Concat(CharSpan left, CharSpan right) =>
         string.Concat(left, right);
 
+    /// <summary>
+    /// Concatenates a character and a character span into a single string.
+    /// </summary>
+    /// <param name="left">The left character.</param>
+    /// <param name="right">The right character span.</param>
+    /// <returns>A concatenated string.</returns>
     internal static string Concat(char left, CharSpan right) =>
         string.Concat(MemoryMarshal.CreateReadOnlySpan(ref left, 1), right);
 
+    /// <summary>
+    /// Concatenates a character span and a character into a single string.
+    /// </summary>
+    /// <param name="left">The left character span.</param>
+    /// <param name="right">The right character.</param>
+    /// <returns>A concatenated string.</returns>
     internal static string Concat(CharSpan left, char right) =>
         string.Concat(left, MemoryMarshal.CreateReadOnlySpan(ref right, 1));
 #else
+    /// <summary>
+    /// Concatenates two character spans into a single string in an unsafe context.
+    /// </summary>
+    /// <param name="left">The left character span.</param>
+    /// <param name="right">The right character span.</param>
+    /// <returns>A concatenated string.</returns>
     internal static unsafe string Concat(CharSpan left, CharSpan right)
     {
         var result = new string('\0', left.Length + right.Length);
@@ -154,9 +188,21 @@ public static partial class StringHumanizeExtensions
         return result;
     }
 
+    /// <summary>
+    /// Concatenates a character and a character span into a single string in an unsafe context.
+    /// </summary>
+    /// <param name="left">The left character.</param>
+    /// <param name="right">The right character span.</param>
+    /// <returns>A concatenated string.</returns>
     internal static unsafe string Concat(char left, CharSpan right) =>
         Concat(new CharSpan(&left, 1), right);
 
+    /// <summary>
+    /// Concatenates a character span and a character into a single string in an unsafe context.
+    /// </summary>
+    /// <param name="left">The left character span.</param>
+    /// <param name="right">The right character.</param>
+    /// <returns>A concatenated string.</returns>
     internal static unsafe string Concat(CharSpan left, char right) =>
         Concat(left, new CharSpan(&right, 1));
 #endif

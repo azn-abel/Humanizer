@@ -1,8 +1,16 @@
 ﻿namespace nb;
 
+/// <summary>
+/// Unit tests for converting numbers to words in Norwegian (Bokmål).
+/// </summary>
 [UseCulture("nb-NO")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "null")]
     [InlineData(1, "en")]
@@ -56,6 +64,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nullte")]
     [InlineData(1, "første")]
@@ -107,6 +120,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding word representation in feminine form.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(2, "to")]
     [InlineData(1, "ei")]
@@ -116,6 +134,11 @@ public class NumberToWordsTests
     public void ToWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding word representation in neuter form.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected neuter word representation of the number.</param>
     [Theory]
     [InlineData(2, "to")]
     [InlineData(1, "et")]

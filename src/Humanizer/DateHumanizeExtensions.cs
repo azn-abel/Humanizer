@@ -90,7 +90,7 @@ public static class DateHumanizeExtensions
     }
 
     /// <summary>
-    /// Turns the current or provided date into a human readable sentence, overload for the nullable DateTime, returning 'never' in case null
+    /// Turns the current or provided date into a human readable sentence, overload for the nullable DateOnly, returning 'never' in case null
     /// </summary>
     /// <param name="input">The date to be humanized</param>
     /// <param name="dateToCompareAgainst">Date to compare the input against. If null, current date is used as base</param>

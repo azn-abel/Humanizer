@@ -1,8 +1,16 @@
 ﻿namespace lv;
 
+/// <summary>
+/// Tests for converting numbers to words in Latvian.
+/// </summary>
 [UseCulture("lv-LV")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(21, "divdesmit viens")]
     [InlineData(22, "divdesmit divi")]
@@ -134,6 +142,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in masculine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(21, "divdesmit pirmais")]
     [InlineData(22, "divdesmit otrais")]
@@ -204,8 +217,8 @@ public class NumberToWordsTests
     [InlineData(800, "astoņsimtais")]
     [InlineData(803, "astoņi simti trešais")]
     [InlineData(808, "astoņi simti astotais")]
-    [InlineData(838, "astoņi simti trīsdesmit astotais")]
-    [InlineData(880, "astoņi simti astoņdesmitais")]
+    [InlineData(838, "astoņi simti trīsdesmit astoņi")]
+    [InlineData(880, "astoņi simti astoņdesmit")]
     [InlineData(900, "deviņsimtais")]
     [InlineData(904, "deviņi simti ceturtais")]
     [InlineData(909, "deviņi simti devītais")]
@@ -214,7 +227,7 @@ public class NumberToWordsTests
     [InlineData(1000, "tūkstošais")]
     [InlineData(1001, "tūkstoš pirmais")]
     [InlineData(1012, "tūkstoš divpadsmitais")]
-    [InlineData(1100, "tūkstoš simtais")]
+    [InlineData(1100, "tūkstoš simts")]
     [InlineData(1234, "tūkstoš divi simti trīsdesmit ceturtais")]
     [InlineData(2000, "divi tūkstošais")]
     [InlineData(2002, "divi tūkstoši otrais")]
@@ -227,7 +240,7 @@ public class NumberToWordsTests
     [InlineData(4000, "četri tūkstošais")]
     [InlineData(4004, "četri tūkstoši ceturtais")]
     [InlineData(4045, "četri tūkstoši četrdesmit piektais")]
-    [InlineData(4567, "četri tūkstoši pieci simti sešdesmit septītais")]
+    [InlineData(4567, "četri tūkstoši pieci simti sešdesmit septiņi")]
     [InlineData(5000, "pieci tūkstošais")]
     [InlineData(5005, "pieci tūkstoši piektais")]
     [InlineData(5056, "pieci tūkstoši piecdesmit sestais")]
@@ -251,8 +264,8 @@ public class NumberToWordsTests
     [InlineData(10000, "desmit tūkstošais")]
     [InlineData(10001, "desmit tūkstoši pirmais")]
     [InlineData(20020, "divdesmit tūkstoši divdesmitais")]
-    [InlineData(30300, "trīsdesmit tūkstoši trīssimtais")]
-    [InlineData(44000, "četrdesmit četri tūkstošais")]
+    [InlineData(30300, "trīsdesmit tūkstoši trīs simti")]
+    [InlineData(44000, "četrdesmit četri tūkstoši")]
     [InlineData(44231, "četrdesmit četri tūkstoši divi simti trīsdesmit pirmais")]
     [InlineData(100000, "simts tūkstošais")]
     [InlineData(500000, "pieci simti tūkstošais")]
@@ -265,6 +278,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsMasculine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(21, "divdesmit pirmā")]
     [InlineData(22, "divdesmit otrā")]

@@ -3,43 +3,70 @@ namespace Humanizer;
 /// <summary>
 /// Default implementation of IFormatter interface.
 /// </summary>
-public class DefaultFormatter(CultureInfo culture) : IFormatter
+public class DefaultFormatter : IFormatter
 {
-    protected CultureInfo Culture { get; } = culture;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DefaultFormatter"/> class with the specified culture.
+    /// </summary>
+    /// <param name="culture">The culture information to use for formatting.</param>
+    protected CultureInfo Culture { get; } 
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DefaultFormatter"/> class with the specified locale code.
+    /// </summary>
+    /// <param name="localeCode">The locale code to use for formatting.</param>
     public DefaultFormatter(string localeCode)
         : this(new CultureInfo(localeCode))
     {
     }
 
+    /// <summary>
+    /// Humanizes the current time as "now".
+    /// </summary>
+    /// <returns>A string representation of "now".</returns>
     public virtual string DateHumanize_Now() =>
         GetResourceForDate(TimeUnit.Millisecond, Tense.Past, 0);
 
+    /// <summary>
+    /// Humanizes the concept of "never".
+    /// </summary>
+    /// <returns>A string representation of "never".</returns>
     public virtual string DateHumanize_Never() =>
         Format(ResourceKeys.DateHumanize.Never);
 
     /// <summary>
-    /// Returns the string representation of the provided DateTime
+    /// Returns the string representation of the provided DateTime.
     /// </summary>
+    /// <param name="timeUnit">The time unit to use for humanization.</param>
+    /// <param name="timeUnitTense">The tense of the time unit.</param>
+    /// <param name="unit">The unit value to humanize.</param>
+    /// <returns>A string representation of the provided DateTime.</returns>
     public virtual string DateHumanize(TimeUnit timeUnit, Tense timeUnitTense, int unit) =>
         GetResourceForDate(timeUnit, timeUnitTense, unit);
 
     /// <summary>
-    /// 0 seconds
+    /// Returns the string representation of zero seconds.
     /// </summary>
-    /// <returns>Returns 0 seconds as the string representation of Zero TimeSpan</returns>
+    /// <returns>Returns 0 seconds as the string representation of Zero TimeSpan.</returns>
     public virtual string TimeSpanHumanize_Zero() =>
         GetResourceForTimeSpan(TimeUnit.Millisecond, 0, true);
 
     /// <summary>
-    /// Returns the string representation of the provided TimeSpan
+    /// Returns the string representation of the provided TimeSpan.
     /// </summary>
     /// <param name="timeUnit">A time unit to represent.</param>
-    /// <exception cref="System.ArgumentOutOfRangeException">Is thrown when timeUnit is larger than TimeUnit.Week</exception>
+    /// <param name="unit">The unit value to humanize.</param>
+    /// <param name="toWords">Indicates whether to convert the time span to words.</param>
+    /// <returns>A string representation of the provided TimeSpan.</returns>
+    /// <exception cref="System.ArgumentOutOfRangeException">Is thrown when timeUnit is larger than TimeUnit.Week.</exception>
     public virtual string TimeSpanHumanize(TimeUnit timeUnit, int unit, bool toWords = false) =>
         GetResourceForTimeSpan(timeUnit, unit, toWords);
 
     /// <inheritdoc/>
+    /// <summary>
+    /// Humanizes the age.
+    /// </summary>
+    /// <returns>A string representation of the age.</returns>
     public virtual string TimeSpanHumanize_Age()
     {
         if (Resources.TryGetResource("TimeSpanHumanize_Age", Culture, out var ageFormat))
@@ -51,6 +78,13 @@ public class DefaultFormatter(CultureInfo culture) : IFormatter
     }
 
     /// <inheritdoc cref="IFormatter.DataUnitHumanize(DataUnit, double, bool)"/>
+    /// <summary>
+    /// Humanizes the specified data unit.
+    /// </summary>
+    /// <param name="dataUnit">The data unit to humanize.</param>
+    /// <param name="count">The count of the data unit.</param>
+    /// <param name="toSymbol">Indicates whether to use the symbol representation.</param>
+    /// <returns>A string representation of the data unit.</returns>
     public virtual string DataUnitHumanize(DataUnit dataUnit, double count, bool toSymbol = true)
     {
         var resourceKey = (toSymbol, dataUnit) switch
@@ -83,19 +117,38 @@ public class DefaultFormatter(CultureInfo culture) : IFormatter
     }
 
     /// <inheritdoc />
+    /// <summary>
+    /// Humanizes the specified time unit.
+    /// </summary>
+    /// <param name="timeUnit">The time unit to humanize.</param>
+    /// <returns>A string representation of the time unit.</returns>
     public virtual string TimeUnitHumanize(TimeUnit timeUnit)
     {
         var resourceKey = ResourceKeys.TimeUnitSymbol.GetResourceKey(timeUnit);
         return Format(resourceKey);
     }
 
-    string GetResourceForDate(TimeUnit unit, Tense timeUnitTense, int count)
+    /// <summary>
+    /// Gets the resource for the specified date.
+    /// </summary>
+    /// <param name="unit">The time unit.</param>
+    /// <param name="timeUnitTense">The tense of the time unit.</param>
+    /// <param name="count">The count of the time unit.</param>
+    /// <returns>A string representation of the resource for the date.</returns>
+    private string GetResourceForDate(TimeUnit unit, Tense timeUnitTense, int count)
     {
         var resourceKey = ResourceKeys.DateHumanize.GetResourceKey(unit, timeUnitTense: timeUnitTense, count: count);
         return count == 1 ? Format(resourceKey) : Format(unit, resourceKey, count);
     }
 
-    string GetResourceForTimeSpan(TimeUnit unit, int count, bool toWords = false)
+    /// <summary>
+    /// Gets the resource for the specified time span.
+    /// </summary>
+    /// <param name="unit">The time unit.</param>
+    /// <param name="count">The count of the time unit.</param>
+    /// <param name="toWords">Indicates whether to convert the time span to words.</param>
+    /// <returns>A string representation of the resource for the time span.</returns>
+    private string GetResourceForTimeSpan(TimeUnit unit, int count, bool toWords = false)
     {
         var resourceKey = ResourceKeys.TimeSpanHumanize.GetResourceKey(unit, count, toWords);
         return count == 1 ? Format(resourceKey + (toWords ? "_Words" : "")) : Format(unit, resourceKey, count, toWords);
@@ -105,7 +158,8 @@ public class DefaultFormatter(CultureInfo culture) : IFormatter
     /// Formats the specified resource key.
     /// </summary>
     /// <param name="resourceKey">The resource key.</param>
-    /// <exception cref="ArgumentException">If the resource not exists on the specified culture.</exception>
+    /// <returns>A formatted string based on the resource key.</returns>
+    /// <exception cref="ArgumentException">If the resource does not exist on the specified culture.</exception>
     protected virtual string Format(string resourceKey)
     {
         var resolvedKey = GetResourceKey(resourceKey);
@@ -113,13 +167,14 @@ public class DefaultFormatter(CultureInfo culture) : IFormatter
     }
 
     /// <summary>
-    /// Formats the specified resource key.
+    /// Formats the specified resource key with additional parameters.
     /// </summary>
-    /// <param name="unit"></param>
+    /// <param name="unit">The time unit.</param>
     /// <param name="resourceKey">The resource key.</param>
-    /// <param name="number">The number.</param>
-    /// <param name="toWords"></param>
-    /// <exception cref="ArgumentException">If the resource not exists on the specified culture.</exception>
+    /// <param name="number">The number to format.</param>
+    /// <param name="toWords">Indicates whether to convert the number to words.</param>
+    /// <returns>A formatted string based on the resource key and parameters.</returns>
+    /// <exception cref="ArgumentException">If the resource does not exist on the specified culture.</exception>
     protected virtual string Format(TimeUnit unit, string resourceKey, int number, bool toWords = false)
     {
         var resolvedKey = GetResourceKey(resourceKey, number);
@@ -128,17 +183,30 @@ public class DefaultFormatter(CultureInfo culture) : IFormatter
         return string.Format(resourceString, toWords ? NumberToWords(unit, number, Culture) : number);
     }
 
+    /// <summary>
+    /// Converts a number to words based on the specified time unit and culture.
+    /// </summary>
+    /// <param name="unit">The time unit.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture information.</param>
+    /// <returns>A string representation of the number in words.</returns>
     protected virtual string NumberToWords(TimeUnit unit, int number, CultureInfo culture) =>
         number.ToWords(culture);
 
     /// <summary>
-    /// Override this method if your locale has complex rules around multiple units; e.g. Arabic, Russian
+    /// Override this method if your locale has complex rules around multiple units; e.g. Arabic, Russian.
     /// </summary>
-    /// <param name="resourceKey">The resource key that's being in formatting</param>
-    /// <param name="number">The number of the units being used in formatting</param>
+    /// <param name="resourceKey">The resource key that's being formatted.</param>
+    /// <param name="number">The number of the units being used in formatting.</param>
+    /// <returns>The resolved resource key.</returns>
     protected virtual string GetResourceKey(string resourceKey, int number) =>
         resourceKey;
 
+    /// <summary>
+    /// Gets the resource key for the specified resource.
+    /// </summary>
+    /// <param name="resourceKey">The resource key.</param>
+    /// <returns>The resolved resource key.</returns>
     protected virtual string GetResourceKey(string resourceKey) =>
         resourceKey;
 }

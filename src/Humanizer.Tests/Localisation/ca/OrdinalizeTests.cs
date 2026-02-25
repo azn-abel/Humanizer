@@ -1,20 +1,39 @@
 namespace ca;
 
+/// <summary>
+/// Contains tests for the ordinalization of numbers in the Catalan language.
+/// </summary>
 [UseCulture("ca")]
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of numbers with the default gender.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(1, "1r")]
     [InlineData(3, "3r")]
     public void OrdinalizeDefaultGender(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of zero or negative numbers.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(-1, "1r")]
     [InlineData(int.MinValue, "0")]
     public void OrdinalizeZeroOrNegativeNumber(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of numbers with specified word forms.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="wordForm">The word form to use for ordinalization.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(1, WordForm.Abbreviation, "1r")]
     [InlineData(1, WordForm.Normal, "1r")]
@@ -30,6 +49,13 @@ public class OrdinalizeTests
         Assert.Equal(expected, number.ToString(CultureInfo.CurrentUICulture).Ordinalize(wordForm));
     }
 
+    /// <summary>
+    /// Tests the ordinalization of numbers with specified word forms and grammatical genders.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="gender">The grammatical gender to use for ordinalization.</param>
+    /// <param name="wordForm">The word form to use for ordinalization.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(1, GrammaticalGender.Masculine, WordForm.Abbreviation, "1r")]
     [InlineData(1, GrammaticalGender.Masculine, WordForm.Normal, "1r")]
@@ -43,6 +69,11 @@ public class OrdinalizeTests
         Assert.Equal(expected, number.ToString(CultureInfo.CurrentUICulture).Ordinalize(gender, wordForm));
     }
 
+    /// <summary>
+    /// Tests the ordinalization of string representations of numbers.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("1", "1r")]
     [InlineData("2", "2n")]
@@ -59,6 +90,11 @@ public class OrdinalizeTests
     public void OrdinalizeString(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of string representations of numbers in the feminine form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0")]
     [InlineData("1", "1a")]
@@ -76,6 +112,11 @@ public class OrdinalizeTests
     public void OrdinalizeStringFeminine(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Feminine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of numbers in the masculine form.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "1r")]
@@ -94,6 +135,11 @@ public class OrdinalizeTests
     public void OrdinalizeNumber(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of numbers in the feminine form.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "1a")]

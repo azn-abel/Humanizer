@@ -1,8 +1,16 @@
 ﻿namespace pl;
 
+/// <summary>
+/// Contains unit tests for humanizing time spans in the Polish culture.
+/// </summary>
 [UseCulture("pl")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of milliseconds.
+    /// </summary>
+    /// <param name="number">The number of milliseconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 milisekunda")]
     [InlineData(2, "2 milisekundy")]
@@ -14,6 +22,11 @@ public class TimeSpanHumanizeTests
     public void Milliseconds(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromMilliseconds(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of seconds.
+    /// </summary>
+    /// <param name="number">The number of seconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 sekunda")]
     [InlineData(2, "2 sekundy")]
@@ -25,6 +38,11 @@ public class TimeSpanHumanizeTests
     public void Seconds(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromSeconds(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of minutes.
+    /// </summary>
+    /// <param name="number">The number of minutes.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 minuta")]
     [InlineData(2, "2 minuty")]
@@ -36,6 +54,11 @@ public class TimeSpanHumanizeTests
     public void Minutes(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromMinutes(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of hours.
+    /// </summary>
+    /// <param name="number">The number of hours.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 godzina")]
     [InlineData(2, "2 godziny")]
@@ -47,6 +70,11 @@ public class TimeSpanHumanizeTests
     public void Hours(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromHours(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of days.
+    /// </summary>
+    /// <param name="number">The number of days.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 dzień")]
     [InlineData(2, "2 dni")]
@@ -57,6 +85,11 @@ public class TimeSpanHumanizeTests
     public void Days(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of weeks.
+    /// </summary>
+    /// <param name="number">The number of weeks.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 tydzień")]
     [InlineData(2, "2 tygodnie")]
@@ -67,6 +100,11 @@ public class TimeSpanHumanizeTests
     public void Weeks(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(number * 7).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of months.
+    /// </summary>
+    /// <param name="days">The number of days representing months.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 miesiąc")]
@@ -76,6 +114,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of years.
+    /// </summary>
+    /// <param name="days">The number of days representing years.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 rok")]
@@ -85,10 +128,16 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of zero time span.
+    /// </summary>
     [Fact]
     public void NoTime() =>
         Assert.Equal("0 milisekund", TimeSpan.Zero.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of zero time span to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords() =>
         Assert.Equal("brak czasu", TimeSpan.Zero.Humanize(toWords: true));

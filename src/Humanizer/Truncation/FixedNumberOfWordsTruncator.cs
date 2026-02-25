@@ -5,7 +5,14 @@ namespace Humanizer;
 /// </summary>
 class FixedNumberOfWordsTruncator : ITruncator
 {
-    [return: NotNullIfNotNull(nameof(value))]
+    /// <summary>
+    /// Truncates the specified string to a fixed number of words.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="length">The maximum number of words to retain.</param>
+    /// <param name="truncationString">The string to append if truncation occurs.</param>
+    /// <param name="truncateFrom">Specifies whether to truncate from the left or right.</param>
+    /// <returns>The truncated string, or null if the input string is null.</returns>
     public string? Truncate(string? value, int length, string? truncationString, TruncateFrom truncateFrom = TruncateFrom.Right)
     {
         if (value == null)
@@ -44,6 +51,13 @@ class FixedNumberOfWordsTruncator : ITruncator
             : TruncateFromRight(value, length, truncationString);
     }
 
+    /// <summary>
+    /// Truncates the specified string from the right to a fixed number of words.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="length">The maximum number of words to retain.</param>
+    /// <param name="truncationString">The string to append if truncation occurs.</param>
+    /// <returns>The truncated string.</returns>
     static string TruncateFromRight(string value, int length, string? truncationString)
     {
         var lastCharactersWasWhiteSpace = true;
@@ -72,6 +86,13 @@ class FixedNumberOfWordsTruncator : ITruncator
         return value + truncationString;
     }
 
+    /// <summary>
+    /// Truncates the specified string from the left to a fixed number of words.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="length">The maximum number of words to retain.</param>
+    /// <param name="truncationString">The string to append if truncation occurs.</param>
+    /// <returns>The truncated string.</returns>
     static string TruncateFromLeft(string value, int length, string? truncationString)
     {
         var lastCharactersWasWhiteSpace = true;

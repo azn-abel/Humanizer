@@ -1,8 +1,16 @@
 ﻿namespace pl;
 
+/// <summary>
+/// Tests for converting numbers to words in Polish.
+/// </summary>
 [UseCulture("pl")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their Polish word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Polish word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "jeden")]
@@ -74,6 +82,12 @@ public class NumberToWordsTests
     public void ToWordsPolish(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their Polish word representation with grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Polish word representation of the number.</param>
+    /// <param name="gender">The grammatical gender for the number.</param>
     [Theory]
     [InlineData(-1, "minus jeden", GrammaticalGender.Masculine)]
     [InlineData(-1, "minus jedna", GrammaticalGender.Feminine)]

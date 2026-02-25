@@ -1,10 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace lb;
 
+/// <summary>
+/// Contains unit tests for converting time to clock notation in Luxembourgish.
+/// </summary>
 [UseCulture("lb-LU")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of time to clock notation without rounding.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "Mëtternuecht")]
     [InlineData(00, 07, "siwe Minutten op zwielef")]
@@ -35,6 +44,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of time to rounded clock notation.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "Mëtternuecht")]
     [InlineData(00, 07, "fënnef op zwielef")]

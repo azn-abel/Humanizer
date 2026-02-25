@@ -1,17 +1,45 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Chinese word representation.
+/// </summary>
 class ChineseNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A map of units in Chinese for numbers 0-9 and ten.
+    /// </summary>
     static readonly string[] UnitsMap = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
+    /// <summary>
+    /// Converts a long number to its Chinese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Chinese word representation of the number.</returns>
     public override string Convert(long number) =>
         Convert(number, false, IsSpecial(number));
 
+    /// <summary>
+    /// Converts an integer number to its ordinal Chinese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Chinese word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         Convert(number, true, IsSpecial(number));
 
+    /// <summary>
+    /// Determines if a number is special (between 10 and 20).
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <returns>True if the number is special; otherwise, false.</returns>
     static bool IsSpecial(long number) => number is > 10 and < 20;
 
+    /// <summary>
+    /// Converts a long number to its Chinese word representation with options for ordinal and special cases.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates if the conversion is for an ordinal number.</param>
+    /// <param name="isSpecial">Indicates if the number is special.</param>
+    /// <returns>The Chinese word representation of the number.</returns>
     static string Convert(long number, bool isOrdinal, bool isSpecial)
     {
         if (number == 0)

@@ -8,6 +8,11 @@
 [UseCulture("ro-RO")]
 public class TimeSpanHumanizerTests
 {
+    /// <summary>
+    /// Tests the humanization of milliseconds.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 milisecundă")]
     [InlineData(14, "14 milisecunde")]
@@ -19,6 +24,12 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of seconds.
+    /// </summary>
+    /// <param name="seconds">The number of seconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
+    /// <param name="toWords">Indicates whether to convert to words.</param>
     [Theory]
     [InlineData(0, "0 secunde", true)]
     [InlineData(0, "0 de secunde")]
@@ -33,6 +44,11 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of minutes.
+    /// </summary>
+    /// <param name="minutes">The number of minutes.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 minut")]
     [InlineData(14, "14 minute")]
@@ -44,6 +60,11 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of hours.
+    /// </summary>
+    /// <param name="hours">The number of hours.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 oră")]
     [InlineData(14, "14 ore")]
@@ -55,6 +76,11 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of days.
+    /// </summary>
+    /// <param name="days">The number of days.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 zi")]
     [InlineData(6, "6 zile")]
@@ -67,6 +93,11 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of weeks.
+    /// </summary>
+    /// <param name="weeks">The number of weeks.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "1 săptămână")]
     [InlineData(14, "14 săptămâni")]
@@ -77,6 +108,11 @@ public class TimeSpanHumanizerTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of months.
+    /// </summary>
+    /// <param name="days">The number of days representing months.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Native speaker")]
     [InlineData(31, "1 lună")]
@@ -86,6 +122,11 @@ public class TimeSpanHumanizerTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of years.
+    /// </summary>
+    /// <param name="days">The number of days representing years.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Native speaker")]
     [InlineData(366, "1 an")]
@@ -96,13 +137,21 @@ public class TimeSpanHumanizerTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of zero time.
+    /// </summary>
     [Fact]
     public void NoTime() =>
         Assert.Equal("0 de milisecunde", TimeSpan.Zero.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of zero time to words.
+    /// </summary>
+    /// <remarks>
+    /// Usage in Romanian: "Timp execuție: 0 secunde."
+    /// Should be equivalent with TimeSpan.FromSeconds(0).Humanize()
+    /// </remarks>
     [Fact, CustomDescription("The name of this test is confusing because has no sense. Instead should be read as an interval with duration zero and not the absence of time.")]
     public void NoTimeToWords() =>
-        // Usage in Romanian: "Timp execuție: 0 secunde."
-        // Should be equivalent with TimeSpan.FromSeconds(0).Humanize()
         Assert.Equal("0 secunde", TimeSpan.Zero.Humanize(toWords: true));
 }

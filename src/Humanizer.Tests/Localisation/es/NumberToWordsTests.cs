@@ -1,8 +1,17 @@
 ﻿namespace es;
 
+/// <summary>
+/// Contains tests for converting numbers to their ordinal word representations in Spanish.
+/// </summary>
 [UseCulture("es-ES")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words with specified grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation.</param>
+    /// <param name="gender">The grammatical gender for the ordinal word.</param>
     [Theory]
     [InlineData(-1, "primero", GrammaticalGender.Neuter)]
     [InlineData(0, "cero", GrammaticalGender.Neuter)]
@@ -216,6 +225,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words, GrammaticalGender gender) =>
         Assert.Equal(words, number.ToOrdinalWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words with specified word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Normal, "primero")]
     [InlineData(1, WordForm.Abbreviation, "primer")]
@@ -230,6 +245,13 @@ public class NumberToWordsTests
     public void ToOrdinalWordsWithWordForm(int number, WordForm wordForm, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(wordForm));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words with specified grammatical gender and word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="gender">The grammatical gender for the ordinal word.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Normal, GrammaticalGender.Masculine, "primero")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "primer")]
@@ -249,6 +271,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsWithWordFormAndGender(int number, WordForm wordForm, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(gender, wordForm));
 
+    /// <summary>
+    /// Tests the conversion of numbers to tuple representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected tuple representation.</param>
     [Theory]
     [InlineData(0, "cero veces")]
     [InlineData(2, "doble")]
@@ -256,6 +283,12 @@ public class NumberToWordsTests
     public void ToTuple(int number, string expected) =>
         Assert.Equal(expected, number.ToTuple());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
+    /// <param name="gender">The grammatical gender for the word representation.</param>
     [Theory]
     [InlineData(0, "cero")]
     [InlineData(1, "uno")]
@@ -328,6 +361,12 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected, GrammaticalGender gender = GrammaticalGender.Masculine) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of integers to their word representation with specified word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Abbreviation, "un")]
     [InlineData(1, WordForm.Normal, "uno")]
@@ -342,6 +381,13 @@ public class NumberToWordsTests
         Assert.Equal(expected, number.ToWords(wordForm: wordForm, addAnd: true));
     }
 
+    /// <summary>
+    /// Tests the conversion of integers to their word representation with specified word form and grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="gender">The grammatical gender for the word representation.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "un")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Feminine, "una")]
@@ -353,6 +399,12 @@ public class NumberToWordsTests
     public void ToWordsIntWithWordFormAndGender(int number, WordForm wordForm, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToWords(wordForm, gender));
 
+    /// <summary>
+    /// Tests the conversion of long integers to their word representation with specified word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData((long)1, WordForm.Abbreviation, "un")]
     [InlineData((long)1, WordForm.Normal, "uno")]
@@ -367,6 +419,13 @@ public class NumberToWordsTests
         Assert.Equal(expected, number.ToWords(wordForm: wordForm, addAnd: true));
     }
 
+    /// <summary>
+    /// Tests the conversion of long integers to their word representation with specified word form and grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (normal or abbreviation).</param>
+    /// <param name="gender">The grammatical gender for the word representation.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData((long)1, WordForm.Abbreviation, GrammaticalGender.Masculine, "un")]
     [InlineData((long)1, WordForm.Abbreviation, GrammaticalGender.Feminine, "una")]

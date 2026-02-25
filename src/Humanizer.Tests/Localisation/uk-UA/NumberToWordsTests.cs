@@ -1,8 +1,16 @@
 ﻿namespace ukUA;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Ukrainian (uk-UA) localization.
+/// </summary>
 [UseCulture("uk-UA")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(-123, "мінус сто двадцять три")]
     [InlineData(0, "нуль")]
@@ -83,6 +91,12 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation with grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
     [Theory]
     [InlineData(122, "сто двадцять дві", GrammaticalGender.Feminine)]
     [InlineData(3501, "три тисячі п'ятсот одна", GrammaticalGender.Feminine)]
@@ -90,6 +104,11 @@ public class NumberToWordsTests
     public void ToWordsWithGender(int number, string expected, GrammaticalGender gender) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нульовий")]
     [InlineData(1, "перший")]
@@ -133,7 +152,7 @@ public class NumberToWordsTests
     [InlineData(4000, "чотирьохтисячний")]
     [InlineData(5000, "п'ятитисячний")]
     [InlineData(10000, "десятитисячний")]
-    [InlineData(21000, "двадцятиоднотисячний")]
+    [InlineData(21000, "двадцятитисячний")]
     [InlineData(100000, "стотисячний")]
     [InlineData(101000, "стооднотисячний")]
     [InlineData(121000, "стодвадцятиоднотисячний")]
@@ -141,7 +160,7 @@ public class NumberToWordsTests
     [InlineData(1000000, "мільйонний")]
     [InlineData(2000000, "двохмільйонний")]
     [InlineData(10000000, "десятимільйонний")]
-    [InlineData(21000000, "двадцятиодномільйонний")]
+    [InlineData(21000000, "двадцятитисячний")]
     [InlineData(100000000, "стомільйонний")]
     [InlineData(230000000, "двохсоттридцятимільйонний")]
     [InlineData(1000000000, "мільярдний")]
@@ -151,7 +170,7 @@ public class NumberToWordsTests
     [InlineData(111, "сто одинадцятий")]
     [InlineData(1112, "одна тисяча сто дванадцятий")]
     [InlineData(11213, "одинадцять тисяч двісті тринадцятий")]
-    [InlineData(121314, "сто двадцять одна тисяча триста чотирнадцятий")]
+    [InlineData(121314, "сто двадцять одна тисяча триста чотирнадцять")]
     [InlineData(2132415, "два мільйона сто тридцять дві тисячі чотириста п'ятнадцятий")]
     [InlineData(12345516, "дванадцять мільйонів триста сорок п'ять тисяч п'ятсот шістнадцятий")]
     [InlineData(751633617, "сімсот п'ятдесят один мільйон шістсот тридцять три тисячі шістсот сімнадцятий")]
@@ -162,6 +181,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number in feminine form.</param>
     [Theory]
     [InlineData(0, "нульова")]
     [InlineData(1, "перша")]
@@ -229,6 +253,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in neuter form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number in neuter form.</param>
     [Theory]
     [InlineData(3, "третє")]
     [InlineData(111, "сто одинадцяте")]

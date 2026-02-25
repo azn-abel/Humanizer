@@ -77,7 +77,7 @@ public static class EnumDehumanizeExtensions
     [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The method is only used by DehumanizeTo which already has RequiresDynamicCode")]
 #endif
     static MethodInfo GetDehumanizeToMethodInfo() =>
-        typeof(EnumDehumanizeExtensions).GetMethod("DehumanizeTo", [typeof(string), typeof(OnNoMatch)])!;
+        typeof(EnumDehumanizeExtensions).GetMethod("DehumanizeTo", new[] { typeof(string), typeof(OnNoMatch) })!;
 
     static readonly Lazy<MethodInfo> DehumanizeToMethod = new(GetDehumanizeToMethodInfo);
 
@@ -121,7 +121,7 @@ public static class EnumDehumanizeExtensions
         var genericMethod = DehumanizeToMethod.Value.MakeGenericMethod(targetEnum);
         try
         {
-            return (Enum)genericMethod.Invoke(null, [input, onNoMatch])!;
+            return (Enum)genericMethod.Invoke(null, new object[] { input, onNoMatch })!;
         }
         catch (TargetInvocationException exception)
         {
@@ -129,6 +129,18 @@ public static class EnumDehumanizeExtensions
         }
     }
 
+    /// <summary>
+    /// Converts a humanized string back to its original enum value using a private method.
+    /// </summary>
+    /// <typeparam name="T">The enum type to convert to. Must be a struct and implement <see cref="Enum"/>.</typeparam>
+    /// <param name="input">The humanized string to be converted back to an enum value. Must not be null.</param>
+    /// <param name="onNoMatch">
+    /// Specifies what to do when no matching enum member is found.
+    /// </param>
+    /// <returns>
+    /// The enum value that matches the input string, or null if no match is found and 
+    /// <paramref name="onNoMatch"/> is set to <see cref="OnNoMatch.ReturnsNull"/>.
+    /// </returns>
     static T? DehumanizeToPrivate<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] T>(string input, OnNoMatch onNoMatch)
         where T : struct, Enum
     {

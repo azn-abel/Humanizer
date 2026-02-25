@@ -1,37 +1,30 @@
-//The Inflector class was cloned from Inflector (https://github.com/srkirkland/Inflector)
-
-//The MIT License (MIT)
-
-//Copyright (c) 2013 Scott Kirkland
-
-//Permission is hereby granted, free of charge, to any person obtaining a copy of
-//this software and associated documentation files (the "Software"), to deal in
-//the Software without restriction, including without limitation the rights to
-//use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-//the Software, and to permit persons to whom the Software is furnished to do so,
-//subject to the following conditions:
-
-//The above copyright notice and this permission notice shall be included in all
-//copies or substantial portions of the Software.
-
-//THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-//FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-//COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-//IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-//CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 using System.Collections;
 
+/// <summary>
+/// Contains tests for the Inflector class, validating pluralization and singularization methods.
+/// </summary>
 public class InflectorTests
 {
+    /// <summary>
+    /// Test data for pluralization tests.
+    /// </summary>
     public readonly IList<object[]> PluralTestData = [];
 
+    /// <summary>
+    /// Tests the Pluralize method with various singular and plural forms.
+    /// </summary>
+    /// <param name="singular">The singular form of the word.</param>
+    /// <param name="plural">The expected plural form of the word.</param>
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void Pluralize(string singular, string plural) =>
         Assert.Equal(plural, singular.Pluralize());
 
+    /// <summary>
+    /// Tests the Pluralize method with words that have unknown plurality.
+    /// </summary>
+    /// <param name="singular">The singular form of the word.</param>
+    /// <param name="plural">The expected plural form of the word.</param>
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void PluralizeWordsWithUnknownPlurality(string singular, string plural)
@@ -40,11 +33,21 @@ public class InflectorTests
         Assert.Equal(plural, singular.Pluralize(false));
     }
 
+    /// <summary>
+    /// Tests the Singularize method with various singular and plural forms.
+    /// </summary>
+    /// <param name="singular">The expected singular form of the word.</param>
+    /// <param name="plural">The plural form of the word.</param>
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void Singularize(string singular, string plural) =>
         Assert.Equal(singular, plural.Singularize());
 
+    /// <summary>
+    /// Tests the Singularize method with words that have unknown singularity.
+    /// </summary>
+    /// <param name="singular">The expected singular form of the word.</param>
+    /// <param name="plural">The plural form of the word.</param>
     [Theory]
     [ClassData(typeof(PluralTestSource))]
     public void SingularizeWordsWithUnknownSingularity(string singular, string plural)
@@ -53,6 +56,11 @@ public class InflectorTests
         Assert.Equal(singular, plural.Singularize(false));
     }
 
+    /// <summary>
+    /// Tests the Singularize method with simple words that should be skipped.
+    /// </summary>
+    /// <param name="singular">The singular form of the word.</param>
+    /// <param name="plural">The plural form of the word.</param>
     [Theory]
     [InlineData("tires", "tires")]
     [InlineData("body", "bodies")]
@@ -60,6 +68,10 @@ public class InflectorTests
     public void SingularizeSkipSimpleWords(string singular, string plural) =>
         Assert.Equal(singular, plural.Singularize(skipSimpleWords: true));
 
+    /// <summary>
+    /// Tests the Singularize method with single letter inputs.
+    /// </summary>
+    /// <param name="input">The single letter input.</param>
     [Theory]
     [InlineData("a")]
     [InlineData("A")]
@@ -71,7 +83,11 @@ public class InflectorTests
     public void SingularizeSingleLetter(string input) =>
         Assert.Equal(input, input.Singularize());
 
-    //Uppercases individual words and removes some characters
+    /// <summary>
+    /// Tests the Titleize method to capitalize words and format the string.
+    /// </summary>
+    /// <param name="input">The input string to be titleized.</param>
+    /// <param name="expectedOutput">The expected titleized output.</param>
     [Theory]
     [InlineData("some title", "Some Title")]
     [InlineData("some-title", "Some Title")]
@@ -82,7 +98,11 @@ public class InflectorTests
     public void Titleize(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Titleize());
 
-    // Issue #385: Titleize should preserve input with no recognized letters
+    /// <summary>
+    /// Tests the Titleize method to preserve input with no recognized letters.
+    /// </summary>
+    /// <param name="input">The input string to be titleized.</param>
+    /// <param name="expected">The expected output that should be preserved.</param>
     [Theory]
     [InlineData("Майк", "Майк")]
     [InlineData("@@", "@@")]
@@ -91,6 +111,11 @@ public class InflectorTests
     public void TitleizeShouldPreserveUnrecognizedCharacters(string input, string expected) =>
         Assert.Equal(expected, input.Titleize());
 
+    /// <summary>
+    /// Tests the Dasherize method to convert underscores to dashes.
+    /// </summary>
+    /// <param name="input">The input string to be dasherized.</param>
+    /// <param name="expectedOutput">The expected dasherized output.</param>
     [InlineData("some_title", "some-title")]
     [InlineData("some-title", "some-title")]
     [InlineData("some_title_goes_here", "some-title-goes-here")]
@@ -99,6 +124,11 @@ public class InflectorTests
     public void Dasherize(string input, string expectedOutput) =>
         Assert.Equal(input.Dasherize(), expectedOutput);
 
+    /// <summary>
+    /// Tests the Hyphenate method to convert underscores to hyphens.
+    /// </summary>
+    /// <param name="input">The input string to be hyphenated.</param>
+    /// <param name="expectedOutput">The expected hyphenated output.</param>
     [InlineData("some_title", "some-title")]
     [InlineData("some-title", "some-title")]
     [InlineData("some_title_goes_here", "some-title-goes-here")]
@@ -107,6 +137,11 @@ public class InflectorTests
     public void Hyphenate(string input, string expectedOutput) =>
         Assert.Equal(input.Hyphenate(), expectedOutput);
 
+    /// <summary>
+    /// Tests the Pascalize method to convert strings to PascalCase.
+    /// </summary>
+    /// <param name="input">The input string to be pascalized.</param>
+    /// <param name="expectedOutput">The expected pascalized output.</param>
     [Theory]
     [InlineData("customer", "Customer")]
     [InlineData("CUSTOMER", "CUSTOMER")]
@@ -122,7 +157,11 @@ public class InflectorTests
     public void Pascalize(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Pascalize());
 
-    // Same as pascalize, except first char is lowercase
+    /// <summary>
+    /// Tests the Camelize method to convert strings to camelCase.
+    /// </summary>
+    /// <param name="input">The input string to be camelized.</param>
+    /// <param name="expectedOutput">The expected camelized output.</param>
     [Theory]
     [InlineData("customer", "customer")]
     [InlineData("CUSTOMER", "cUSTOMER")]
@@ -136,7 +175,11 @@ public class InflectorTests
     public void Camelize(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Camelize());
 
-    //Makes an underscored lowercase string
+    /// <summary>
+    /// Tests the Underscore method to convert strings to snake_case.
+    /// </summary>
+    /// <param name="input">The input string to be underscored.</param>
+    /// <param name="expectedOutput">The expected underscored output.</param>
     [Theory]
     [InlineData("SomeTitle", "some_title")]
     [InlineData("someTitle", "some_title")]
@@ -148,7 +191,11 @@ public class InflectorTests
     public void Underscore(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Underscore());
 
-    // transform words into lowercase and separate with a -
+    /// <summary>
+    /// Tests the Kebaberize method to convert strings to kebab-case.
+    /// </summary>
+    /// <param name="input">The input string to be kebaberized.</param>
+    /// <param name="expectedOutput">The expected kebaberized output.</param>
     [Theory]
     [InlineData("SomeWords", "some-words")]
     [InlineData("SOME words TOGETHER", "some-words-together")]
@@ -159,8 +206,15 @@ public class InflectorTests
         Assert.Equal(expectedOutput, input.Kebaberize());
 }
 
+/// <summary>
+/// Provides test data for pluralization tests.
+/// </summary>
 class PluralTestSource : IEnumerable<object[]>
 {
+    /// <summary>
+    /// Returns an enumerator that iterates through the test data.
+    /// </summary>
+    /// <returns>An enumerator that iterates through the test data.</returns>
     public IEnumerator<object[]> GetEnumerator()
     {
         yield return ["search", "searches"];
@@ -402,6 +456,10 @@ class PluralTestSource : IEnumerable<object[]>
         yield return ["database", "databases"];
     }
 
+    /// <summary>
+    /// Returns an enumerator that iterates through the collection.
+    /// </summary>
+    /// <returns>An enumerator that iterates through the collection.</returns>
     IEnumerator IEnumerable.GetEnumerator() =>
         GetEnumerator();
 }

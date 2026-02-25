@@ -2,9 +2,18 @@
 
 namespace ca;
 
+/// <summary>
+/// Contains unit tests for converting time to clock notation in the Catalan language.
+/// </summary>
 [UseCulture("ca")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of time to clock notation for various hour and minute combinations.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(0, 0, "mitjanit")]
     [InlineData(0, 7, "les dotze i set de la nit")]
@@ -34,6 +43,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of time to rounded clock notation for various hour and minute combinations.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(0, 0, "mitjanit")]
     [InlineData(0, 7, "les dotze i cinc de la nit")]

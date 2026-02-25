@@ -1,9 +1,21 @@
 ﻿namespace ta;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Tamil.
+/// </summary>
 [UseCulture("ta")]
 public class NumberToWordsTests
 {
     //http://tnschools.gov.in/media/textbooks/3rd_Maths_Science_and_Social_science_TM_Combine_pd_Full_Book.pdf page 12
+
+    /// <summary>
+    /// Tests the conversion of numbers to words.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <remarks>
+    /// This test covers a wide range of numbers, including edge cases and large values.
+    /// </remarks>
     [Theory]
     [InlineData(0, "சுழியம்")]
     [InlineData(1, "ஒன்று")]
@@ -34,7 +46,6 @@ public class NumberToWordsTests
     [InlineData(50, "ஐம்பது")]
     [InlineData(60, "அறுபது")]
     [InlineData(64, "அறுபத்து நான்கு")]
-
     [InlineData(70, "எழுபது")]
     [InlineData(80, "எண்பது")]
     [InlineData(89, "எண்பத்தி ஒன்பது")]
@@ -90,6 +101,11 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to words in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number in feminine form.</param>
     [Theory]
     [InlineData(1, "ஒன்று")]
     [InlineData(3501, "மூன்றாயிரத்து ஐந்நூற்று ஒன்று")]

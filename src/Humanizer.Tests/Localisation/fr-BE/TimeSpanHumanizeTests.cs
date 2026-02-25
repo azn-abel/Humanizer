@@ -1,8 +1,16 @@
 ﻿namespace frBE;
 
+/// <summary>
+/// Contains tests for humanizing time spans in the French (Belgium) culture.
+/// </summary>
 [UseCulture("fr-BE")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of time spans in years.
+    /// </summary>
+    /// <param name="days">The number of days to convert to years.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 an")]
@@ -12,6 +20,11 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in months.
+    /// </summary>
+    /// <param name="days">The number of days to convert to months.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 mois")]
@@ -21,6 +34,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in weeks.
+    /// </summary>
+    /// <param name="days">The number of days to convert to weeks.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(14, "2 semaines")]
     [InlineData(7, "1 semaine")]
@@ -30,6 +48,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to days.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(6, "6 jours")]
     [InlineData(1, "1 jour")]
@@ -39,6 +62,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in hours.
+    /// </summary>
+    /// <param name="hours">The number of hours to convert to hours.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 heures")]
     [InlineData(1, "1 heure")]
@@ -48,6 +76,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in minutes.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to minutes.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 minutes")]
     [InlineData(1, "1 minute")]
@@ -57,6 +90,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in seconds.
+    /// </summary>
+    /// <param name="seconds">The number of seconds to convert to seconds.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 secondes")]
     [InlineData(1, "1 seconde")]
@@ -66,6 +104,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in milliseconds.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to milliseconds.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 millisecondes")]
     [InlineData(1, "1 milliseconde")]
@@ -75,6 +118,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of zero time spans for various minimum units.
+    /// </summary>
+    /// <param name="minUnit">The minimum time unit to consider.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(TimeUnit.Year, "0 an")]
     [InlineData(TimeUnit.Month, "0 mois")]
@@ -91,6 +139,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of zero time spans to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords()
     {

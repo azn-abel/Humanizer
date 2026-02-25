@@ -1,5 +1,10 @@
-﻿public class StringHumanizeTests
+public class StringHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of strings in Pascal case.
+    /// </summary>
+    /// <param name="input">The input string in Pascal case.</param>
+    /// <param name="expectedResult">The expected humanized string.</param>
     [Theory]
     [InlineData("PascalCaseInputStringIsTurnedIntoSentence", "Pascal case input string is turned into sentence")]
     [InlineData("WhenIUseAnInputAHere", "When I use an input a here")]
@@ -18,17 +23,32 @@
     public void CanHumanizeStringInPascalCase(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of strings in Pascal case for Turkish culture.
+    /// </summary>
+    /// <param name="input">The input string in Pascal case.</param>
+    /// <param name="expectedResult">The expected humanized string.</param>
     [Theory, UseCulture("tr-TR")]
     [InlineData("istanbul", "İstanbul")]
     [InlineData("diyarbakır", "Diyarbakır")]
     public void CanHumanizeStringInPascalCaseInTurkish(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of other Unicode letters.
+    /// </summary>
+    /// <param name="input">The input string containing Unicode letters.</param>
+    /// <param name="expectedResult">The expected humanized string.</param>
     [Theory, UseCulture("ar")]
     [InlineData("جمهورية ألمانيا الاتحادية", "جمهورية ألمانيا الاتحادية")]
     public void CanHumanizeOtherUnicodeLetter(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of strings with underscores and dashes.
+    /// </summary>
+    /// <param name="input">The input string with underscores and dashes.</param>
+    /// <param name="expectedResult">The expected humanized string.</param>
     [Theory]
     [InlineData("Underscored_input_string_is_turned_into_sentence", "Underscored input string is turned into sentence")]
     [InlineData("Underscored_input_String_is_turned_INTO_sentence", "Underscored input String is turned INTO sentence")]
@@ -43,6 +63,11 @@
     public void CanHumanizeStringWithUnderscoresAndDashes(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of strings with acronyms.
+    /// </summary>
+    /// <param name="input">The input string containing acronyms.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData("HTML", "HTML")]
     [InlineData("TheHTMLLanguage", "The HTML language")]
@@ -54,6 +79,11 @@
     public void CanHumanizeStringWithAcronyms(string input, string expectedValue) =>
         Assert.Equal(expectedValue, input.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of strings into title case.
+    /// </summary>
+    /// <param name="input">The input string to be converted to title case.</param>
+    /// <param name="expectedResult">The expected humanized string in title case.</param>
     [Theory]
     [InlineData("CanReturnTitleCase", "Can Return Title Case")]
     [InlineData("Can_return_title_Case", "Can Return Title Case")]
@@ -65,6 +95,11 @@
     public void CanHumanizeIntoTitleCase(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize(LetterCasing.Title));
 
+    /// <summary>
+    /// Tests the humanization of strings into lower case.
+    /// </summary>
+    /// <param name="input">The input string to be converted to lower case.</param>
+    /// <param name="expectedResult">The expected humanized string in lower case.</param>
     [Theory]
     [InlineData("CanReturnLowerCase", "can return lower case")]
     [InlineData("LOWERCASE", "lowercase")]
@@ -72,6 +107,11 @@
     public void CanHumanizeIntoLowerCase(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize(LetterCasing.LowerCase));
 
+    /// <summary>
+    /// Tests the humanization of strings into sentence case.
+    /// </summary>
+    /// <param name="input">The input string to be converted to sentence case.</param>
+    /// <param name="expectedResult">The expected humanized string in sentence case.</param>
     [Theory]
     [InlineData("CanReturnSentenceCase", "Can return sentence case")]
     [InlineData("", "")]
@@ -81,6 +121,11 @@
     public void CanHumanizeIntoSentenceCase(string input, string expectedResult) =>
         Assert.Equal(expectedResult, input.Humanize(LetterCasing.Sentence));
 
+    /// <summary>
+    /// Tests the humanization of strings into upper case.
+    /// </summary>
+    /// <param name="input">The input string to be converted to upper case.</param>
+    /// <param name="expectedResult">The expected humanized string in upper case.</param>
     [Theory]
     [InlineData("CanHumanizeIntoUpperCase", "CAN HUMANIZE INTO UPPER CASE")]
     [InlineData("Can_Humanize_into_Upper_case", "CAN HUMANIZE INTO UPPER CASE")]

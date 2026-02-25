@@ -1,11 +1,24 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Azerbaijani word representation.
+/// </summary>
 class AzerbaijaniNumberToWordsConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps single-digit numbers to their Azerbaijani word equivalents.
+    /// </summary>
     static readonly string[] UnitsMap = ["sıfır", "bir", "iki", "üç", "dörd", "beş", "altı", "yeddi", "səkkiz", "doqquz"];
+    
+    /// <summary>
+    /// Maps tens to their Azerbaijani word equivalents.
+    /// </summary>
     static readonly string[] TensMap = ["sıfır", "on", "iyirmi", "otuz", "qırx", "əlli", "altmış", "yetmiş", "səksən", "doxsan"];
 
+    /// <summary>
+    /// Maps characters to their corresponding ordinal suffixes in Azerbaijani.
+    /// </summary>
     static readonly FrozenDictionary<char, string> OrdinalSuffix = new Dictionary<char, string>
     {
         {
@@ -37,6 +50,12 @@ class AzerbaijaniNumberToWordsConverter :
         },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a long integer to its Azerbaijani word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Azerbaijani word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input is outside the range of an integer.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -99,6 +118,11 @@ class AzerbaijaniNumberToWordsConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Converts an integer to its ordinal form in Azerbaijani.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal.</param>
+    /// <returns>The Azerbaijani ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);

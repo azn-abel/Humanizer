@@ -1,8 +1,16 @@
 ﻿namespace roRO;
 
+/// <summary>
+/// Contains tests for the ordinalization of numbers and text in Romanian.
+/// </summary>
 [UseCulture("ro-RO")]
 public class OrdinalizerTests
 {
+    /// <summary>
+    /// Tests the ordinalization of genderless numbers.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData(1, "primul")]
@@ -12,6 +20,11 @@ public class OrdinalizerTests
     public void GenderlessNumber(int number, string expected) =>
         Assert.Equal(expected, number.Ordinalize());
 
+    /// <summary>
+    /// Tests the ordinalization of genderless text representations of numbers.
+    /// </summary>
+    /// <param name="number">The text representation of the number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData("1", "primul")]
@@ -21,6 +34,11 @@ public class OrdinalizerTests
     public void GenderlessText(string number, string expected) =>
         Assert.Equal(expected, number.Ordinalize());
 
+    /// <summary>
+    /// Tests the ordinalization of masculine numbers.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData(1, "primul")]
@@ -30,6 +48,11 @@ public class OrdinalizerTests
     public void MasculineNumber(int number, string expected) =>
         Assert.Equal(expected, number.Ordinalize(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the ordinalization of masculine text representations of numbers.
+    /// </summary>
+    /// <param name="number">The text representation of the number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData("1", "primul")]
@@ -39,6 +62,11 @@ public class OrdinalizerTests
     public void MasculineText(string number, string expected) =>
         Assert.Equal(expected, number.Ordinalize(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the ordinalization of feminine numbers.
+    /// </summary>
+    /// <param name="number">The number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData(1, "prima")]
@@ -47,6 +75,11 @@ public class OrdinalizerTests
     public void FeminineNumber(int number, string expected) =>
         Assert.Equal(expected, number.Ordinalize(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the ordinalization of feminine text representations of numbers.
+    /// </summary>
+    /// <param name="number">The text representation of the number to be ordinalized.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0")]  // No ordinal for 0 (zero) in Romanian.
     [InlineData("1", "prima")]

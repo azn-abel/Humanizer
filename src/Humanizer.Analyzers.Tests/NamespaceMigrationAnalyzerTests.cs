@@ -5,8 +5,15 @@ using VerifyCS = Humanizer.Analyzers.Tests.CSharpCodeFixVerifier<
 
 namespace Humanizer.Analyzers.Tests;
 
+/// <summary>
+/// Contains unit tests for the <see cref="NamespaceMigrationAnalyzer"/>.
+/// </summary>
 public class NamespaceMigrationAnalyzerTests
 {
+    /// <summary>
+    /// Tests that no diagnostic is reported for empty code.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task EmptyCode_NoDiagnostic()
     {
@@ -14,6 +21,10 @@ public class NamespaceMigrationAnalyzerTests
         await VerifyCS.VerifyAnalyzerAsync(test);
     }
 
+    /// <summary>
+    /// Tests that no diagnostic is reported when using the Humanizer namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizer_NoDiagnostic()
     {
@@ -25,6 +36,10 @@ class TestClass { }
         await VerifyCS.VerifyAnalyzerAsync(test);
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported when using the Humanizer.Bytes namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizerBytes_Diagnostic()
     {
@@ -39,6 +54,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Bytes"));
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported when using the Humanizer.Localisation namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizerLocalisation_Diagnostic()
     {
@@ -53,6 +72,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Localisation"));
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported when using the Humanizer.Localisation.Formatters namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizerLocalisationFormatters_Diagnostic()
     {
@@ -67,6 +90,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Localisation.Formatters"));
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported when using the Humanizer.Configuration namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizerConfiguration_Diagnostic()
     {
@@ -81,6 +108,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Configuration"));
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported when using the Humanizer.Inflections namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task UsingHumanizerInflections_Diagnostic()
     {
@@ -95,6 +126,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Inflections"));
     }
 
+    /// <summary>
+    /// Tests that multiple diagnostics are reported for multiple old usings.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task MultipleOldUsings_MultipleDiagnostics()
     {
@@ -117,6 +152,10 @@ class TestClass { }
                 .WithArguments("Humanizer.Configuration"));
     }
 
+    /// <summary>
+    /// Tests that a diagnostic is reported for qualified name usage of Humanizer.Bytes.IFormatter.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task QualifiedNameUsage_Diagnostic()
     {

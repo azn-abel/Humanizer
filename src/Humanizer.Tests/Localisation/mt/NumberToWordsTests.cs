@@ -1,8 +1,16 @@
 ﻿namespace mt;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Maltese.
+/// </summary>
 [UseCulture("mt")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "żero")]
     [InlineData(1, "wieħed")]
@@ -95,6 +103,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding feminine words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(1, "waħda")]
     [InlineData(1001, "elf u waħda")]
@@ -103,6 +116,11 @@ public class NumberToWordsTests
     public void ToFeminineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding masculine words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine word representation of the number.</param>
     [Theory]
     [InlineData(0, "żero")]
     [InlineData(1, "wieħed")]
@@ -192,6 +210,11 @@ public class NumberToWordsTests
     public void ToMasculineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding ordinal words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "l-ewwel")]
@@ -218,6 +241,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding feminine ordinal words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "l-ewwel")]
@@ -244,6 +272,11 @@ public class NumberToWordsTests
     public void ToFeminineOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding masculine ordinal words in Maltese.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "l-ewwel")]

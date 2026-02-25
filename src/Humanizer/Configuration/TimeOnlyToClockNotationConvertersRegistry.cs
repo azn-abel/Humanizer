@@ -2,8 +2,17 @@
 
 namespace Humanizer;
 
+/// <summary>
+/// Registry for converting TimeOnly to clock notation for different cultures.
+/// </summary>
 class TimeOnlyToClockNotationConvertersRegistry : LocaliserRegistry<ITimeOnlyToClockNotationConverter>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TimeOnlyToClockNotationConvertersRegistry"/> class.
+    /// </summary>
+    /// <remarks>
+    /// This constructor registers the default and culture-specific TimeOnly to clock notation converters.
+    /// </remarks>
     public TimeOnlyToClockNotationConvertersRegistry() : base(_ => new DefaultTimeOnlyToClockNotationConverter())
     {
         Register("pt-BR", _ => new BrazilianPortugueseTimeOnlyToClockNotationConverter());

@@ -8,6 +8,11 @@ static class DateTimeHumanizeAlgorithms
     /// <summary>
     /// Returns localized &amp; humanized distance of time between two dates; given a specific precision.
     /// </summary>
+    /// <param name="input">The input date to compare.</param>
+    /// <param name="comparisonBase">The base date for comparison.</param>
+    /// <param name="precision">The precision level for the humanization.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two dates.</returns>
     public static string PrecisionHumanize(DateTime input, DateTime comparisonBase, double precision, CultureInfo? culture)
     {
         var ts = new TimeSpan(Math.Abs(comparisonBase.Ticks - input.Ticks));
@@ -20,6 +25,11 @@ static class DateTimeHumanizeAlgorithms
     /// <summary>
     /// Returns localized &amp; humanized distance of time between two dates; given a specific precision.
     /// </summary>
+    /// <param name="input">The input date to compare.</param>
+    /// <param name="comparisonBase">The base date for comparison.</param>
+    /// <param name="precision">The precision level for the humanization.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two dates.</returns>
     public static string PrecisionHumanize(DateOnly input, DateOnly comparisonBase, double precision, CultureInfo? culture)
     {
         var diffDays = Math.Abs(comparisonBase.DayOfYear - input.DayOfYear);
@@ -32,6 +42,11 @@ static class DateTimeHumanizeAlgorithms
     /// <summary>
     /// Returns localized &amp; humanized distance of time between two times; given a specific precision.
     /// </summary>
+    /// <param name="input">The input time to compare.</param>
+    /// <param name="comparisonBase">The base time for comparison.</param>
+    /// <param name="precision">The precision level for the humanization.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two times.</returns>
     public static string PrecisionHumanize(TimeOnly input, TimeOnly comparisonBase, double precision, CultureInfo? culture)
     {
         var ts = new TimeSpan(Math.Abs(comparisonBase.Ticks - input.Ticks));
@@ -40,6 +55,15 @@ static class DateTimeHumanizeAlgorithms
         return PrecisionHumanize(ts, tense, precision, culture);
     }
 #endif
+
+    /// <summary>
+    /// Returns localized &amp; humanized distance of time between two time spans.
+    /// </summary>
+    /// <param name="ts">The time span representing the distance.</param>
+    /// <param name="tense">The tense indicating whether the time is in the past or future.</param>
+    /// <param name="precision">The precision level for the humanization.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance of time.</returns>
     static string PrecisionHumanize(TimeSpan ts, Tense tense, double precision, CultureInfo? culture)
     {
         int seconds = ts.Seconds, minutes = ts.Minutes, hours = ts.Hours, days = ts.Days;
@@ -129,8 +153,12 @@ static class DateTimeHumanizeAlgorithms
 
     // http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time
     /// <summary>
-    /// Calculates the distance of time in words between two provided dates
+    /// Calculates the distance of time in words between two provided dates.
     /// </summary>
+    /// <param name="input">The input date to compare.</param>
+    /// <param name="comparisonBase">The base date for comparison.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two dates.</returns>
     public static string DefaultHumanize(DateTime input, DateTime comparisonBase, CultureInfo? culture)
     {
         var tense = input > comparisonBase ? Tense.Future : Tense.Past;
@@ -145,8 +173,12 @@ static class DateTimeHumanizeAlgorithms
 
 #if NET6_0_OR_GREATER
     /// <summary>
-    /// Calculates the distance of time in words between two provided dates
+    /// Calculates the distance of time in words between two provided dates.
     /// </summary>
+    /// <param name="input">The input date to compare.</param>
+    /// <param name="comparisonBase">The base date for comparison.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two dates.</returns>
     public static string DefaultHumanize(DateOnly input, DateOnly comparisonBase, CultureInfo? culture)
     {
         var tense = input > comparisonBase ? Tense.Future : Tense.Past;
@@ -161,8 +193,12 @@ static class DateTimeHumanizeAlgorithms
     }
 
     /// <summary>
-    /// Calculates the distance of time in words between two provided times
+    /// Calculates the distance of time in words between two provided times.
     /// </summary>
+    /// <param name="input">The input time to compare.</param>
+    /// <param name="comparisonBase">The base time for comparison.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance between the two times.</returns>
     public static string DefaultHumanize(TimeOnly input, TimeOnly comparisonBase, CultureInfo? culture)
     {
         var tense = input > comparisonBase ? Tense.Future : Tense.Past;
@@ -172,6 +208,15 @@ static class DateTimeHumanizeAlgorithms
     }
 #endif
 
+    /// <summary>
+    /// Calculates the distance of time in words based on the provided time span.
+    /// </summary>
+    /// <param name="ts">The time span representing the distance.</param>
+    /// <param name="sameMonth">Indicates if the two dates are in the same month.</param>
+    /// <param name="days">The number of days between the two dates.</param>
+    /// <param name="tense">The tense indicating whether the time is in the past or future.</param>
+    /// <param name="culture">The culture information for localization.</param>
+    /// <returns>A humanized string representing the distance of time.</returns>
     static string DefaultHumanize(TimeSpan ts, bool sameMonth, int days, Tense tense, CultureInfo? culture)
     {
         var formatter = Configurator.GetFormatter(culture);

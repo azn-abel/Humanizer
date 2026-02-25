@@ -1,8 +1,16 @@
 ﻿namespace koKR;
 
+/// <summary>
+/// Tests for converting numbers to words in Korean.
+/// </summary>
 [UseCulture("ko-KR")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its corresponding Korean words.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected Korean words representation of the number.</param>
     [Theory]
     [InlineData(0, "영")]
     [InlineData(1, "일")]
@@ -38,6 +46,11 @@ public class NumberToWordsTests
     public void ToWordsInt(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of a long integer to its corresponding Korean words.
+    /// </summary>
+    /// <param name="number">The long integer number to convert.</param>
+    /// <param name="expected">The expected Korean words representation of the number.</param>
     [Theory]
     [InlineData(1L, "일")]
     [InlineData(11L, "십일")]
@@ -61,6 +74,11 @@ public class NumberToWordsTests
     public void ToWordsLong(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its corresponding ordinal Korean words.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="words">The expected ordinal Korean words representation of the number.</param>
     [Theory]
     [InlineData(0, "영번째")]
     [InlineData(1, "첫번째")]

@@ -1,6 +1,14 @@
-﻿[UseCulture("en-US")]
+[UseCulture("en-US")]
+/// <summary>
+/// Contains tests for heading conversion methods.
+/// </summary>
 public class HeadingTests
 {
+    /// <summary>
+    /// Tests the conversion of a heading in degrees to its abbreviated string representation.
+    /// </summary>
+    /// <param name="heading">The heading in degrees.</param>
+    /// <param name="expected">The expected abbreviated heading string.</param>
     [InlineData(0, "N")]
     [InlineData(11.2, "N")]
     [InlineData(11.3, "NNE")]
@@ -55,6 +63,11 @@ public class HeadingTests
     public void ToHeadingAbbreviated(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading());
 
+    /// <summary>
+    /// Tests the conversion of a heading in degrees to its full string representation.
+    /// </summary>
+    /// <param name="heading">The heading in degrees.</param>
+    /// <param name="expected">The expected full heading string.</param>
     [InlineData(0, "north")]
     [InlineData(22.5, "north-northeast")]
     [InlineData(45, "northeast")]
@@ -77,6 +90,11 @@ public class HeadingTests
     public void ToHeading(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading(HeadingStyle.Full));
 
+    /// <summary>
+    /// Tests the conversion of an abbreviated heading string to its corresponding heading in degrees.
+    /// </summary>
+    /// <param name="heading">The abbreviated heading string.</param>
+    /// <param name="expected">The expected heading in degrees.</param>
     [InlineData("N", 0)]
     [InlineData("NNE", 22.5)]
     [InlineData("NE", 45)]
@@ -97,6 +115,11 @@ public class HeadingTests
     public void FromShortHeading(string heading, double expected) =>
         Assert.Equal(expected, heading.FromAbbreviatedHeading());
 
+    /// <summary>
+    /// Tests the conversion of a heading in degrees to its corresponding arrow representation.
+    /// </summary>
+    /// <param name="heading">The heading in degrees.</param>
+    /// <param name="expected">The expected arrow character.</param>
     [InlineData(0, '↑')]
     [InlineData(11.2, '↑')]
     [InlineData(11.3, '↑')]
@@ -151,6 +174,11 @@ public class HeadingTests
     public void ToHeadingArrow(double heading, char expected) =>
         Assert.Equal(expected, heading.ToHeadingArrow());
 
+    /// <summary>
+    /// Tests the conversion of an arrow character to its corresponding heading in degrees.
+    /// </summary>
+    /// <param name="heading">The arrow character.</param>
+    /// <param name="expected">The expected heading in degrees.</param>
     [InlineData('↑', 0)]
     [InlineData('↗', 45)]
     [InlineData('→', 90)]
@@ -164,6 +192,11 @@ public class HeadingTests
     public void FromHeadingArrow(char heading, double expected) =>
         Assert.Equal(expected, heading.FromHeadingArrow());
 
+    /// <summary>
+    /// Tests the conversion of a string representation of an arrow to its corresponding heading in degrees.
+    /// </summary>
+    /// <param name="heading">The string representation of the arrow.</param>
+    /// <param name="expected">The expected heading in degrees.</param>
     [InlineData("↑", 0)]
     [InlineData("↗", 45)]
     [InlineData("→", 90)]
@@ -178,6 +211,12 @@ public class HeadingTests
     public void FromHeadingArrow_Also_Works_With_Strings(string heading, double expected) =>
         Assert.Equal(expected, heading.FromHeadingArrow());
 
+    /// <summary>
+    /// Tests the conversion of a short heading string to its corresponding heading in degrees, with culture specified.
+    /// </summary>
+    /// <param name="heading">The abbreviated heading string.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected heading in degrees.</param>
     [InlineData("NNW", "en-US", 337.5)]
     [InlineData("ØNØ", "da", 67.5)]
     [InlineData("O", "de-DE", 90.0)]

@@ -1,8 +1,16 @@
 ﻿namespace sr;
 
+/// <summary>
+/// Test class for converting numbers to words in Serbian.
+/// </summary>
 [UseCulture("sr")]
 public class NumberToWordsTest
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation in Serbian.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "нула")]
     [InlineData(1, "један")]

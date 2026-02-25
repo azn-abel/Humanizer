@@ -1,32 +1,19 @@
-//The MIT License (MIT)
-
-//Copyright (c) 2013-2014 Omar Khudeira (http://omar.io)
-
-//Permission is hereby granted, free of charge, to any person obtaining a copy
-//of this software and associated documentation files (the "Software"), to deal
-//in the Software without restriction, including without limitation the rights
-//to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-//copies of the Software, and to permit persons to whom the Software is
-//furnished to do so, subject to the following conditions:
-
-//The above copyright notice and this permission notice shall be included in
-//all copies or substantial portions of the Software.
-
-//THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-//FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-//AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-//LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-//OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-//THE SOFTWARE.
-
 [UseCulture("en")]
+/// <summary>
+/// Contains tests for parsing byte sizes from strings.
+/// </summary>
 public class ParsingTests
 {
+    /// <summary>
+    /// Tests parsing a byte size from a string representation in kilobytes.
+    /// </summary>
     [Fact]
     public void Parse() =>
         Assert.Equal(ByteSize.FromKilobytes(1020), ByteSize.Parse("1020KB"));
 
+    /// <summary>
+    /// Tests that TryParse returns false for null or empty strings.
+    /// </summary>
     [Fact]
     public void TryParseReturnsFalseOnNullOrEmpty()
     {
@@ -44,6 +31,9 @@ public class ParsingTests
         Assert.Equal(default, result);
     }
 
+    /// <summary>
+    /// Tests the TryParse method for valid byte size strings.
+    /// </summary>
     [Fact]
     public void TryParse()
     {
@@ -56,6 +46,11 @@ public class ParsingTests
         Assert.Equal(ByteSize.FromKilobytes(1020), resultByteSize);
     }
 
+    /// <summary>
+    /// Tests the TryParse method with different culture information.
+    /// </summary>
+    /// <param name="value">The byte size string to parse.</param>
+    /// <param name="cultureName">The name of the culture to use for parsing.</param>
     [Theory]
     [InlineData("2000.01KB", "")] // Invariant
     [InlineData("2,000.01KB", "")]
@@ -79,6 +74,9 @@ public class ParsingTests
         Assert.Equal(resultByteSize, ByteSize.Parse(value, culture));
     }
 
+    /// <summary>
+    /// Tests the TryParse method with a custom NumberFormatInfo.
+    /// </summary>
     [Fact]
     public void TryParseWithNumberFormatInfo()
     {
@@ -100,6 +98,9 @@ public class ParsingTests
         Assert.Equal(resultByteSize, ByteSize.Parse(value, numberFormat));
     }
 
+    /// <summary>
+    /// Tests the TryParse method with Arabic culture.
+    /// </summary>
     [Fact]
     public void TryParseWithArabicCulture()
     {
@@ -115,10 +116,17 @@ public class ParsingTests
         Assert.Equal(ByteSize.FromBits(0), resultByteSize);
     }
 
+    /// <summary>
+    /// Tests parsing a decimal byte size in megabytes.
+    /// </summary>
     [Fact]
     public void ParseDecimalMegabytes() =>
         Assert.Equal(ByteSize.FromMegabytes(100.5), ByteSize.Parse("100.5MB"));
 
+    /// <summary>
+    /// Tests that TryParse returns false for invalid input values.
+    /// </summary>
+    /// <param name="input">The input string to parse.</param>
     [Theory]
     [InlineData("")]
     [InlineData(" ")]
@@ -142,34 +150,58 @@ public class ParsingTests
         Assert.Throws<FormatException>(() => ByteSize.Parse(input));
     }
 
+    /// <summary>
+    /// Tests parsing a byte size with lots of spaces.
+    /// </summary>
     [Fact]
     public void TryParseWorksWithLotsOfSpaces() =>
         Assert.Equal(ByteSize.FromKilobytes(100), ByteSize.Parse(" 100 KB "));
 
+    /// <summary>
+    /// Tests that Parse throws an ArgumentNullException for null input.
+    /// </summary>
     [Fact]
     public void ParseThrowsOnNull() =>
         Assert.Throws<ArgumentNullException>(() => ByteSize.Parse(null!));
 
+    /// <summary>
+    /// Tests parsing a byte size in bits.
+    /// </summary>
     [Fact]
     public void ParseBits() =>
         Assert.Equal(ByteSize.FromBits(1), ByteSize.Parse("1b"));
 
+    /// <summary>
+    /// Tests parsing a byte size in bytes.
+    /// </summary>
     [Fact]
     public void ParseBytes() =>
         Assert.Equal(ByteSize.FromBytes(1), ByteSize.Parse("1B"));
 
+    /// <summary>
+    /// Tests parsing a byte size in kilobytes.
+    /// </summary>
     [Fact]
     public void ParseKilobytes() =>
         Assert.Equal(ByteSize.FromKilobytes(1020), ByteSize.Parse("1020KB"));
 
+    /// <summary>
+    /// Tests parsing a byte size in megabytes.
+    /// </summary>
     [Fact]
     public void ParseMegabytes() =>
         Assert.Equal(ByteSize.FromMegabytes(1000), ByteSize.Parse("1000MB"));
 
+    /// <summary>
+    /// Tests parsing a byte size in gigabytes.
+    /// </summary>
     [Fact]
     public void ParseGigabytes() =>
         Assert.Equal(ByteSize.FromGigabytes(805), ByteSize.Parse("805GB"));
 
+    /// <summary>
+    /// Tests parsing a byte size in terabytes.
+    /// </summary>
     [Fact]
     public void ParseTerabytes() =>
         Assert.Equal(ByteSize.FromTerabytes(100), ByteSize.Parse("100TB"));

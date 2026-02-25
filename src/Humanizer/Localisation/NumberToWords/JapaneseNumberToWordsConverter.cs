@@ -1,22 +1,51 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Japanese word representation.
+/// </summary>
 class JapaneseNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of single-digit numbers to their Japanese words.
+    /// </summary>
     static readonly string[] UnitsMap1 = ["", "", "二", "三", "四", "五", "六", "七", "八", "九"];
+
+    /// <summary>
+    /// The mapping of tens, hundreds, and thousands to their Japanese words.
+    /// </summary>
     static readonly string[] UnitsMap2 = ["", "十", "百", "千"];
 
+    /// <summary>
+    /// The mapping of larger units in Japanese number representation.
+    /// </summary>
     static readonly string[] UnitsMap3 =
     [
         "", "万", "億", "兆", "京", "垓", "𥝱", "穣", "溝", "澗", "正", "載", "極",
         "恒河沙", "阿僧祇", "那由他", "不可思議", "無量大数"
     ];
 
+    /// <summary>
+    /// Converts a number to its Japanese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Japanese word representation of the number.</returns>
     public override string Convert(long number) =>
         ConvertImpl(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal Japanese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Japanese word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         ConvertImpl(number, true);
 
+    /// <summary>
+    /// Converts a number to its Japanese word representation, with an option for ordinal.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The Japanese word representation of the number.</returns>
     static string ConvertImpl(long number, bool isOrdinal)
     {
         if (number == 0)

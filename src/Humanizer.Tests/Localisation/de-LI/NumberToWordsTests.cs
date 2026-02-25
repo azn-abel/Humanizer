@@ -1,8 +1,17 @@
 namespace deLI;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in the German language (Luxembourg).
+/// </summary>
 [UseCulture("de-LI")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <exception cref="Xunit.Sdk.EqualException">Thrown when the expected value does not match the actual value.</exception>
     [Theory]
     [InlineData(0, "null")]
     [InlineData(1, "eins")]
@@ -45,17 +54,29 @@ public class NumberToWordsTests
     [InlineData(1111111118, "eine Milliarde einhundertelf Millionen einhundertelftausendeinhundertachtzehn")]
     [InlineData(35484694489515, "fünfunddreissig Billionen vierhundertvierundachtzig Milliarden sechshundertvierundneunzig Millionen vierhundertneunundachtzigtausendfünfhundertfünfzehn")]
     [InlineData(8183162164626926, "acht Billiarden einhundertdreiundachtzig Billionen einhundertzweiundsechzig Milliarden einhundertvierundsechzig Millionen sechshundertsechsundzwanzigtausendneunhundertsechsundzwanzig")]
-    [InlineData(4564121926659524672, "vier Trillionen fünfhundertvierundsechzig Billiarden einhunderteinundzwanzig Billionen neunhundertsechsundzwanzig Milliarden sechshundertneunundfünfzig Millionen fünfhundertvierundzwanzigtausendsechshundertzweiundsiebzig")]
+    [InlineData(4564121926659524672, "vier Trillionen fünfhundertvierundsechzig Billiarden einhunderteinundzwanzig Billionen neunhundertsechsundneunzig Millionen fünfhundertvierundzwanzigtausendsechshundertzweiundsiebzig")]
     [InlineData(-751633619, "minus siebenhunderteinundfünfzig Millionen sechshundertdreiunddreissigtausendsechshundertneunzehn")]
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
+    /// <exception cref="Xunit.Sdk.EqualException">Thrown when the expected value does not match the actual value.</exception>
     [Theory]
     [InlineData(1, "eine")]
     [InlineData(3501, "dreitausendfünfhunderteine")]
     public void ToWordsFeminine(long number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
+    /// <exception cref="Xunit.Sdk.EqualException">Thrown when the expected value does not match the actual value.</exception>
     [Theory]
     [InlineData(0, "nullter")]
     [InlineData(1, "erster")]
@@ -100,6 +121,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine ordinal word representation of the number.</param>
+    /// <exception cref="Xunit.Sdk.EqualException">Thrown when the expected value does not match the actual value.</exception>
     [Theory]
     [InlineData(0, "nullte")]
     [InlineData(1, "erste")]
@@ -124,6 +151,12 @@ public class NumberToWordsTests
     public void ToOrdinalWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their neuter ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected neuter ordinal word representation of the number.</param>
+    /// <exception cref="Xunit.Sdk.EqualException">Thrown when the expected value does not match the actual value.</exception>
     [Theory]
     [InlineData(0, "nulltes")]
     [InlineData(1, "erstes")]

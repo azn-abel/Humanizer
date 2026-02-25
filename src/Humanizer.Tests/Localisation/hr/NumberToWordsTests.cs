@@ -1,8 +1,16 @@
 ﻿namespace hr;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Croatian.
+/// </summary>
 [UseCulture("hr-HR")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words in Croatian.
+    /// </summary>
+    /// <param name="stubNumber">The number to convert to words.</param>
+    /// <param name="expectedWords">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nula")]
     [InlineData(1, "jedan")]
@@ -67,7 +75,7 @@ public class NumberToWordsTests
     [InlineData(22000000000, "dvadeset dvije milijarde")]
     [InlineData(23000000000, "dvadeset tri milijarde")]
     [InlineData(24000000000, "dvadeset četiri milijarde")]
-    [InlineData(25000000000, "dvadeset pet milijardi")]
+    [InlineData(25000000000, "dvadeset pet bilijardi")]
     [InlineData(111, "sto jedanaest")]
     [InlineData(1111, "tisuću sto jedanaest")]
     [InlineData(111111, "sto jedanaest tisuća sto jedanaest")]

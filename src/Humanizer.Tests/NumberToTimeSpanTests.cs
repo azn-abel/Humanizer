@@ -1,5 +1,8 @@
-﻿public class NumberToTimeSpanTests
+public class NumberToTimeSpanTests
 {
+    /// <summary>
+    /// Tests the conversion of a byte to milliseconds.
+    /// </summary>
     [Fact]
     public void ByteToMilliseconds()
     {
@@ -7,6 +10,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to milliseconds.
+    /// </summary>
     [Fact]
     public void SbyteToMilliseconds()
     {
@@ -14,6 +20,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to milliseconds.
+    /// </summary>
     [Fact]
     public void ShortToMilliseconds()
     {
@@ -21,6 +30,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to milliseconds.
+    /// </summary>
     [Fact]
     public void UshortToMilliseconds()
     {
@@ -28,6 +40,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to milliseconds.
+    /// </summary>
     [Fact]
     public void IntToMilliseconds()
     {
@@ -35,6 +50,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to milliseconds.
+    /// </summary>
     [Fact]
     public void UintToMilliseconds()
     {
@@ -42,6 +60,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to milliseconds.
+    /// </summary>
     [Fact]
     public void LongToMilliseconds()
     {
@@ -49,6 +70,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to milliseconds.
+    /// </summary>
     [Fact]
     public void UlongToMilliseconds()
     {
@@ -56,6 +80,9 @@
         Assert.Equal(new(0, 0, 0, 0, 1), number.Milliseconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte to minutes.
+    /// </summary>
     [Fact]
     public void ByteToMinutes()
     {
@@ -63,6 +90,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to minutes.
+    /// </summary>
     [Fact]
     public void SbyteToMinutes()
     {
@@ -70,6 +100,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to minutes.
+    /// </summary>
     [Fact]
     public void ShortToMinutes()
     {
@@ -77,6 +110,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to minutes.
+    /// </summary>
     [Fact]
     public void UshortToMinutes()
     {
@@ -84,6 +120,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to minutes.
+    /// </summary>
     [Fact]
     public void IntToMinutes()
     {
@@ -91,6 +130,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to minutes.
+    /// </summary>
     [Fact]
     public void UintToMinutes()
     {
@@ -98,6 +140,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to minutes.
+    /// </summary>
     [Fact]
     public void LongToMinutes()
     {
@@ -105,6 +150,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to minutes.
+    /// </summary>
     [Fact]
     public void UlongToMinutes()
     {
@@ -112,6 +160,9 @@
         Assert.Equal(new(0, 0, 2, 0), number.Minutes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte to seconds.
+    /// </summary>
     [Fact]
     public void ByteToSeconds()
     {
@@ -119,6 +170,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to seconds.
+    /// </summary>
     [Fact]
     public void SbyteToSeconds()
     {
@@ -126,6 +180,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to seconds.
+    /// </summary>
     [Fact]
     public void ShortToSeconds()
     {
@@ -133,6 +190,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to seconds.
+    /// </summary>
     [Fact]
     public void UshortToSeconds()
     {
@@ -140,6 +200,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to seconds.
+    /// </summary>
     [Fact]
     public void IntToSeconds()
     {
@@ -147,6 +210,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to seconds.
+    /// </summary>
     [Fact]
     public void UintToSeconds()
     {
@@ -154,6 +220,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to seconds.
+    /// </summary>
     [Fact]
     public void LongToSeconds()
     {
@@ -161,6 +230,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to seconds.
+    /// </summary>
     [Fact]
     public void UlongToSeconds()
     {
@@ -168,6 +240,9 @@
         Assert.Equal(new(0, 0, 0, 3), number.Seconds());
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte to hours.
+    /// </summary>
     [Fact]
     public void ByteToHours()
     {
@@ -175,6 +250,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to hours.
+    /// </summary>
     [Fact]
     public void SbyteToHours()
     {
@@ -182,6 +260,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to hours.
+    /// </summary>
     [Fact]
     public void ShortToHours()
     {
@@ -189,6 +270,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to hours.
+    /// </summary>
     [Fact]
     public void UshortToHours()
     {
@@ -196,6 +280,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to hours.
+    /// </summary>
     [Fact]
     public void IntToHours()
     {
@@ -203,6 +290,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to hours.
+    /// </summary>
     [Fact]
     public void UintToHours()
     {
@@ -210,6 +300,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to hours.
+    /// </summary>
     [Fact]
     public void LongToHours()
     {
@@ -217,6 +310,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to hours.
+    /// </summary>
     [Fact]
     public void UlongToHours()
     {
@@ -224,6 +320,9 @@
         Assert.Equal(new(0, 4, 0, 0), number.Hours());
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte to days.
+    /// </summary>
     [Fact]
     public void ByteToDays()
     {
@@ -231,6 +330,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to days.
+    /// </summary>
     [Fact]
     public void SbyteToDays()
     {
@@ -238,6 +340,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to days.
+    /// </summary>
     [Fact]
     public void ShortToDays()
     {
@@ -245,6 +350,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to days.
+    /// </summary>
     [Fact]
     public void UshortToDays()
     {
@@ -252,6 +360,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to days.
+    /// </summary>
     [Fact]
     public void IntToDays()
     {
@@ -259,6 +370,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to days.
+    /// </summary>
     [Fact]
     public void UintToDays()
     {
@@ -266,6 +380,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to days.
+    /// </summary>
     [Fact]
     public void LongToDays()
     {
@@ -273,6 +390,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to days.
+    /// </summary>
     [Fact]
     public void UlongToDays()
     {
@@ -280,6 +400,9 @@
         Assert.Equal(new(5, 0, 0, 0), number.Days());
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte to weeks.
+    /// </summary>
     [Fact]
     public void ByteToWeeks()
     {
@@ -288,6 +411,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte to weeks.
+    /// </summary>
     [Fact]
     public void SbyteToWeeks()
     {
@@ -296,6 +422,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a short to weeks.
+    /// </summary>
     [Fact]
     public void ShortToWeeks()
     {
@@ -304,6 +433,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort to weeks.
+    /// </summary>
     [Fact]
     public void UshortToWeeks()
     {
@@ -312,6 +444,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of an int to weeks.
+    /// </summary>
     [Fact]
     public void IntToWeeks()
     {
@@ -320,6 +455,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint to weeks.
+    /// </summary>
     [Fact]
     public void UintToWeeks()
     {
@@ -328,6 +466,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a long to weeks.
+    /// </summary>
     [Fact]
     public void LongToWeeks()
     {
@@ -336,6 +477,9 @@
         Assert.Equal(now.AddDays(42), now.Add(number.Weeks()));
     }
 
+    /// <summary>
+    /// Tests the conversion of a ulong to weeks.
+    /// </summary>
     [Fact]
     public void UlongToWeeks()
     {

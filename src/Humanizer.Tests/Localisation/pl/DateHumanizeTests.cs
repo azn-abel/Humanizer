@@ -1,8 +1,16 @@
 ﻿namespace pl;
 
+/// <summary>
+/// Contains tests for humanizing date and time in Polish.
+/// </summary>
 [UseCulture("pl")]
 public class DateHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of seconds from now.
+    /// </summary>
+    /// <param name="seconds">The number of seconds from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "za sekundę")]
     [InlineData(2, "za 2 sekundy")]
@@ -14,6 +22,11 @@ public class DateHumanizeTests
     public void SecondsFromNow(int seconds, string expected) =>
         DateHumanize.Verify(expected, seconds, TimeUnit.Second, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of minutes from now.
+    /// </summary>
+    /// <param name="minutes">The number of minutes from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "za minutę")]
     [InlineData(2, "za 2 minuty")]
@@ -25,6 +38,11 @@ public class DateHumanizeTests
     public void MinutesFromNow(int minutes, string expected) =>
         DateHumanize.Verify(expected, minutes, TimeUnit.Minute, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of hours from now.
+    /// </summary>
+    /// <param name="hours">The number of hours from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "za godzinę")]
     [InlineData(2, "za 2 godziny")]
@@ -36,6 +54,11 @@ public class DateHumanizeTests
     public void HoursFromNow(int hours, string expected) =>
         DateHumanize.Verify(expected, hours, TimeUnit.Hour, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of days from now.
+    /// </summary>
+    /// <param name="days">The number of days from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "jutro")]
     [InlineData(2, "za 2 dni")]
@@ -47,6 +70,11 @@ public class DateHumanizeTests
     public void DayFromNow(int days, string expected) =>
         DateHumanize.Verify(expected, days, TimeUnit.Day, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of months from now.
+    /// </summary>
+    /// <param name="months">The number of months from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "za miesiąc")]
     [InlineData(2, "za 2 miesiące")]
@@ -58,6 +86,11 @@ public class DateHumanizeTests
     public void MonthsFromNow(int months, string expected) =>
         DateHumanize.Verify(expected, months, TimeUnit.Month, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of years from now.
+    /// </summary>
+    /// <param name="years">The number of years from now.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "za rok")]
     [InlineData(2, "za 2 lata")]
@@ -69,6 +102,11 @@ public class DateHumanizeTests
     public void YearsFromNow(int years, string expected) =>
         DateHumanize.Verify(expected, years, TimeUnit.Year, Tense.Future);
 
+    /// <summary>
+    /// Tests the humanization of seconds ago.
+    /// </summary>
+    /// <param name="seconds">The number of seconds ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "przed sekundą")]
     [InlineData(2, "przed 2 sekundami")]
@@ -80,6 +118,11 @@ public class DateHumanizeTests
     public void SecondsAgo(int seconds, string expected) =>
         DateHumanize.Verify(expected, seconds, TimeUnit.Second, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of minutes ago.
+    /// </summary>
+    /// <param name="minutes">The number of minutes ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "przed minutą")]
     [InlineData(2, "przed 2 minutami")]
@@ -92,6 +135,11 @@ public class DateHumanizeTests
     public void MinutesAgo(int minutes, string expected) =>
         DateHumanize.Verify(expected, minutes, TimeUnit.Minute, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of hours ago.
+    /// </summary>
+    /// <param name="hours">The number of hours ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "przed godziną")]
     [InlineData(2, "przed 2 godzinami")]
@@ -103,6 +151,11 @@ public class DateHumanizeTests
     public void HoursAgo(int hours, string expected) =>
         DateHumanize.Verify(expected, hours, TimeUnit.Hour, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of days ago.
+    /// </summary>
+    /// <param name="days">The number of days ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "wczoraj")]
     [InlineData(2, "przed 2 dniami")]
@@ -113,6 +166,11 @@ public class DateHumanizeTests
     public void DayAgo(int days, string expected) =>
         DateHumanize.Verify(expected, days, TimeUnit.Day, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of months ago.
+    /// </summary>
+    /// <param name="months">The number of months ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "przed miesiącem")]
     [InlineData(2, "przed 2 miesiącami")]
@@ -124,6 +182,11 @@ public class DateHumanizeTests
     public void MonthsAgo(int months, string expected) =>
         DateHumanize.Verify(expected, months, TimeUnit.Month, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of years ago.
+    /// </summary>
+    /// <param name="years">The number of years ago.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "przed rokiem")]
     [InlineData(2, "przed 2 laty")]
@@ -135,6 +198,9 @@ public class DateHumanizeTests
     public void YearsAgo(int years, string expected) =>
         DateHumanize.Verify(expected, years, TimeUnit.Year, Tense.Past);
 
+    /// <summary>
+    /// Tests the humanization of the current time.
+    /// </summary>
     [Fact]
     public void Now() =>
         DateHumanize.Verify("teraz", 0, TimeUnit.Day, Tense.Past);

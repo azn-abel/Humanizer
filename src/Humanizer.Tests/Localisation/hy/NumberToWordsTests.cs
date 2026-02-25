@@ -1,8 +1,16 @@
 ﻿namespace hy;
 
+/// <summary>
+/// Unit tests for converting numbers to words in Armenian.
+/// </summary>
 [UseCulture("hy")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "զրո")]
     [InlineData(1, "մեկ")]
@@ -86,6 +94,11 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "զրոյական")]
     [InlineData(1, "առաջին")]

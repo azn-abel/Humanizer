@@ -6,8 +6,12 @@ namespace Humanizer;
 public class DefaultDateTimeOffsetHumanizeStrategy : IDateTimeOffsetHumanizeStrategy
 {
     /// <summary>
-    /// Calculates the distance of time in words between two provided dates
+    /// Calculates the distance of time in words between two provided dates.
     /// </summary>
+    /// <param name="input">The date to be humanized.</param>
+    /// <param name="comparisonBase">The date to compare against.</param>
+    /// <param name="culture">The culture information to use for formatting, or null for default.</param>
+    /// <returns>A string representing the humanized distance of time.</returns>
     public string Humanize(DateTimeOffset input, DateTimeOffset comparisonBase, CultureInfo? culture) =>
         DateTimeHumanizeAlgorithms.DefaultHumanize(input.UtcDateTime, comparisonBase.UtcDateTime, culture);
 }

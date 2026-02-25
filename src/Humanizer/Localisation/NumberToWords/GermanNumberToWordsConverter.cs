@@ -1,3 +1,10 @@
+```csharp
 ﻿namespace Humanizer;
 
-class GermanNumberToWordsConverter : GermanNumberToWordsConverterBase;
+/// <summary>
+/// Converts numbers to their German word representation.
+/// </summary>
+class GermanNumberToWordsConverter : GermanNumberToWordsConverterBase
+{
+}
+```

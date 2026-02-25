@@ -1,8 +1,16 @@
 ﻿namespace tr;
 
+/// <summary>
+/// Tests for the TimeSpan humanization in Turkish.
+/// </summary>
 [UseCulture("tr")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of years from days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to years.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 yıl")]
@@ -12,6 +20,11 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of months from days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to months.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 ay")]
@@ -21,6 +34,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of weeks from days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to weeks.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(14, "2 hafta")]
     [InlineData(7, "1 hafta")]
@@ -30,6 +48,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of days from days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to days.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(6, "6 gün")]
     [InlineData(2, "2 gün")]
@@ -39,6 +62,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of hours from hours.
+    /// </summary>
+    /// <param name="hours">The number of hours to convert to hours.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(2, "2 saat")]
     [InlineData(1, "1 saat")]
@@ -48,6 +76,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of minutes from minutes.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to minutes.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(2, "2 dakika")]
     [InlineData(1, "1 dakika")]
@@ -57,6 +90,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of seconds from seconds.
+    /// </summary>
+    /// <param name="seconds">The number of seconds to convert to seconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(2, "2 saniye")]
     [InlineData(1, "1 saniye")]
@@ -66,6 +104,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of milliseconds from milliseconds.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to milliseconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(2, "2 milisaniye")]
     [InlineData(1, "1 milisaniye")]
@@ -75,6 +118,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of zero time.
+    /// </summary>
     [Fact]
     public void NoTime()
     {
@@ -83,6 +129,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal("0 milisaniye", actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of zero time to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords()
     {

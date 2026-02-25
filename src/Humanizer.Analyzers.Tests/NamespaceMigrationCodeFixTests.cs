@@ -5,8 +5,15 @@ using VerifyCS = Humanizer.Analyzers.Tests.CSharpCodeFixVerifier<
 
 namespace Humanizer.Analyzers.Tests;
 
+/// <summary>
+/// Contains tests for the <see cref="NamespaceMigrationCodeFixProvider"/>.
+/// </summary>
 public class NamespaceMigrationCodeFixTests
 {
+    /// <summary>
+    /// Tests the code fix for using the <c>Humanizer.Bytes</c> namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixUsingHumanizerBytes()
     {
@@ -29,6 +36,10 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
+    /// <summary>
+    /// Tests the code fix for using the <c>Humanizer.Localisation</c> namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixUsingHumanizerLocalisation()
     {
@@ -51,6 +62,10 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
+    /// <summary>
+    /// Tests the code fix for using the <c>Humanizer.Configuration</c> namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixUsingHumanizerConfiguration()
     {
@@ -73,8 +88,10 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
-
-
+    /// <summary>
+    /// Tests the code fix for using the <c>Humanizer.Localisation.Formatters</c> namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixUsingHumanizerLocalisationFormatters()
     {
@@ -97,6 +114,10 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
+    /// <summary>
+    /// Tests the code fix for using the <c>Humanizer.Inflections</c> namespace.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixUsingHumanizerInflections()
     {
@@ -119,6 +140,10 @@ class TestClass { }
         await VerifyCS.VerifyCodeFixAsync(test, expected, fixedCode);
     }
 
+    /// <summary>
+    /// Tests the code fix for qualified name usage of <c>Humanizer.Bytes.IFormatter</c>.
+    /// </summary>
+    /// <returns>A task representing the asynchronous operation.</returns>
     [Fact]
     public async Task FixQualifiedNameUsage()
     {

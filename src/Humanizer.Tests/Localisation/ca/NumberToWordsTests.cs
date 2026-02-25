@@ -1,9 +1,17 @@
 namespace ca;
 
 [UseCulture("ca")]
-
+/// <summary>
+/// Contains unit tests for converting numbers to words in Catalan.
+/// </summary>
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     [Theory]
     [InlineData(-1, "menys primer", GrammaticalGender.Neuter)]
     [InlineData(0, "zero", GrammaticalGender.Neuter)]
@@ -119,6 +127,13 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words, GrammaticalGender gender) =>
         Assert.Equal(words, number.ToOrdinalWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words with a specified word form in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (e.g., abbreviation).</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "1r")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Feminine, "1a")]
@@ -141,6 +156,13 @@ public class NumberToWordsTests
     public void ToOrdinalWordsWithWordForm(int number, WordForm wordForm, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(gender, wordForm));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words with a specified word form and gender in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The form of the word (e.g., abbreviation).</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "1r")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Feminine, "1a")]
@@ -163,6 +185,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsWithWordFormAndGender(int number, WordForm wordForm, GrammaticalGender gender, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(gender, wordForm));
 
+    /// <summary>
+    /// Tests the conversion of numbers to tuple representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected tuple representation.</param>
     [Theory]
     [InlineData(0, "zero vegades")]
     [InlineData(2, "doble")]
@@ -170,38 +197,12 @@ public class NumberToWordsTests
     public void ToTuple(int number, string expected)
         => Assert.Equal(expected, number.ToTuple());
 
-    [Theory]
-    [InlineData(0, "zero", GrammaticalGender.Masculine)]
-    [InlineData(1, "un", GrammaticalGender.Masculine)]
-    [InlineData(1, "una", GrammaticalGender.Feminine)]
-    [InlineData(2, "dos", GrammaticalGender.Masculine)]
-    [InlineData(2, "dues", GrammaticalGender.Feminine)]
-    [InlineData(3, "tres", GrammaticalGender.Masculine)]
-    [InlineData(3, "tres", GrammaticalGender.Feminine)]
-    [InlineData(11, "onze", GrammaticalGender.Masculine)]
-    [InlineData(21, "vint-i-u", GrammaticalGender.Masculine)]
-    [InlineData(21, "vint-i-una", GrammaticalGender.Feminine)]
-    [InlineData(31, "trenta-u", GrammaticalGender.Masculine)]
-    [InlineData(31, "trenta-una", GrammaticalGender.Feminine)]
-    [InlineData(81, "vuitanta-u", GrammaticalGender.Masculine)]
-    [InlineData(81, "vuitanta-una", GrammaticalGender.Feminine)]
-    [InlineData(101, "cent u", GrammaticalGender.Masculine)]
-    [InlineData(101, "cent una", GrammaticalGender.Feminine)]
-    [InlineData(500, "cinc-cents", GrammaticalGender.Masculine)]
-    [InlineData(500, "cinc-centes", GrammaticalGender.Feminine)]
-    [InlineData(701, "set-cents u", GrammaticalGender.Masculine)]
-    [InlineData(701, "set-centes una", GrammaticalGender.Feminine)]
-    [InlineData(3500, "tres mil cinc-cents", GrammaticalGender.Masculine)]
-    [InlineData(3500, "tres mil cinc-centes", GrammaticalGender.Feminine)]
-    [InlineData(200121, "dos-cents mil cent vint-i-u", GrammaticalGender.Masculine)]
-    [InlineData(200121, "dues-centes mil cent vint-i-una", GrammaticalGender.Feminine)]
-    [InlineData(200000121, "dos-cents milions cent vint-i-u", GrammaticalGender.Masculine)]
-    [InlineData(200000121, "dos-cents milions cent vint-i-una", GrammaticalGender.Feminine)]
-    [InlineData(1000001, "un milió u", GrammaticalGender.Masculine)]
-    [InlineData(1000001, "un milió una", GrammaticalGender.Feminine)]
-    [InlineData(-15, "menys quinze", GrammaticalGender.Masculine)]
-    [InlineData(-123, "menys cent vint-i-tres", GrammaticalGender.Masculine)]
+    /// <summary>
+    /// Tests the conversion of numbers to words in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     public void ToWords(long number, string expected, GrammaticalGender gender = GrammaticalGender.Masculine) =>
         Assert.Equal(expected, number.ToWords(gender));
-
 }

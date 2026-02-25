@@ -1,9 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace Humanizer;
 
+/// <summary>
+/// Converts a TimeOnly value to a clock notation string in Brazilian Portuguese.
+/// </summary>
 class BrazilianPortugueseTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
 {
+    /// <summary>
+    /// Converts the specified time to a clock notation string.
+    /// </summary>
+    /// <param name="time">The time to convert.</param>
+    /// <param name="roundToNearestFive">Specifies whether to round the minutes to the nearest five.</param>
+    /// <returns>A string representing the time in clock notation.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the time is not valid.</exception>
     public string Convert(TimeOnly time, ClockNotationRounding roundToNearestFive)
     {
         switch (time)

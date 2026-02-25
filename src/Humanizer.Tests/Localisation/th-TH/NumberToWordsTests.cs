@@ -1,8 +1,16 @@
 ﻿namespace thTH;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Thai language.
+/// </summary>
 [UseCulture("th-TH")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the <see cref="ToWords(int)"/> method with various integer inputs.
+    /// </summary>
+    /// <param name="number">The integer number to convert to words.</param>
+    /// <param name="expected">The expected Thai words representation of the number.</param>
     [InlineData(1, "หนึ่ง")]
     [InlineData(10, "สิบ")]
     [InlineData(11, "สิบเอ็ด")]

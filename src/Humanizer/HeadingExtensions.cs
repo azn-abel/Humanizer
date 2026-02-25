@@ -22,8 +22,19 @@ public enum HeadingStyle
 /// </summary>
 public static class HeadingExtensions
 {
+    /// <summary>
+    /// An array of headings in full format.
+    /// </summary>
     internal static readonly string[] Headings = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    
+    /// <summary>
+    /// An array of headings in abbreviated format.
+    /// </summary>
     internal static readonly string[] HeadingsShort = ["N_Short", "NNE_Short", "NE_Short", "ENE_Short", "E_Short", "ESE_Short", "SE_Short", "SSE_Short", "S_Short", "SSW_Short", "SW_Short", "WSW_Short", "W_Short", "WNW_Short", "NW_Short", "NNW_Short"];
+    
+    /// <summary>
+    /// An array of characters representing heading arrows.
+    /// </summary>
     internal static readonly char[] HeadingArrows = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 
     // https://stackoverflow.com/a/7490772/1720761
@@ -53,6 +64,7 @@ public static class HeadingExtensions
     /// This representation has a maximum deviation of 22.5 degrees.
     /// </summary>
     /// <returns>The heading arrow.</returns>
+    /// <param name="heading">The heading value</param>
     public static char ToHeadingArrow(this double heading)
     {
         var val = (int)(heading / 45 + .5);
@@ -96,6 +108,8 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the heading arrow.
     /// </summary>
+    /// <param name="heading">The heading arrow character</param>
+    /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromHeadingArrow(this char heading)
     {
         var index = Array.IndexOf(HeadingArrows, heading);
@@ -111,6 +125,8 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the heading arrow.
     /// </summary>
+    /// <param name="heading">The heading arrow as a string</param>
+    /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromHeadingArrow(this string heading)
     {
         ArgumentNullException.ThrowIfNull(heading);

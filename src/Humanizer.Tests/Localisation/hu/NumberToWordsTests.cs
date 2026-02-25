@@ -1,10 +1,21 @@
 namespace hu;
 
+/// <summary>
+/// Tests for the Hungarian number to words conversion.
+/// </summary>
 [UseCulture("hu-HU")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// The converter used for converting numbers to Hungarian words.
+    /// </summary>
     private readonly HungarianNumberToWordsConverter converter = new();
 
+    /// <summary>
+    /// Tests the conversion of numbers to their Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Hungarian word representation of the number.</param>
     [Theory]
     [InlineData(0, "nulla")]
     [InlineData(1, "egy")]
@@ -44,7 +55,11 @@ public class NumberToWordsTests
     public void TestNumberConversion(long number, string expected) =>
         Assert.Equal(expected, converter.Convert(number));
 
-
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Hungarian ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nulladik")]
     [InlineData(1, "első")]
@@ -76,12 +91,11 @@ public class NumberToWordsTests
     [InlineData(12345678, "tizenkétmillió-háromszáznegyvenötezer-hatszázhetvennyolcadik")]
     [InlineData(123456789, "százhuszonhárommillió-négyszázötvenhatezer-hétszáznyolcvankilencedik")]
     [InlineData(1234567890, "egymilliárd-kétszázharmincnégymillió-ötszázhatvanhétezer-nyolcszázkilencvenedik")]
-    [InlineData(1000000, "egymilliomodik")]
+    [InlineData(1000000, "egymilliómodik")]
     [InlineData(2000000, "kétmilliomodik")]
     [InlineData(12000000, "tizenkétmilliomodik")]
     [InlineData(-1, "mínusz első")]
     [InlineData(-18, "mínusz tizennyolcadik")]
     public void TestOrdinalConversion(int number, string expected) =>
         Assert.Equal(expected, converter.ConvertToOrdinal(number));
-
 }

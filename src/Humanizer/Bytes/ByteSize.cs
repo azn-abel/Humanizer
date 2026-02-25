@@ -1,25 +1,3 @@
-//The MIT License (MIT)
-
-//Copyright (c) 2013-2014 Omar Khudeira (http://omar.io)
-
-//Permission is hereby granted, free of charge, to any person obtaining a copy
-//of this software and associated documentation files (the "Software"), to deal
-//in the Software without restriction, including without limitation the rights
-//to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-//copies of the Software, and to permit persons to whom the Software is
-//furnished to do so, subject to the following conditions:
-
-//The above copyright notice and this permission notice shall be included in
-//all copies or substantial portions of the Software.
-
-//THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-//FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-//AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-//LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-//OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-//THE SOFTWARE.
-
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
@@ -27,6 +5,10 @@ using static System.Globalization.NumberStyles;
 
 namespace Humanizer;
 #pragma warning disable 1591
+
+/// <summary>
+/// Represents a size in bytes and provides methods for converting between different units of data size.
+/// </summary>
 public struct ByteSize(double byteSize) :
     IComparable<ByteSize>,
     IEquatable<ByteSize>,
@@ -35,37 +17,141 @@ public struct ByteSize(double byteSize) :
 {
     static readonly ConditionalWeakTable<NumberFormatInfo, HashSet<char>> NumberFormatSpecialCharsCache = new();
 
+    /// <summary>
+    /// The minimum value of ByteSize, equivalent to the smallest possible byte size.
+    /// </summary>
     public static readonly ByteSize MinValue = FromBits(long.MinValue);
+
+    /// <summary>
+    /// The maximum value of ByteSize, equivalent to the largest possible byte size.
+    /// </summary>
     public static readonly ByteSize MaxValue = FromBits(long.MaxValue);
 
+    /// <summary>
+    /// The number of bits in a byte.
+    /// </summary>
     public const long BitsInByte = 8;
+
+    /// <summary>
+    /// The number of bytes in a kilobyte.
+    /// </summary>
     public const long BytesInKilobyte = 1024;
+
+    /// <summary>
+    /// The number of bytes in a megabyte.
+    /// </summary>
     public const long BytesInMegabyte = 1048576;
+
+    /// <summary>
+    /// The number of bytes in a gigabyte.
+    /// </summary>
     public const long BytesInGigabyte = 1073741824;
+
+    /// <summary>
+    /// The number of bytes in a terabyte.
+    /// </summary>
     public const long BytesInTerabyte = 1099511627776;
 
+    /// <summary>
+    /// The symbol representing bits.
+    /// </summary>
     public const string BitSymbol = "b";
+
+    /// <summary>
+    /// The word representing a bit.
+    /// </summary>
     public const string Bit = "bit";
+
+    /// <summary>
+    /// The symbol representing bytes.
+    /// </summary>
     public const string ByteSymbol = "B";
+
+    /// <summary>
+    /// The word representing a byte.
+    /// </summary>
     public const string Byte = "byte";
+
+    /// <summary>
+    /// The symbol representing kilobytes.
+    /// </summary>
     public const string KilobyteSymbol = "KB";
+
+    /// <summary>
+    /// The word representing a kilobyte.
+    /// </summary>
     public const string Kilobyte = "kilobyte";
+
+    /// <summary>
+    /// The symbol representing megabytes.
+    /// </summary>
     public const string MegabyteSymbol = "MB";
+
+    /// <summary>
+    /// The word representing a megabyte.
+    /// </summary>
     public const string Megabyte = "megabyte";
+
+    /// <summary>
+    /// The symbol representing gigabytes.
+    /// </summary>
     public const string GigabyteSymbol = "GB";
+
+    /// <summary>
+    /// The word representing a gigabyte.
+    /// </summary>
     public const string Gigabyte = "gigabyte";
+
+    /// <summary>
+    /// The symbol representing terabytes.
+    /// </summary>
     public const string TerabyteSymbol = "TB";
+
+    /// <summary>
+    /// The word representing a terabyte.
+    /// </summary>
     public const string Terabyte = "terabyte";
 
+    /// <summary>
+    /// Gets the number of bits represented by this ByteSize.
+    /// </summary>
     public long Bits { get; } = (long)Math.Ceiling(byteSize * BitsInByte);
+
+    /// <summary>
+    /// Gets the number of bytes represented by this ByteSize.
+    /// </summary>
     public double Bytes { get; } = byteSize;
+
+    /// <summary>
+    /// Gets the number of kilobytes represented by this ByteSize.
+    /// </summary>
     public double Kilobytes { get; } = byteSize / BytesInKilobyte;
+
+    /// <summary>
+    /// Gets the number of megabytes represented by this ByteSize.
+    /// </summary>
     public double Megabytes { get; } = byteSize / BytesInMegabyte;
+
+    /// <summary>
+    /// Gets the number of gigabytes represented by this ByteSize.
+    /// </summary>
     public double Gigabytes { get; } = byteSize / BytesInGigabyte;
+
+    /// <summary>
+    /// Gets the number of terabytes represented by this ByteSize.
+    /// </summary>
     public double Terabytes { get; } = byteSize / BytesInTerabyte;
 
+    /// <summary>
+    /// Gets the largest whole number symbol for the current ByteSize.
+    /// </summary>
     public readonly string LargestWholeNumberSymbol => GetLargestWholeNumberSymbol();
 
+    /// <summary>
+    /// Gets the largest whole number symbol for the current ByteSize, formatted according to the specified provider.
+    /// </summary>
+    /// <param name="provider">An optional format provider.</param>
+    /// <returns>The largest whole number symbol as a string.</returns>
     public readonly string GetLargestWholeNumberSymbol(IFormatProvider? provider = null)
     {
         var cultureFormatter = Configurator.GetFormatter(provider as CultureInfo);
@@ -99,8 +185,16 @@ public struct ByteSize(double byteSize) :
         return cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol: true);
     }
 
+    /// <summary>
+    /// Gets the largest whole number full word for the current ByteSize.
+    /// </summary>
     public readonly string LargestWholeNumberFullWord => GetLargestWholeNumberFullWord();
 
+    /// <summary>
+    /// Gets the largest whole number full word for the current ByteSize, formatted according to the specified provider.
+    /// </summary>
+    /// <param name="provider">An optional format provider.</param>
+    /// <returns>The largest whole number full word as a string.</returns>
     public readonly string GetLargestWholeNumberFullWord(IFormatProvider? provider = null)
     {
         var cultureFormatter = Configurator.GetFormatter(provider as CultureInfo);
@@ -134,6 +228,9 @@ public struct ByteSize(double byteSize) :
         return cultureFormatter.DataUnitHumanize(DataUnit.Bit, Bits, toSymbol: false);
     }
 
+    /// <summary>
+    /// Gets the largest whole number value represented by this ByteSize.
+    /// </summary>
     public readonly double LargestWholeNumberValue
     {
         get
@@ -168,23 +265,51 @@ public struct ByteSize(double byteSize) :
         }
     }
 
-    // Get ceiling because bis are whole units
-
+    /// <summary>
+    /// Creates a ByteSize from a specified number of bits.
+    /// </summary>
+    /// <param name="value">The number of bits.</param>
+    /// <returns>A ByteSize representing the specified number of bits.</returns>
     public static ByteSize FromBits(long value) =>
         new(value / (double)BitsInByte);
 
+    /// <summary>
+    /// Creates a ByteSize from a specified number of bytes.
+    /// </summary>
+    /// <param name="value">The number of bytes.</param>
+    /// <returns>A ByteSize representing the specified number of bytes.</returns>
     public static ByteSize FromBytes(double value) =>
         new(value);
 
+    /// <summary>
+    /// Creates a ByteSize from a specified number of kilobytes.
+    /// </summary>
+    /// <param name="value">The number of kilobytes.</param>
+    /// <returns>A ByteSize representing the specified number of kilobytes.</returns>
     public static ByteSize FromKilobytes(double value) =>
         new(value * BytesInKilobyte);
 
+    /// <summary>
+    /// Creates a ByteSize from a specified number of megabytes.
+    /// </summary>
+    /// <param name="value">The number of megabytes.</param>
+    /// <returns>A ByteSize representing the specified number of megabytes.</returns>
     public static ByteSize FromMegabytes(double value) =>
         new(value * BytesInMegabyte);
 
+    /// <summary>
+    /// Creates a ByteSize from a specified number of gigabytes.
+    /// </summary>
+    /// <param name="value">The number of gigabytes.</param>
+    /// <returns>A ByteSize representing the specified number of gigabytes.</returns>
     public static ByteSize FromGigabytes(double value) =>
         new(value * BytesInGigabyte);
 
+    /// <summary>
+    /// Creates a ByteSize from a specified number of terabytes.
+    /// </summary>
+    /// <param name="value">The number of terabytes.</param>
+    /// <returns>A ByteSize representing the specified number of terabytes.</returns>
     public static ByteSize FromTerabytes(double value) =>
         new(value * BytesInTerabyte);
 
@@ -192,11 +317,17 @@ public struct ByteSize(double byteSize) :
     /// Converts the value of the current ByteSize object to a string.
     /// The metric prefix symbol (bit, byte, kilo, mega, giga, tera) used is
     /// the largest metric prefix such that the corresponding value is greater
-    ///  than or equal to one.
+    /// than or equal to one.
     /// </summary>
+    /// <returns>A string representation of the current ByteSize.</returns>
     public readonly override string ToString() =>
         ToString(NumberFormatInfo.CurrentInfo);
 
+    /// <summary>
+    /// Converts the value of the current ByteSize object to a string using the specified format provider.
+    /// </summary>
+    /// <param name="provider">An optional format provider.</param>
+    /// <returns>A string representation of the current ByteSize.</returns>
     public readonly string ToString(IFormatProvider? provider)
     {
         provider ??= CultureInfo.CurrentCulture;
@@ -204,9 +335,20 @@ public struct ByteSize(double byteSize) :
         return string.Format(provider, "{0:0.##} {1}", LargestWholeNumberValue, GetLargestWholeNumberSymbol(provider));
     }
 
+    /// <summary>
+    /// Converts the value of the current ByteSize object to a string using the specified format.
+    /// </summary>
+    /// <param name="format">An optional format string.</param>
+    /// <returns>A string representation of the current ByteSize.</returns>
     public readonly string ToString(string? format) =>
         ToString(format, NumberFormatInfo.CurrentInfo);
 
+    /// <summary>
+    /// Converts the value of the current ByteSize object to a string using the specified format and format provider.
+    /// </summary>
+    /// <param name="format">An optional format string.</param>
+    /// <param name="provider">An optional format provider.</param>
+    /// <returns>A string representation of the current ByteSize.</returns>
     public readonly string ToString(string? format, IFormatProvider? provider) =>
         ToString(format, provider, toSymbol: true);
 
@@ -281,14 +423,22 @@ public struct ByteSize(double byteSize) :
     }
 
     /// <summary>
-    /// Converts the value of the current ByteSize object to a string with
-    /// full words. The metric prefix symbol (bit, byte, kilo, mega, giga,
-    /// tera) used is the largest metric prefix such that the corresponding
-    /// value is greater than or equal to one.
+    /// Converts the value of the current ByteSize object to a string with full words.
+    /// The metric prefix symbol (bit, byte, kilo, mega, giga, tera) used is
+    /// the largest metric prefix such that the corresponding value is greater
+    /// than or equal to one.
     /// </summary>
+    /// <param name="format">An optional format string.</param>
+    /// <param name="provider">An optional format provider.</param>
+    /// <returns>A string representation of the current ByteSize in full words.</returns>
     public readonly string ToFullWords(string? format = null, IFormatProvider? provider = null) =>
         ToString(format, provider, toSymbol: false);
 
+    /// <summary>
+    /// Determines whether the specified object is equal to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The object to compare with the current ByteSize.</param>
+    /// <returns>true if the specified object is equal to the current ByteSize; otherwise, false.</returns>
     public readonly override bool Equals(object? value)
     {
         if (value == null)
@@ -309,12 +459,27 @@ public struct ByteSize(double byteSize) :
         return Equals(other);
     }
 
+    /// <summary>
+    /// Determines whether the specified ByteSize is equal to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The ByteSize to compare with the current ByteSize.</param>
+    /// <returns>true if the specified ByteSize is equal to the current ByteSize; otherwise, false.</returns>
     public readonly bool Equals(ByteSize value) =>
         Bits == value.Bits;
 
+    /// <summary>
+    /// Returns the hash code for the current ByteSize.
+    /// </summary>
+    /// <returns>A hash code for the current ByteSize.</returns>
     public readonly override int GetHashCode() =>
         Bits.GetHashCode();
 
+    /// <summary>
+    /// Compares the current ByteSize to another object.
+    /// </summary>
+    /// <param name="obj">The object to compare with the current ByteSize.</param>
+    /// <returns>A signed integer that indicates the relative order of the objects being compared.</returns>
+    /// <exception cref="ArgumentException">Thrown when the specified object is not a ByteSize.</exception>
     public readonly int CompareTo(object? obj)
     {
         if (obj == null)
@@ -330,75 +495,209 @@ public struct ByteSize(double byteSize) :
         throw new ArgumentException("Object is not a ByteSize");
     }
 
+    /// <summary>
+    /// Compares the current ByteSize to another ByteSize.
+    /// </summary>
+    /// <param name="other">The ByteSize to compare with the current ByteSize.</param>
+    /// <returns>A signed integer that indicates the relative order of the ByteSizes being compared.</returns>
     public readonly int CompareTo(ByteSize other) =>
         Bits.CompareTo(other.Bits);
 
+    /// <summary>
+    /// Adds the specified ByteSize to the current ByteSize.
+    /// </summary>
+    /// <param name="bs">The ByteSize to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified ByteSize.</returns>
     public readonly ByteSize Add(ByteSize bs) =>
         new(Bytes + bs.Bytes);
 
+    /// <summary>
+    /// Adds the specified number of bits to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of bits to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of bits.</returns>
     public readonly ByteSize AddBits(long value) =>
         this + FromBits(value);
 
+    /// <summary>
+    /// Adds the specified number of bytes to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of bytes to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of bytes.</returns>
     public readonly ByteSize AddBytes(double value) =>
         this + FromBytes(value);
 
+    /// <summary>
+    /// Adds the specified number of kilobytes to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of kilobytes to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of kilobytes.</returns>
     public readonly ByteSize AddKilobytes(double value) =>
         this + FromKilobytes(value);
 
+    /// <summary>
+    /// Adds the specified number of megabytes to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of megabytes to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of megabytes.</returns>
     public readonly ByteSize AddMegabytes(double value) =>
         this + FromMegabytes(value);
 
+    /// <summary>
+    /// Adds the specified number of gigabytes to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of gigabytes to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of gigabytes.</returns>
     public readonly ByteSize AddGigabytes(double value) =>
         this + FromGigabytes(value);
 
+    /// <summary>
+    /// Adds the specified number of terabytes to the current ByteSize.
+    /// </summary>
+    /// <param name="value">The number of terabytes to add.</param>
+    /// <returns>A new ByteSize that is the sum of the current ByteSize and the specified number of terabytes.</returns>
     public readonly ByteSize AddTerabytes(double value) =>
         this + FromTerabytes(value);
 
+    /// <summary>
+    /// Subtracts the specified ByteSize from the current ByteSize.
+    /// </summary>
+    /// <param name="bs">The ByteSize to subtract.</param>
+    /// <returns>A new ByteSize that is the difference between the current ByteSize and the specified ByteSize.</returns>
     public readonly ByteSize Subtract(ByteSize bs) =>
         new(Bytes - bs.Bytes);
 
+    /// <summary>
+    /// Adds two ByteSize instances.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>A new ByteSize that is the sum of the two ByteSizes.</returns>
     public static ByteSize operator +(ByteSize b1, ByteSize b2) =>
         new(b1.Bytes + b2.Bytes);
 
+    /// <summary>
+    /// Subtracts one ByteSize from another.
+    /// </summary>
+    /// <param name="b1">The ByteSize to subtract from.</param>
+    /// <param name="b2">The ByteSize to subtract.</param>
+    /// <returns>A new ByteSize that is the difference between the two ByteSizes.</returns>
     public static ByteSize operator -(ByteSize b1, ByteSize b2) =>
         new(b1.Bytes - b2.Bytes);
 
+    /// <summary>
+    /// Increments the value of the ByteSize by one.
+    /// </summary>
+    /// <param name="b">The ByteSize to increment.</param>
+    /// <returns>A new ByteSize that is the incremented value.</returns>
     public static ByteSize operator ++(ByteSize b) =>
         new(b.Bytes + 1);
 
+    /// <summary>
+    /// Negates the value of the ByteSize.
+    /// </summary>
+    /// <param name="b">The ByteSize to negate.</param>
+    /// <returns>A new ByteSize that is the negated value.</returns>
     public static ByteSize operator -(ByteSize b) =>
         new(-b.Bytes);
 
+    /// <summary>
+    /// Decrements the value of the ByteSize by one.
+    /// </summary>
+    /// <param name="b">The ByteSize to decrement.</param>
+    /// <returns>A new ByteSize that is the decremented value.</returns>
     public static ByteSize operator --(ByteSize b) =>
         new(b.Bytes - 1);
 
+    /// <summary>
+    /// Determines whether two ByteSize instances are equal.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the two ByteSizes are equal; otherwise, false.</returns>
     public static bool operator ==(ByteSize b1, ByteSize b2) =>
         b1.Bits == b2.Bits;
 
+    /// <summary>
+    /// Determines whether two ByteSize instances are not equal.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the two ByteSizes are not equal; otherwise, false.</returns>
     public static bool operator !=(ByteSize b1, ByteSize b2) =>
         b1.Bits != b2.Bits;
 
+    /// <summary>
+    /// Determines whether the first ByteSize is less than the second ByteSize.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the first ByteSize is less than the second; otherwise, false.</returns>
     public static bool operator <(ByteSize b1, ByteSize b2) =>
         b1.Bits < b2.Bits;
 
+    /// <summary>
+    /// Determines whether the first ByteSize is less than or equal to the second ByteSize.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the first ByteSize is less than or equal to the second; otherwise, false.</returns>
     public static bool operator <=(ByteSize b1, ByteSize b2) =>
         b1.Bits <= b2.Bits;
 
+    /// <summary>
+    /// Determines whether the first ByteSize is greater than the second ByteSize.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the first ByteSize is greater than the second; otherwise, false.</returns>
     public static bool operator >(ByteSize b1, ByteSize b2) =>
         b1.Bits > b2.Bits;
 
+    /// <summary>
+    /// Determines whether the first ByteSize is greater than or equal to the second ByteSize.
+    /// </summary>
+    /// <param name="b1">The first ByteSize.</param>
+    /// <param name="b2">The second ByteSize.</param>
+    /// <returns>true if the first ByteSize is greater than or equal to the second; otherwise, false.</returns>
     public static bool operator >=(ByteSize b1, ByteSize b2) =>
         b1.Bits >= b2.Bits;
 
+    /// <summary>
+    /// Tries to parse a string representation of a ByteSize.
+    /// </summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="result">When this method returns, contains the parsed ByteSize if the parse operation succeeded, or default(ByteSize) if it failed.</param>
+    /// <returns>true if the parse operation succeeded; otherwise, false.</returns>
     public static bool TryParse(string? s, out ByteSize result) =>
         TryParse(s, null, out result);
 
+    /// <summary>
+    /// Tries to parse a CharSpan representation of a ByteSize.
+    /// </summary>
+    /// <param name="s">The CharSpan to parse.</param>
+    /// <param name="result">When this method returns, contains the parsed ByteSize if the parse operation succeeded, or default(ByteSize) if it failed.</param>
+    /// <returns>true if the parse operation succeeded; otherwise, false.</returns>
     public static bool TryParse(CharSpan s, out ByteSize result) =>
         TryParse(s, null, out result);
 
+    /// <summary>
+    /// Tries to parse a string representation of a ByteSize using a specified format provider.
+    /// </summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="formatProvider">An optional format provider.</param>
+    /// <param name="result">When this method returns, contains the parsed ByteSize if the parse operation succeeded, or default(ByteSize) if it failed.</param>
+    /// <returns>true if the parse operation succeeded; otherwise, false.</returns>
     public static bool TryParse(string? s, IFormatProvider? formatProvider, out ByteSize result) =>
         TryParse(s.AsSpan(), formatProvider, out result);
 
+    /// <summary>
+    /// Tries to parse a CharSpan representation of a ByteSize using a specified format provider.
+    /// </summary>
+    /// <param name="s">The CharSpan to parse.</param>
+    /// <param name="formatProvider">An optional format provider.</param>
+    /// <param name="result">When this method returns, contains the parsed ByteSize if the parse operation succeeded, or default(ByteSize) if it failed.</param>
+    /// <returns>true if the parse operation succeeded; otherwise, false.</returns>
     public static bool TryParse(CharSpan s, IFormatProvider? formatProvider, out ByteSize result)
     {
         // Arg checking
@@ -524,9 +823,24 @@ public struct ByteSize(double byteSize) :
         return true;
     }
 
+    /// <summary>
+    /// Parses a string representation of a ByteSize.
+    /// </summary>
+    /// <param name="s">The string to parse.</param>
+    /// <returns>A ByteSize representing the parsed value.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the input string is null.</exception>
+    /// <exception cref="FormatException">Thrown when the input string is not in the correct format.</exception>
     public static ByteSize Parse(string s) =>
         Parse(s, null);
 
+    /// <summary>
+    /// Parses a string representation of a ByteSize using a specified format provider.
+    /// </summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="formatProvider">An optional format provider.</param>
+    /// <returns>A ByteSize representing the parsed value.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the input string is null.</exception>
+    /// <exception cref="FormatException">Thrown when the input string is not in the correct format.</exception>
     public static ByteSize Parse(string s, IFormatProvider? formatProvider)
     {
         ArgumentNullException.ThrowIfNull(s);

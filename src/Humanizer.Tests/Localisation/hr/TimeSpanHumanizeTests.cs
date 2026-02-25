@@ -1,8 +1,16 @@
 ﻿namespace hr;
 
+/// <summary>
+/// Contains unit tests for humanizing time spans in the Croatian language.
+/// </summary>
 [UseCulture("hr-HR")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of time spans in years.
+    /// </summary>
+    /// <param name="days">The number of days to convert into years.</param>
+    /// <param name="expected">The expected humanized string representation of the time span.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 godina")]
@@ -12,6 +20,11 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in months.
+    /// </summary>
+    /// <param name="days">The number of days to convert into months.</param>
+    /// <param name="expected">The expected humanized string representation of the time span.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 mjesec")]
@@ -21,6 +34,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in days.
+    /// </summary>
+    /// <param name="days">The number of days to convert into days.</param>
+    /// <param name="expected">The expected humanized string representation of the time span.</param>
     [Theory]
     [InlineData(1, "1 dan")]
     [InlineData(2, "2 dana")]

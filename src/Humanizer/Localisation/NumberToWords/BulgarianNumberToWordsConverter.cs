@@ -1,7 +1,9 @@
 namespace Humanizer;
 
-class BulgarianNumberToWordsConverter() :
-    GenderedNumberToWordsConverter(GrammaticalGender.Neuter)
+/// <summary>
+/// Converts numbers to their Bulgarian word representation.
+/// </summary>
+class BulgarianNumberToWordsConverter : GenderedNumberToWordsConverter
 {
     static readonly string[] UnitsMap =
     [
@@ -35,9 +37,22 @@ class BulgarianNumberToWordsConverter() :
         "осемнадесет", "деветнадесет"
     ];
 
+    /// <summary>
+    /// Converts a number to its word representation in Bulgarian.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "и" for conjunction.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true) =>
         InnerConvert(input, gender, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Bulgarian.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int input, GrammaticalGender gender) =>
         InnerConvert(input, gender, true);
 
@@ -66,6 +81,17 @@ class BulgarianNumberToWordsConverter() :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Collects parts of the number in words based on the specified divisor and grammatical gender.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates if the conversion is for ordinal numbers.</param>
+    /// <param name="divisor">The divisor for the current part.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="singular">The singular form of the word.</param>
+    /// <param name="plural">The plural form of the word.</param>
+    /// <param name="ordinal">The ordinal form of the word.</param>
     static void CollectParts(List<string> parts, ref long number, bool isOrdinal, long divisor, GrammaticalGender gender, string singular, string plural, string ordinal)
     {
         if (number < divisor)
@@ -93,6 +119,13 @@ class BulgarianNumberToWordsConverter() :
         }
     }
 
+    /// <summary>
+    /// Collects parts of the number that are less than one thousand in words.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates if the conversion is for ordinal numbers.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     static void CollectPartsUnderOneThousand(List<string> parts, ref long number, bool isOrdinal, GrammaticalGender gender)
     {
         if (number == 0)
@@ -146,6 +179,12 @@ class BulgarianNumberToWordsConverter() :
         }
     }
 
+    /// <summary>
+    /// Gets the unit word for a given number and grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to get the unit for.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The unit word representation of the number.</returns>
     static string GetUnit(long number, GrammaticalGender gender) =>
         (number, gender) switch
         {
@@ -155,6 +194,11 @@ class BulgarianNumberToWordsConverter() :
             _ => UnitsMap[number],
         };
 
+    /// <summary>
+    /// Gets the ordinal representation of zero based on grammatical gender.
+    /// </summary>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal representation of zero.</returns>
     static string OrdinalZero(GrammaticalGender gender) =>
         gender switch
         {
@@ -164,6 +208,12 @@ class BulgarianNumberToWordsConverter() :
             _ => throw new ArgumentOutOfRangeException(nameof(gender), gender, null)
         };
 
+    /// <summary>
+    /// Converts a word to its ordinal form based on grammatical gender.
+    /// </summary>
+    /// <param name="word">The word to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal form of the word.</returns>
     static string ToOrdinalOverAHundred(string word, GrammaticalGender gender) =>
         gender switch
         {
@@ -173,6 +223,12 @@ class BulgarianNumberToWordsConverter() :
             _ => throw new ArgumentOutOfRangeException(nameof(gender))
         };
 
+    /// <summary>
+    /// Converts a word to its ordinal form for units and tens based on grammatical gender.
+    /// </summary>
+    /// <param name="word">The word to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal form of the word for units and tens.</returns>
     static string ToOrdinalUnitsAndTens(string word, GrammaticalGender gender) =>
         gender switch
         {

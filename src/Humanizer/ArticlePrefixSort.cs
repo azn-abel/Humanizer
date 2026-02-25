@@ -23,6 +23,7 @@ public static partial class EnglishArticle
     /// </summary>
     /// <param name="items">The input array of strings</param>
     /// <returns>Sorted string array</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the input array is empty.</exception>
     public static string[] AppendArticlePrefix(string[] items)
     {
         if (items.Length == 0)
@@ -110,6 +111,13 @@ public static partial class EnglishArticle
         return inserted;
     }
 
+    /// <summary>
+    /// Rearranges the article in the string by moving it to the front.
+    /// </summary>
+    /// <param name="item">The original string item.</param>
+    /// <param name="suffixLength">The length of the article suffix.</param>
+    /// <param name="totalLength">The total length of the article including the space.</param>
+    /// <returns>The rearranged string with the article prepended.</returns>
     static string RearrangeArticle(string item, int suffixLength, int totalLength)
     {
 #if NET6_0_OR_GREATER

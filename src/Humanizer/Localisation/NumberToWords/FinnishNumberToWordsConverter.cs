@@ -1,16 +1,35 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Finnish word representation.
+/// </summary>
 class FinnishNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of unit numbers to their Finnish word representations.
+    /// </summary>
     static readonly string[] UnitsMap = ["nolla", "yksi", "kaksi", "kolme", "neljä", "viisi", "kuusi", "seitsemän", "kahdeksan", "yhdeksän", "kymmenen"];
+
+    /// <summary>
+    /// A mapping of ordinal unit numbers to their Finnish word representations.
+    /// </summary>
     static readonly string[] OrdinalUnitsMap = ["nollas", "ensimmäinen", "toinen", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs", "kymmenes"];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number representations.
+    /// </summary>
     static readonly FrozenDictionary<int, string> OrdinalExceptions = new Dictionary<int, string>
     {
         {1, "yhdes" },
         {2, "kahdes" }
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a long integer to its Finnish word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Finnish word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input is outside the range of int.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -85,6 +104,12 @@ class FinnishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Concat(parts).Trim();
     }
 
+    /// <summary>
+    /// Gets the ordinal unit for a given number.
+    /// </summary>
+    /// <param name="number">The number to get the ordinal unit for.</param>
+    /// <param name="useExceptions">Indicates whether to use exceptions for specific numbers.</param>
+    /// <returns>The Finnish word representation of the ordinal unit.</returns>
     static string GetOrdinalUnit(int number, bool useExceptions)
     {
         if (useExceptions && OrdinalExceptions.TryGetValue(number, out var unit))
@@ -95,6 +120,12 @@ class FinnishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return OrdinalUnitsMap[number];
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Finnish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="useExceptions">Indicates whether to use exceptions for specific numbers.</param>
+    /// <returns>The Finnish word representation of the ordinal number.</returns>
     static string ToOrdinal(int number, bool useExceptions)
     {
         if (number == 0)
@@ -146,6 +177,11 @@ class FinnishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Finnish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Finnish word representation of the ordinal number.</returns>
     public override string ConvertToOrdinal(int number) =>
         ToOrdinal(number, false);
 }

@@ -1,8 +1,17 @@
 ﻿namespace @is;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Icelandic.
+/// </summary>
 [UseCulture("is")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding word representation in Icelandic.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     [Theory]
     [InlineData(0, "núll")]
     [InlineData(1, "einn")]
@@ -61,6 +70,11 @@ public class NumberToWordsTests
     public void IntToWords(long number, string expected, GrammaticalGender gender = GrammaticalGender.Masculine) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of long integers to their corresponding word representation in Icelandic.
+    /// </summary>
+    /// <param name="number">The long integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(100_000_000_000L, "eitt hundrað milljarðar")]
     [InlineData(1_000_000_000_000L, "ein billjón")]
@@ -72,6 +86,12 @@ public class NumberToWordsTests
     public void LongToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to their corresponding ordinal word representation in Icelandic.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     [Theory]
     [InlineData(0, "núllti")]
     [InlineData(1, "fyrsti")]

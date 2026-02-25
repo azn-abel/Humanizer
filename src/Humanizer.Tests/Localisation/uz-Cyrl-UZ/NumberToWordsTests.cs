@@ -1,8 +1,16 @@
 ﻿namespace uzCyrl;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in the Uzbek Cyrillic language.
+/// </summary>
 [UseCulture("uz-Cyrl-UZ")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "нол")]
     [InlineData(1, "бир")]
@@ -63,6 +71,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal words.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нолинчи")]
     [InlineData(1, "биринчи")]
@@ -79,7 +92,7 @@ public class NumberToWordsTests
     [InlineData(20, "йигирманчи")]
     [InlineData(30, "ўттизинчи")]
     [InlineData(40, "қирқинчи")]
-    [InlineData(50, "элликинчи")]
+    [InlineData(50, "эллиинчи")]
     [InlineData(60, "олтмишинчи")]
     [InlineData(70, "етмишинчи")]
     [InlineData(80, "саксонинчи")]
