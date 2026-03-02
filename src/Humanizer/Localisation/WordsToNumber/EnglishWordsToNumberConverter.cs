@@ -1,20 +1,41 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts English words representing numbers into their numeric form.
+/// </summary>
 internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberConverter
 {
     private const string OrdinalSuffixPattern = @"\b(\d+)(st|nd|rd|th)\b";
 
 #if NET7_0_OR_GREATER
+    /// <summary>
+    /// Generates a regex for matching ordinal suffixes.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance for matching ordinal suffixes.</returns>
     [GeneratedRegex(OrdinalSuffixPattern)]
     private static partial Regex OrdinalSuffixRegexGenerated();
     
+    /// <summary>
+    /// Gets the regex for matching ordinal suffixes.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance for matching ordinal suffixes.</returns>
     private static Regex OrdinalSuffixRegex() => OrdinalSuffixRegexGenerated();
 #else
+    /// <summary>
+    /// The regex field for matching ordinal suffixes.
+    /// </summary>
     private static readonly Regex OrdinalSuffixRegexField = new(OrdinalSuffixPattern, RegexOptions.Compiled);
 
+    /// <summary>
+    /// Gets the regex for matching ordinal suffixes.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance for matching ordinal suffixes.</returns>
     private static Regex OrdinalSuffixRegex() => OrdinalSuffixRegexField;
 #endif
 
+    /// <summary>
+    /// A dictionary mapping number words to their numeric values.
+    /// </summary>
     private static readonly FrozenDictionary<string, int> NumbersMap = new Dictionary<string, int>
     {
         {"zero",0}, {"one",1}, {"two",2}, {"three",3}, {"four",4}, {"five",5},
@@ -27,6 +48,9 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         {"million", 1_000_000}, {"billion", 1_000_000_000}
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// A dictionary mapping ordinal words to their numeric values.
+    /// </summary>
     private static readonly FrozenDictionary<string, int> OrdinalsMap = new Dictionary<string, int>
     {
         {"first",1}, {"second",2}, {"third",3}, {"fourth",4}, {"fifth",5},
@@ -38,6 +62,12 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         {"eightieth",80}, {"ninetieth",90}, {"hundredth",100}, {"thousandth",1000}
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a string of words representing a number into its numeric form.
+    /// </summary>
+    /// <param name="words">The words representing the number.</param>
+    /// <returns>The numeric value of the words.</returns>
+    /// <exception cref="ArgumentException">Thrown when the input words cannot be recognized as a number.</exception>
     public override int Convert(string words)
     {
         if (!TryConvert(words, out var result, out var unrecognizedword))
@@ -48,8 +78,22 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         return result;
     }
 
+    /// <summary>
+    /// Attempts to convert a string of words representing a number into its numeric form.
+    /// </summary>
+    /// <param name="words">The words representing the number.</param>
+    /// <param name="result">The numeric value of the words if conversion is successful.</param>
+    /// <returns><c>true</c> if conversion is successful; otherwise, <c>false</c>.</returns>
     public override bool TryConvert(string words, out int result) => TryConvert(words, out result, out _);
 
+    /// <summary>
+    /// Attempts to convert a string of words representing a number into its numeric form.
+    /// </summary>
+    /// <param name="words">The words representing the number.</param>
+    /// <param name="parsedValue">The numeric value of the words if conversion is successful.</param>
+    /// <param name="unrecognizedWord">The unrecognized word if conversion fails.</param>
+    /// <returns><c>true</c> if conversion is successful; otherwise, <c>false</c>.</returns>
+    /// <exception cref="ArgumentException">Thrown when the input words cannot be empty.</exception>
     public override bool TryConvert(string words, out int parsedValue, out string? unrecognizedWord)
     {
         if (string.IsNullOrWhiteSpace(words))
@@ -96,6 +140,13 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         return false;
     }
 
+    /// <summary>
+    /// Attempts to convert a string of words into a numeric value.
+    /// </summary>
+    /// <param name="words">The words representing the number.</param>
+    /// <param name="result">The numeric value of the words if conversion is successful.</param>
+    /// <param name="unrecognizedWord">The unrecognized word if conversion fails.</param>
+    /// <returns><c>true</c> if conversion is successful; otherwise, <c>false</c>.</returns>
     private static bool TryConvertWordsToNumber(string words, out int result, out string? unrecognizedWord)
     {
         var wordsArray = words.Split(' ', StringSplitOptions.RemoveEmptyEntries);

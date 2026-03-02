@@ -1,8 +1,16 @@
 ﻿namespace uzLatn;
 
+/// <summary>
+/// Contains unit tests for humanizing time spans in the Uzbek (Latin) language.
+/// </summary>
 [UseCulture("uz-Latn-UZ")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of time spans in years.
+    /// </summary>
+    /// <param name="days">The number of days to convert to years.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 yil")]
@@ -12,6 +20,11 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in months.
+    /// </summary>
+    /// <param name="days">The number of days to convert to months.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 oy")]
@@ -21,6 +34,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in weeks.
+    /// </summary>
+    /// <param name="days">The number of days to convert to weeks.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(14, "2 hafta")]
     [InlineData(7, "1 hafta")]
@@ -30,6 +48,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to days.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(6, "6 kun")]
     [InlineData(2, "2 kun")]
@@ -39,6 +62,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in hours.
+    /// </summary>
+    /// <param name="hours">The number of hours to convert to hours.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 soat")]
     [InlineData(1, "1 soat")]
@@ -48,6 +76,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in minutes.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to minutes.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 minut")]
     [InlineData(1, "1 minut")]
@@ -57,6 +90,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in seconds.
+    /// </summary>
+    /// <param name="seconds">The number of seconds to convert to seconds.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 sekund")]
     [InlineData(1, "1 sekund")]
@@ -66,6 +104,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of time spans in milliseconds.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to milliseconds.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 millisekund")]
     [InlineData(1, "1 millisekund")]
@@ -75,6 +118,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of a zero time span.
+    /// </summary>
     [Fact]
     public void NoTime()
     {
@@ -83,6 +129,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal("0 millisekund", actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of a zero time span to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords()
     {

@@ -1,8 +1,16 @@
 ﻿namespace cs;
 
+/// <summary>
+/// Contains unit tests for humanizing time spans in the Czech language.
+/// </summary>
 [UseCulture("cs-CZ")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of time spans in years.
+    /// </summary>
+    /// <param name="days">The number of days to convert to years.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(366, "1 rok")]
@@ -12,6 +20,11 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in months.
+    /// </summary>
+    /// <param name="days">The number of days to convert to months.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [Trait("Translation", "Google")]
     [InlineData(31, "1 měsíc")]
@@ -21,6 +34,11 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year));
 
+    /// <summary>
+    /// Tests the humanization of time spans in milliseconds.
+    /// </summary>
+    /// <param name="number">The number of milliseconds to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 milisekunda")]
     [InlineData(2, "2 milisekundy")]
@@ -32,6 +50,11 @@ public class TimeSpanHumanizeTests
     public void Milliseconds(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromMilliseconds(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of time spans in seconds.
+    /// </summary>
+    /// <param name="number">The number of seconds to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 sekunda")]
     [InlineData(2, "2 sekundy")]
@@ -43,6 +66,11 @@ public class TimeSpanHumanizeTests
     public void Seconds(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromSeconds(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of time spans in minutes.
+    /// </summary>
+    /// <param name="number">The number of minutes to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 minuta")]
     [InlineData(2, "2 minuty")]
@@ -54,6 +82,11 @@ public class TimeSpanHumanizeTests
     public void Minutes(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromMinutes(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of time spans in hours.
+    /// </summary>
+    /// <param name="number">The number of hours to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 hodina")]
     [InlineData(2, "2 hodiny")]
@@ -65,6 +98,11 @@ public class TimeSpanHumanizeTests
     public void Hours(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromHours(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of time spans in days.
+    /// </summary>
+    /// <param name="number">The number of days to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 den")]
     [InlineData(2, "2 dny")]
@@ -75,6 +113,11 @@ public class TimeSpanHumanizeTests
     public void Days(int number, string expected) =>
         Assert.Equal(expected, TimeSpan.FromDays(number).Humanize());
 
+    /// <summary>
+    /// Tests the humanization of time spans in weeks.
+    /// </summary>
+    /// <param name="number">The number of weeks to convert.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(1, "1 týden")]
     [InlineData(2, "2 týdny")]

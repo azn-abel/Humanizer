@@ -2,9 +2,15 @@
 
 namespace lb;
 
+/// <summary>
+/// Contains unit tests for the TimeOnly humanization functionality.
+/// </summary>
 [UseCulture("lb-LU")]
 public class TimeOnlyHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of two identical times.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_SameTime()
     {
@@ -17,6 +23,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of two times that are hours apart.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_HoursApart()
     {
@@ -29,6 +38,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a time that is hours ago.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_HoursAgo()
     {
@@ -41,6 +53,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a time that is on the next day.
+    /// </summary>
     [Fact]
     public void PrecisionStrategy_NextDay()
     {
@@ -53,6 +68,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a null TimeOnly value.
+    /// </summary>
     [Fact]
     public void Never()
     {
@@ -60,6 +78,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal("ni", never.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a nullable TimeOnly value expecting the same result.
+    /// </summary>
     [Fact]
     public void Nullable_ExpectSame()
     {

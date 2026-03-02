@@ -1,8 +1,16 @@
 ﻿namespace pt;
 
+/// <summary>
+/// Contains tests for the ordinalization of numbers in Portuguese.
+/// </summary>
 [UseCulture("pt")]
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of a string representation of a number in masculine form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string result.</param>
     [Theory]
     [InlineData("0", "0")]
     [InlineData("1", "1º")]
@@ -20,6 +28,11 @@ public class OrdinalizeTests
     public void OrdinalizeString(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of a string representation of a number in feminine form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string result.</param>
     [Theory]
     [InlineData("0", "0")]
     [InlineData("1", "1ª")]
@@ -37,6 +50,11 @@ public class OrdinalizeTests
     public void OrdinalizeStringFeminine(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Feminine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of an integer representation of a number in masculine form.
+    /// </summary>
+    /// <param name="number">The integer representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string result.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "1º")]
@@ -55,6 +73,11 @@ public class OrdinalizeTests
     public void OrdinalizeNumber(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of an integer representation of a number in feminine form.
+    /// </summary>
+    /// <param name="number">The integer representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string result.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(1, "1ª")]

@@ -1,8 +1,17 @@
 ﻿namespace invariant;
 
+/// <summary>
+/// Contains unit tests for the <see cref="ToQuantity"/> extension method.
+/// </summary>
 [UseCulture("")]
 public class ToQuantityTests
 {
+    /// <summary>
+    /// Tests the <see cref="ToQuantity(string, int)"/> method with various cases.
+    /// </summary>
+    /// <param name="word">The word to be pluralized.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
@@ -18,6 +27,12 @@ public class ToQuantityTests
     public void ToQuantity(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity));
 
+    /// <summary>
+    /// Tests the <see cref="ToQuantity(string, int, ShowQuantityAs)"/> method without displaying the quantity.
+    /// </summary>
+    /// <param name="word">The word to be pluralized.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "cases")]
     [InlineData("case", 1, "case")]
@@ -33,6 +48,12 @@ public class ToQuantityTests
     public void ToQuantityWithNoQuantity(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity, ShowQuantityAs.None));
 
+    /// <summary>
+    /// Tests the <see cref="ToQuantity(string, int, ShowQuantityAs)"/> method with numeric display of quantity.
+    /// </summary>
+    /// <param name="word">The word to be pluralized.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
@@ -49,6 +70,12 @@ public class ToQuantityTests
         // ReSharper disable once RedundantArgumentDefaultValue
         Assert.Equal(expected, word.ToQuantity(quantity, ShowQuantityAs.Numeric));
 
+    /// <summary>
+    /// Tests the <see cref="ToQuantity(string, int, ShowQuantityAs)"/> method with words representation of quantity.
+    /// </summary>
+    /// <param name="word">The word to be pluralized.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "zero cases")]
     [InlineData("case", 1, "one case")]

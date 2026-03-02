@@ -1,19 +1,63 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts Arabic numbers to their corresponding words in Arabic.
+/// </summary>
 class ArabicNumberToWordsConverter :
     GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// Groups of numbers in Arabic.
+    /// </summary>
     static readonly string[] Groups = ["مئة", "ألف", "مليون", "مليار", "تريليون", "كوادريليون", "كوينتليون", "سكستيليون"];
+    
+    /// <summary>
+    /// Appended groups of numbers in Arabic.
+    /// </summary>
     static readonly string[] AppendedGroups = ["", "ألفاً", "مليوناً", "ملياراً", "تريليوناً", "كوادريليوناً", "كوينتليوناً", "سكستيليوناً"];
+    
+    /// <summary>
+    /// Plural groups of numbers in Arabic.
+    /// </summary>
     static readonly string[] PluralGroups = ["", "آلاف", "ملايين", "مليارات", "تريليونات", "كوادريليونات", "كوينتليونات", "سكستيليونات"];
+    
+    /// <summary>
+    /// Ones group in Arabic.
+    /// </summary>
     static readonly string[] OnesGroup = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+    
+    /// <summary>
+    /// Tens group in Arabic.
+    /// </summary>
     static readonly string[] TensGroup = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+    
+    /// <summary>
+    /// Hundreds group in Arabic.
+    /// </summary>
     static readonly string[] HundredsGroup = ["", "مئة", "مئتان", "ثلاث مئة", "أربع مئة", "خمس مئة", "ست مئة", "سبع مئة", "ثمان مئة", "تسع مئة"];
+    
+    /// <summary>
+    /// Appended twos in Arabic.
+    /// </summary>
     static readonly string[] AppendedTwos = ["مئتان", "ألفان", "مليونان", "ملياران", "تريليونان", "كوادريليونان", "كوينتليونان", "سكستيليونلن"];
+    
+    /// <summary>
+    /// Twos in Arabic.
+    /// </summary>
     static readonly string[] Twos = ["مئتان", "ألفان", "مليونان", "ملياران", "تريليونان", "كوادريليونان", "كوينتليونان", "سكستيليونان"];
 
+    /// <summary>
+    /// Feminine ones group in Arabic.
+    /// </summary>
     static readonly string[] FeminineOnesGroup = ["", "واحدة", "اثنتان", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر", "إحدى عشرة", "اثنتا عشرة", "ثلاث عشرة", "أربع عشرة", "خمس عشرة", "ست عشرة", "سبع عشرة", "ثمان عشرة", "تسع عشرة"];
 
+    /// <summary>
+    /// Converts a number to its Arabic words representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The Arabic words representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -144,6 +188,9 @@ class ArabicNumberToWordsConverter :
         return result.Trim();
     }
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal numbers.
+    /// </summary>
     static readonly Dictionary<string, string> OrdinalExceptions = new()
     {
         {
@@ -184,6 +231,9 @@ class ArabicNumberToWordsConverter :
         },
     };
 
+    /// <summary>
+    /// A dictionary of exceptions for feminine ordinal numbers.
+    /// </summary>
     static readonly Dictionary<string, string> FeminineOrdinalExceptions = new()
     {
         {
@@ -224,6 +274,12 @@ class ArabicNumberToWordsConverter :
         },
     };
 
+    /// <summary>
+    /// Converts a number to its Arabic ordinal words representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The Arabic ordinal words representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 0)
@@ -255,6 +311,13 @@ class ArabicNumberToWordsConverter :
         return word.Trim();
     }
 
+    /// <summary>
+    /// Parses a number into its Arabic words representation, applying exceptions for ordinals.
+    /// </summary>
+    /// <param name="word">The word representation of the number.</param>
+    /// <param name="number">The number to parse.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The parsed word representation of the number.</returns>
     static string ParseNumber(string word, int number, GrammaticalGender gender)
     {
         if (number == 1)

@@ -1,6 +1,15 @@
 [UseCulture("en-US")]
+/// <summary>
+/// Contains unit tests for the ToQuantity method.
+/// </summary>
 public class ToQuantityTests
 {
+    /// <summary>
+    /// Tests the ToQuantity method with various inputs to ensure correct pluralization.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
@@ -33,6 +42,12 @@ public class ToQuantityTests
     public void ToQuantity(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity));
 
+    /// <summary>
+    /// Tests the ToQuantity method without displaying the quantity.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "cases")]
     [InlineData("case", 1, "case")]
@@ -57,6 +72,12 @@ public class ToQuantityTests
     public void ToQuantityWithNoQuantity(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity, ShowQuantityAs.None));
 
+    /// <summary>
+    /// Tests the ToQuantity method with numeric quantities.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "0 cases")]
     [InlineData("case", 1, "1 case")]
@@ -81,6 +102,12 @@ public class ToQuantityTests
     public void ToQuantityNumeric(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity));
 
+    /// <summary>
+    /// Tests the ToQuantity method with double quantities.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("hour", -1, "-1 hour")]
     [InlineData("hour", -0.5, "-0.5 hours")]
@@ -92,6 +119,12 @@ public class ToQuantityTests
         // ReSharper disable once RedundantArgumentDefaultValue
         Assert.Equal(expected, word.ToQuantity(quantity));
 
+    /// <summary>
+    /// Tests the ToQuantity method with words for quantities.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "zero cases")]
     [InlineData("case", 1, "one case")]
@@ -118,6 +151,13 @@ public class ToQuantityTests
     public void ToQuantityWords(string word, int quantity, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity, ShowQuantityAs.Words));
 
+    /// <summary>
+    /// Tests the ToQuantity method with current culture formatting.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="format">The format to use for the quantity.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, null, "0 cases")]
     [InlineData("case", 1, null, "1 case")]
@@ -139,6 +179,14 @@ public class ToQuantityTests
     public void ToQuantityWordsWithCurrentCultureFormatting(string word, int quantity, string? format, string expected) =>
         Assert.Equal(expected, word.ToQuantity(quantity, format));
 
+    /// <summary>
+    /// Tests the ToQuantity method with custom culture formatting.
+    /// </summary>
+    /// <param name="word">The word to pluralize.</param>
+    /// <param name="quantity">The quantity to use for pluralization.</param>
+    /// <param name="format">The format to use for the quantity.</param>
+    /// <param name="cultureCode">The culture code to use for formatting.</param>
+    /// <param name="expected">The expected result after pluralization.</param>
     [Theory]
     [InlineData("case", 0, "N0", "it-IT", "0 cases")]
     [InlineData("case", 1, "N0", "it-IT", "1 case")]
@@ -163,6 +211,11 @@ public class ToQuantityTests
         Assert.Equal(expected, word.ToQuantity(quantity, format, culture), GetStringComparer(culture));
     }
 
+    /// <summary>
+    /// Gets a string comparer for the specified culture.
+    /// </summary>
+    /// <param name="culture">The culture to create the comparer for.</param>
+    /// <returns>A <see cref="StringComparer"/> that is culture-aware.</returns>
     internal static StringComparer GetStringComparer(CultureInfo culture) =>
         StringComparer.Create(culture, false);
 }

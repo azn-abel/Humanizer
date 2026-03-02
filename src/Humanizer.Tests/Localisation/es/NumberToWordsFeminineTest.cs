@@ -1,8 +1,16 @@
 ﻿namespace es;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in feminine form.
+/// </summary>
 [UseCulture("es-ES")]
 public class NumberToWordsFeminineTests
 {
+    /// <summary>
+    /// Tests the conversion of a number to its corresponding words in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected string representation of the number in words.</param>
     [Theory]
     [InlineData(1, "una")]
     [InlineData(21, "veintiuna")]

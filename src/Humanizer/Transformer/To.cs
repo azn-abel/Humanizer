@@ -8,12 +8,19 @@ public static class To
     /// <summary>
     /// Transforms a string using the provided transformers. Transformations are applied in the provided order.
     /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="transformers">An array of transformers to apply to the input string.</param>
+    /// <returns>The transformed string after applying all transformers.</returns>
     public static string Transform(this string input, params IStringTransformer[] transformers) =>
         transformers.Aggregate(input, (current, stringTransformer) => stringTransformer.Transform(current));
 
     /// <summary>
     /// Transforms a string using the provided transformers. Transformations are applied in the provided order.
     /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="culture">The culture information to be used for the transformation.</param>
+    /// <param name="transformers">An array of cultured transformers to apply to the input string.</param>
+    /// <returns>The transformed string after applying all cultured transformers.</returns>
     public static string Transform(this string input, CultureInfo culture, params ICulturedStringTransformer[] transformers) =>
         transformers.Aggregate(input, (current, stringTransformer) => stringTransformer.Transform(current, culture));
 

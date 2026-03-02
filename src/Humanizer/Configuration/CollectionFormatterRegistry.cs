@@ -1,7 +1,16 @@
 namespace Humanizer;
 
+/// <summary>
+/// Registry for collection formatters, allowing for localization of collection formatting.
+/// </summary>
 class CollectionFormatterRegistry : LocaliserRegistry<ICollectionFormatter>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CollectionFormatterRegistry"/> class.
+    /// </summary>
+    /// <remarks>
+    /// This constructor registers various collection formatters for different languages.
+    /// </remarks>
     public CollectionFormatterRegistry()
         : base(_ => new DefaultCollectionFormatter("&"))
     {

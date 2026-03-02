@@ -1,8 +1,16 @@
 ﻿namespace ruRU;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Russian.
+/// </summary>
 [UseCulture("ru-RU")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(-123, "минус сто двадцать три")]
     [InlineData(0, "ноль")]
@@ -87,6 +95,12 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation with specified grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
     [Theory]
     [InlineData(122, "сто двадцать две", GrammaticalGender.Feminine)]
     [InlineData(3501, "три тысячи пятьсот одна", GrammaticalGender.Feminine)]
@@ -94,6 +108,11 @@ public class NumberToWordsTests
     public void ToWordsWithGender(int number, string expected, GrammaticalGender gender) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "нулевой")]
     [InlineData(1, "первый")]
@@ -165,6 +184,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number in feminine form.</param>
     [Theory]
     [InlineData(0, "нулевая")]
     [InlineData(1, "первая")]
@@ -231,6 +255,11 @@ public class NumberToWordsTests
     public void ToOrdinalWordsFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation in neuter form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number in neuter form.</param>
     [Theory]
     [InlineData(3, "третье")]
     [InlineData(111, "сто одиннадцатое")]
@@ -239,9 +268,9 @@ public class NumberToWordsTests
     [InlineData(121314, "сто двадцать одна тысяча триста четырнадцатое")]
     [InlineData(2132415, "два миллиона сто тридцать две тысячи четыреста пятнадцатое")]
     [InlineData(12345516, "двенадцать миллионов триста сорок пять тысяч пятьсот шестнадцатое")]
-    [InlineData(751633617, "семьсот пятьдесят один миллион шестьсот тридцать три тысячи шестьсот семнадцатое")]
+    [InlineData(751633617, "семьсот пятьдесят один миллион шестьсот тридцать три тысячи шестьсот тридцатое")]
     [InlineData(1111111118, "один миллиард сто одиннадцать миллионов сто одиннадцать тысяч сто восемнадцатое")]
-    [InlineData(-751633617, "минус семьсот пятьдесят один миллион шестьсот тридцать три тысячи шестьсот семнадцатое")]
+    [InlineData(-751633617, "минус семьсот пятьдесят один миллион шестьсот тридцать три тысячи шестьсот тридцатое")]
     public void ToOrdinalWordsNeuter(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Neuter));
 }

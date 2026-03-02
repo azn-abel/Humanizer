@@ -1,6 +1,12 @@
-﻿[UseCulture("en-US")]
+[UseCulture("en-US")]
+/// <summary>
+/// Contains unit tests for the humanization of DateTimeOffset values.
+/// </summary>
 public class DateTimeOffsetHumanizeTests
 {
+    /// <summary>
+    /// Tests the default strategy for humanizing DateTimeOffset when the offsets are the same.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_SameOffset()
     {
@@ -15,6 +21,9 @@ public class DateTimeOffsetHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy for humanizing DateTimeOffset when the offsets are different.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_DifferentOffsets()
     {
@@ -29,6 +38,9 @@ public class DateTimeOffsetHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the precision strategy for humanizing DateTimeOffset when the offsets are the same.
+    /// </summary>
     [Fact]
     public void PrecisionStrategy_SameOffset()
     {
@@ -43,6 +55,9 @@ public class DateTimeOffsetHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the precision strategy for humanizing DateTimeOffset when the offsets are different.
+    /// </summary>
     [Fact]
     public void PrecisionStrategy_DifferentOffsets()
     {
@@ -57,6 +72,9 @@ public class DateTimeOffsetHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a null DateTimeOffset, expecting "never".
+    /// </summary>
     [Fact]
     public void Never()
     {
@@ -64,6 +82,9 @@ public class DateTimeOffsetHumanizeTests
         Assert.Equal("never", never.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a nullable DateTimeOffset, expecting the same result for both value and nullable.
+    /// </summary>
     [Fact]
     public void Nullable_ExpectSame()
     {

@@ -1,8 +1,16 @@
 ﻿namespace frBE;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in French (Belgium).
+/// </summary>
 [UseCulture("fr-BE")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "zéro")]
     [InlineData(1, "un")]
@@ -64,6 +72,12 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words with grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <param name="gender">The grammatical gender of the number.</param>
     [Theory]
     [InlineData(1, "une", GrammaticalGender.Feminine)]
     [InlineData(1, "un", GrammaticalGender.Masculine)]
@@ -94,6 +108,11 @@ public class NumberToWordsTests
     public void ToWordsWithGender(int number, string expected, GrammaticalGender gender) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "zérotième")]
     [InlineData(1, "premier")]
@@ -141,6 +160,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words with grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
+    /// <param name="gender">The grammatical gender of the number.</param>
     [Theory]
     [InlineData(1, "première", GrammaticalGender.Feminine)]
     [InlineData(1, "premier", GrammaticalGender.Masculine)]

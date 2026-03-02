@@ -1,8 +1,13 @@
-
 public class DateHumanize
 {
     static readonly Lock LockObject = new();
 
+    /// <summary>
+    /// Verifies the expected string representation of a time span from the current date.
+    /// </summary>
+    /// <param name="expectedString">The expected humanized string representation.</param>
+    /// <param name="deltaFromNow">The time span to add to the current date.</param>
+    /// <param name="culture">The culture information to use for formatting.</param>
     static void VerifyWithCurrentDate(string expectedString, TimeSpan deltaFromNow, CultureInfo? culture)
     {
         var utcNow = DateTime.UtcNow;
@@ -12,6 +17,12 @@ public class DateHumanize
         VerifyWithDate(expectedString, deltaFromNow, culture, localNow, utcNow);
     }
 
+    /// <summary>
+    /// Verifies the expected string representation of a time span using a fixed date.
+    /// </summary>
+    /// <param name="expectedString">The expected humanized string representation.</param>
+    /// <param name="deltaFromNow">The time span to add to the fixed date.</param>
+    /// <param name="culture">The culture information to use for formatting.</param>
     static void VerifyWithDateInjection(string expectedString, TimeSpan deltaFromNow, CultureInfo? culture)
     {
         var utcNow = new DateTime(2013, 6, 20, 9, 58, 22, DateTimeKind.Utc);
@@ -20,6 +31,14 @@ public class DateHumanize
         VerifyWithDate(expectedString, deltaFromNow, culture, now, utcNow);
     }
 
+    /// <summary>
+    /// Verifies the expected string representation of a time span based on a specified base date.
+    /// </summary>
+    /// <param name="expectedString">The expected humanized string representation.</param>
+    /// <param name="deltaFromBase">The time span to add to the base date.</param>
+    /// <param name="culture">The culture information to use for formatting.</param>
+    /// <param name="baseDate">The base date to compare against.</param>
+    /// <param name="baseDateUtc">The base date in UTC to compare against.</param>
     static void VerifyWithDate(string expectedString, TimeSpan deltaFromBase, CultureInfo? culture, DateTime baseDate, DateTime baseDateUtc)
     {
         Assert.Equal(expectedString, baseDateUtc
@@ -38,6 +57,17 @@ public class DateHumanize
             .Humanize(null, baseDate, culture: culture));
     }
 
+    /// <summary>
+    /// Verifies the expected string representation of a time span based on various parameters.
+    /// </summary>
+    /// <param name="expectedString">The expected humanized string representation.</param>
+    /// <param name="unit">The amount of time to represent.</param>
+    /// <param name="timeUnit">The unit of time for the amount.</param>
+    /// <param name="tense">The tense to use (past or future).</param>
+    /// <param name="precision">The precision for the humanization, if any.</param>
+    /// <param name="culture">The culture information to use for formatting.</param>
+    /// <param name="baseDate">The base date to compare against, if any.</param>
+    /// <param name="baseDateUtc">The base date in UTC to compare against, if any.</param>
     public static void Verify(string expectedString, int unit, TimeUnit timeUnit, Tense tense, double? precision = null, CultureInfo? culture = null, DateTime? baseDate = null, DateTime? baseDateUtc = null)
     {
         // We lock this as these tests can be multi-threaded and we're setting a static

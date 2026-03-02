@@ -5,7 +5,17 @@ namespace Humanizer;
 /// </summary>
 class FixedNumberOfCharactersTruncator : ITruncator
 {
-    [return: NotNullIfNotNull(nameof(value))]
+    /// <summary>
+    /// Truncates the specified string to a fixed number of characters.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="length">The maximum number of characters to retain.</param>
+    /// <param name="truncationString">The string to append if truncation occurs.</param>
+    /// <param name="truncateFrom">Specifies whether to truncate from the left or right.</param>
+    /// <returns>
+    /// The truncated string, or <c>null</c> if the input string is <c>null</c>.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="length"/> is less than zero.</exception>
     public string? Truncate(string? value, int length, string? truncationString, TruncateFrom truncateFrom = TruncateFrom.Right)
     {
         if (value == null)

@@ -1,6 +1,12 @@
 ﻿[UseCulture("en")]
+/// <summary>
+/// Unit tests for the <see cref="ByteSizeExtensions"/> class.
+/// </summary>
 public class ByteSizeExtensionsTests
 {
+    /// <summary>
+    /// Tests the conversion of a byte value to terabytes.
+    /// </summary>
     [Fact]
     public void ByteTerabytes()
     {
@@ -8,6 +14,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to terabytes.
+    /// </summary>
     [Fact]
     public void SbyteTerabytes()
     {
@@ -15,6 +24,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to terabytes.
+    /// </summary>
     [Fact]
     public void ShortTerabytes()
     {
@@ -22,6 +34,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to terabytes.
+    /// </summary>
     [Fact]
     public void UshortTerabytes()
     {
@@ -29,6 +44,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to terabytes.
+    /// </summary>
     [Fact]
     public void IntTerabytes()
     {
@@ -36,6 +54,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to terabytes.
+    /// </summary>
     [Fact]
     public void UintTerabytes()
     {
@@ -43,6 +64,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a double value to terabytes.
+    /// </summary>
     [Fact]
     public void DoubleTerabytes()
     {
@@ -50,6 +74,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to terabytes.
+    /// </summary>
     [Fact]
     public void LongTerabytes()
     {
@@ -57,6 +84,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromTerabytes(size), size.Terabytes());
     }
 
+    /// <summary>
+    /// Tests the humanization of terabytes with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in terabytes.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(2, null, "en", "2 TB")]
     [InlineData(2, null, "fr", "2 To")]
@@ -72,6 +106,9 @@ public class ByteSizeExtensionsTests
             .Humanize(format, culture));
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte value to gigabytes.
+    /// </summary>
     [Fact]
     public void ByteGigabytes()
     {
@@ -79,6 +116,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to gigabytes.
+    /// </summary>
     [Fact]
     public void SbyteGigabytes()
     {
@@ -86,6 +126,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to gigabytes.
+    /// </summary>
     [Fact]
     public void ShortGigabytes()
     {
@@ -93,6 +136,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to gigabytes.
+    /// </summary>
     [Fact]
     public void UshortGigabytes()
     {
@@ -100,6 +146,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to gigabytes.
+    /// </summary>
     [Fact]
     public void IntGigabytes()
     {
@@ -107,6 +156,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to gigabytes.
+    /// </summary>
     [Fact]
     public void UintGigabytes()
     {
@@ -114,6 +166,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a double value to gigabytes.
+    /// </summary>
     [Fact]
     public void DoubleGigabytes()
     {
@@ -121,6 +176,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to gigabytes.
+    /// </summary>
     [Fact]
     public void LongGigabytes()
     {
@@ -128,6 +186,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromGigabytes(size), size.Gigabytes());
     }
 
+    /// <summary>
+    /// Tests the humanization of gigabytes with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in gigabytes.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(0, null, "en", "0 b")]
     [InlineData(0, "GB", "en", "0 GB")]
@@ -144,6 +209,9 @@ public class ByteSizeExtensionsTests
             .Humanize(format, cultureInfo));
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte value to megabytes.
+    /// </summary>
     [Fact]
     public void ByteMegabytes()
     {
@@ -151,6 +219,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to megabytes.
+    /// </summary>
     [Fact]
     public void SbyteMegabytes()
     {
@@ -158,6 +229,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to megabytes.
+    /// </summary>
     [Fact]
     public void ShortMegabytes()
     {
@@ -165,6 +239,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to megabytes.
+    /// </summary>
     [Fact]
     public void UshortMegabytes()
     {
@@ -172,6 +249,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to megabytes.
+    /// </summary>
     [Fact]
     public void IntMegabytes()
     {
@@ -179,6 +259,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to megabytes.
+    /// </summary>
     [Fact]
     public void UintMegabytes()
     {
@@ -186,6 +269,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a double value to megabytes.
+    /// </summary>
     [Fact]
     public void DoubleMegabytes()
     {
@@ -193,6 +279,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to megabytes.
+    /// </summary>
     [Fact]
     public void LongMegabytes()
     {
@@ -200,6 +289,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromMegabytes(size), size.Megabytes());
     }
 
+    /// <summary>
+    /// Tests the humanization of megabytes with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in megabytes.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(0, null, "en", "0 b")]
     [InlineData(0, "MB", "en", "0 MB")]
@@ -216,6 +312,9 @@ public class ByteSizeExtensionsTests
             .Humanize(format, cultureInfo));
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte value to kilobytes.
+    /// </summary>
     [Fact]
     public void ByteKilobytes()
     {
@@ -223,6 +322,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to kilobytes.
+    /// </summary>
     [Fact]
     public void SbyteKilobytes()
     {
@@ -230,6 +332,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to kilobytes.
+    /// </summary>
     [Fact]
     public void ShortKilobytes()
     {
@@ -237,6 +342,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to kilobytes.
+    /// </summary>
     [Fact]
     public void UshortKilobytes()
     {
@@ -244,6 +352,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to kilobytes.
+    /// </summary>
     [Fact]
     public void IntKilobytes()
     {
@@ -251,6 +362,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to kilobytes.
+    /// </summary>
     [Fact]
     public void UintKilobytes()
     {
@@ -258,6 +372,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a double value to kilobytes.
+    /// </summary>
     [Fact]
     public void DoubleKilobytes()
     {
@@ -265,6 +382,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to kilobytes.
+    /// </summary>
     [Fact]
     public void LongKilobytes()
     {
@@ -272,6 +392,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromKilobytes(size), size.Kilobytes());
     }
 
+    /// <summary>
+    /// Tests the humanization of kilobytes with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in kilobytes.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(0, null, "en", "0 b")]
     [InlineData(0, "KB", "en", "0 KB")]
@@ -288,6 +415,9 @@ public class ByteSizeExtensionsTests
             .Humanize(format, cultureInfo));
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte value to bytes.
+    /// </summary>
     [Fact]
     public void ByteBytes()
     {
@@ -295,6 +425,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to bytes.
+    /// </summary>
     [Fact]
     public void SbyteBytes()
     {
@@ -302,6 +435,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to bytes.
+    /// </summary>
     [Fact]
     public void ShortBytes()
     {
@@ -309,6 +445,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to bytes.
+    /// </summary>
     [Fact]
     public void UshortBytes()
     {
@@ -316,6 +455,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to bytes.
+    /// </summary>
     [Fact]
     public void IntBytes()
     {
@@ -323,6 +465,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to bytes.
+    /// </summary>
     [Fact]
     public void UintBytes()
     {
@@ -330,6 +475,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a double value to bytes.
+    /// </summary>
     [Fact]
     public void DoubleBytes()
     {
@@ -337,6 +485,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to bytes.
+    /// </summary>
     [Fact]
     public void LongBytes()
     {
@@ -344,6 +495,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBytes(size), size.Bytes());
     }
 
+    /// <summary>
+    /// Tests the humanization of bytes with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in bytes.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(0, null, "en", "0 b")]
     [InlineData(0, "#.##", "en", "0 b")]
@@ -365,6 +523,9 @@ public class ByteSizeExtensionsTests
             .Humanize(format, cultureInfo));
     }
 
+    /// <summary>
+    /// Tests the conversion of a byte value to bits.
+    /// </summary>
     [Fact]
     public void ByteBits()
     {
@@ -372,6 +533,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of a sbyte value to bits.
+    /// </summary>
     [Fact]
     public void SbyteBits()
     {
@@ -379,6 +543,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of a short value to bits.
+    /// </summary>
     [Fact]
     public void ShortBits()
     {
@@ -386,6 +553,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of a ushort value to bits.
+    /// </summary>
     [Fact]
     public void UshortBits()
     {
@@ -393,6 +563,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of an int value to bits.
+    /// </summary>
     [Fact]
     public void IntBits()
     {
@@ -400,6 +573,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of a uint value to bits.
+    /// </summary>
     [Fact]
     public void UintBits()
     {
@@ -407,6 +583,9 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the conversion of a long value to bits.
+    /// </summary>
     [Fact]
     public void LongBits()
     {
@@ -414,6 +593,13 @@ public class ByteSizeExtensionsTests
         Assert.Equal(ByteSize.FromBits(size), size.Bits());
     }
 
+    /// <summary>
+    /// Tests the humanization of bits with various inputs and formats.
+    /// </summary>
+    /// <param name="input">The input value in bits.</param>
+    /// <param name="format">The format string.</param>
+    /// <param name="cultureName">The culture name.</param>
+    /// <param name="expectedValue">The expected humanized value.</param>
     [Theory]
     [InlineData(0, null, "en", "0 b")]
     [InlineData(0, "b", "en", "0 b")]

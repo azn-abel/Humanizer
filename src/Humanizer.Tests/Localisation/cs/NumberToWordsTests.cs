@@ -1,8 +1,16 @@
 ﻿namespace cs;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Czech.
+/// </summary>
 [UseCulture("cs-CZ")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to words in Czech for masculine grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nula")]
     [InlineData(1, "jeden")]
@@ -58,6 +66,11 @@ public class NumberToWordsTests
     public void ToWordsCzech(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to words in Czech for feminine grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nula")]
     [InlineData(1, "jedna")]
@@ -113,6 +126,11 @@ public class NumberToWordsTests
     public void ToWordsCzechFeminine(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to words in Czech for neuter grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nula")]
     [InlineData(1, "jedno")]

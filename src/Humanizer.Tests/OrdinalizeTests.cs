@@ -1,6 +1,14 @@
-﻿[UseCulture("en-US")]
+[UseCulture("en-US")]
+/// <summary>
+/// Contains unit tests for the ordinalization of numbers and strings.
+/// </summary>
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of string representations of numbers.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0th")]
     [InlineData("1", "1st")]
@@ -33,6 +41,11 @@ public class OrdinalizeTests
     public void OrdinalizeString(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of integer representations of numbers.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0th")]
     [InlineData(1, "1st")]
@@ -65,6 +78,10 @@ public class OrdinalizeTests
     public void OrdinalizeNumber(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(), ordinalized);
 
+    /// <summary>
+    /// Tests that the gender of the ordinalization does not affect the result for numbers.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
@@ -76,6 +93,10 @@ public class OrdinalizeTests
         Assert.Equal(masculineOrdinalized, feminineOrdinalized);
     }
 
+    /// <summary>
+    /// Tests that the gender of the ordinalization does not affect the result for string representations of numbers.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
     [Theory]
     [InlineData("0")]
     [InlineData("1")]
@@ -87,6 +108,12 @@ public class OrdinalizeTests
         Assert.Equal(masculineOrdinalized, feminineOrdinalized);
     }
 
+    /// <summary>
+    /// Tests the ordinalization of string representations of numbers with culture-specific formatting.
+    /// </summary>
+    /// <param name="cultureName">The name of the culture to use for ordinalization.</param>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("en-US", "1", "1st")]
     [InlineData("nl-NL", "1", "1e")]
@@ -96,6 +123,12 @@ public class OrdinalizeTests
         Assert.Equal(number.Ordinalize(culture), ordinalized);
     }
 
+    /// <summary>
+    /// Tests the ordinalization of integer representations of numbers with culture-specific formatting.
+    /// </summary>
+    /// <param name="cultureName">The name of the culture to use for ordinalization.</param>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("en-US", 1, "1st")]
     [InlineData("nl-NL", 1, "1e")]
@@ -105,6 +138,10 @@ public class OrdinalizeTests
         Assert.Equal(number.Ordinalize(culture), ordinalized);
     }
 
+    /// <summary>
+    /// Tests that the gender of the ordinalization does not affect the result for numbers with overridden culture.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
@@ -117,6 +154,10 @@ public class OrdinalizeTests
         Assert.Equal(masculineOrdinalized, feminineOrdinalized);
     }
 
+    /// <summary>
+    /// Tests that the gender of the ordinalization does not affect the result for string representations of numbers with overridden culture.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
     [Theory]
     [InlineData("0")]
     [InlineData("1")]
@@ -129,6 +170,13 @@ public class OrdinalizeTests
         Assert.Equal(masculineOrdinalized, feminineOrdinalized);
     }
 
+    /// <summary>
+    /// Tests the ordinalization of numbers with overridden culture and specific word form.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="wordForm">The form of the word to be used for ordinalization.</param>
+    /// <param name="cultureName">The name of the culture to use for ordinalization.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(1, WordForm.Normal, "es-ES", "1.º")]
     [InlineData(1, WordForm.Abbreviation, "es-ES", "1.er")]
@@ -143,6 +191,14 @@ public class OrdinalizeTests
             .Ordinalize(culture, wordForm));
     }
 
+    /// <summary>
+    /// Tests the ordinalization of numbers with overridden culture, gender, and specific word form.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="wordForm">The form of the word to be used for ordinalization.</param>
+    /// <param name="gender">The grammatical gender to be used for ordinalization.</param>
+    /// <param name="cultureName">The name of the culture to use for ordinalization.</param>
+    /// <param name="expected">The expected ordinalized string.</param>
     [Theory]
     [InlineData(1, WordForm.Normal, GrammaticalGender.Masculine, "es-ES", "1.º")]
     [InlineData(1, WordForm.Abbreviation, GrammaticalGender.Masculine, "es-ES", "1.er")]

@@ -1,8 +1,19 @@
 ﻿namespace fiFI;
 
+/// <summary>
+/// Tests for converting numbers to words in Finnish.
+/// </summary>
 [UseCulture("fi-FI")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <remarks>
+    /// This method uses various inline data to test the conversion for different numbers.
+    /// </remarks>
     [Theory]
     [InlineData(0, "nolla")]
     [InlineData(1, "yksi")]
@@ -32,6 +43,14 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
+    /// <remarks>
+    /// This method uses various inline data to test the conversion for different ordinal numbers.
+    /// </remarks>
     [Theory]
     [InlineData(0, "nollas")]
     [InlineData(1, "ensimmäinen")]

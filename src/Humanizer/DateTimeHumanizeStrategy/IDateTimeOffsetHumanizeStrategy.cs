@@ -8,5 +8,9 @@ public interface IDateTimeOffsetHumanizeStrategy
     /// <summary>
     /// Calculates the distance of time in words between two provided dates used for DateTimeOffset.Humanize
     /// </summary>
+    /// <param name="input">The DateTimeOffset input date to be humanized.</param>
+    /// <param name="comparisonBase">The DateTimeOffset date to compare against.</param>
+    /// <param name="culture">The optional CultureInfo to use for localization.</param>
+    /// <returns>A string representing the humanized time difference.</returns>
     string Humanize(DateTimeOffset input, DateTimeOffset comparisonBase, CultureInfo? culture);
 }

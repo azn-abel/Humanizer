@@ -1,5 +1,8 @@
-﻿public class ArithmeticTests
+public class ArithmeticTests
 {
+    /// <summary>
+    /// Tests the addition of two ByteSize instances.
+    /// </summary>
     [Fact]
     public void Add()
     {
@@ -10,6 +13,9 @@
         Assert.Equal(16, result.Bits);
     }
 
+    /// <summary>
+    /// Tests the addition of bits to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddBits()
     {
@@ -21,6 +27,9 @@
         Assert.Equal(16, size.Bits);
     }
 
+    /// <summary>
+    /// Tests the addition of bytes to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddBytes()
     {
@@ -32,6 +41,9 @@
         Assert.Equal(16, size.Bits);
     }
 
+    /// <summary>
+    /// Tests the addition of kilobytes to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddKilobytes()
     {
@@ -44,6 +56,9 @@
         Assert.Equal(4, size.Kilobytes);
     }
 
+    /// <summary>
+    /// Tests the addition of megabytes to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddMegabytes()
     {
@@ -57,6 +72,9 @@
         Assert.Equal(4, size.Megabytes);
     }
 
+    /// <summary>
+    /// Tests the addition of gigabytes to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddGigabytes()
     {
@@ -71,6 +89,9 @@
         Assert.Equal(4d, size.Gigabytes);
     }
 
+    /// <summary>
+    /// Tests the addition of terabytes to a ByteSize instance.
+    /// </summary>
     [Fact]
     public void AddTerabytes()
     {
@@ -86,6 +107,9 @@
         Assert.Equal(4d, size.Terabytes);
     }
 
+    /// <summary>
+    /// Tests the subtraction of a ByteSize instance from another.
+    /// </summary>
     [Fact]
     public void Subtract()
     {
@@ -97,6 +121,9 @@
         Assert.Equal(2, size.Bytes);
     }
 
+    /// <summary>
+    /// Tests the increment operator on a ByteSize instance.
+    /// </summary>
     [Fact]
     public void IncrementOperator()
     {
@@ -107,6 +134,9 @@
         Assert.Equal(3, size.Bytes);
     }
 
+    /// <summary>
+    /// Tests the negation operator on a ByteSize instance.
+    /// </summary>
     [Fact]
     public void NegativeOperator()
     {
@@ -118,6 +148,9 @@
         Assert.Equal(-2, size.Bytes);
     }
 
+    /// <summary>
+    /// Tests the decrement operator on a ByteSize instance.
+    /// </summary>
     [Fact]
     public void DecrementOperator()
     {
@@ -128,6 +161,9 @@
         Assert.Equal(1, size.Bytes);
     }
 
+    /// <summary>
+    /// Tests the addition operator for two ByteSize instances.
+    /// </summary>
     [Fact]
     public void PlusOperator()
     {
@@ -139,6 +175,9 @@
         Assert.Equal(2, result.Bytes);
     }
 
+    /// <summary>
+    /// Tests the subtraction operator for two ByteSize instances.
+    /// </summary>
     [Fact]
     public void MinusOperator()
     {

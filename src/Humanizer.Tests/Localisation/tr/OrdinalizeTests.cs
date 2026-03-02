@@ -1,8 +1,16 @@
 ﻿namespace tr;
 
+/// <summary>
+/// Contains tests for the ordinalization of numbers in Turkish culture.
+/// </summary>
 [UseCulture("tr")]
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of string representations of numbers.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string representation of the number.</param>
     [Theory]
     [InlineData("0", "0.")]
     [InlineData("1", "1.")]
@@ -20,6 +28,11 @@ public class OrdinalizeTests
     public void OrdinalizeString(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of integer representations of numbers.
+    /// </summary>
+    /// <param name="number">The integer representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string representation of the number.</param>
     [Theory]
     [InlineData(0, "0.")]
     [InlineData(1, "1.")]

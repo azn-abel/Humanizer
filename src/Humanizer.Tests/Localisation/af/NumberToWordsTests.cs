@@ -1,8 +1,16 @@
 ﻿namespace af;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Afrikaans.
+/// </summary>
 [UseCulture("af")]
 public class AfrikaansNumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding words in Afrikaans.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [InlineData(1, "een")]
     [InlineData(10, "tien")]
     [InlineData(11, "elf")]
@@ -35,6 +43,11 @@ public class AfrikaansNumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words in Afrikaans.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nulste")]
     [InlineData(1, "eerste")]
@@ -82,6 +95,12 @@ public class AfrikaansNumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to words in Afrikaans with explicit culture specification.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(11, "en-US", "eleven")]
     [InlineData(22, "ar", "اثنان و عشرون")]
@@ -89,6 +108,12 @@ public class AfrikaansNumberToWordsTests
     public void ToWords_CanSpecifyCultureExplicitly(int number, string culture, string expected) =>
         Assert.Equal(expected, number.ToWords(new(culture)));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words in Afrikaans with explicit culture specification.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(1021, "en-US", "thousand and twenty-first")]
     [InlineData(21, "ar", "الحادي و العشرون")]

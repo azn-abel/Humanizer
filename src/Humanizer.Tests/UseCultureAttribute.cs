@@ -1,7 +1,5 @@
 using System.Reflection;
-
-
-
+using System.Globalization;
 
 /// <summary>
 /// Apply this attribute to your test method to replace the
@@ -19,17 +17,29 @@ using System.Reflection;
 /// </para>
 /// </remarks>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
-public class UseCultureAttribute(string culture) : BeforeAfterTestAttribute
+public class UseCultureAttribute : BeforeAfterTestAttribute
 {
-    readonly Lazy<CultureInfo> culture = new(() => new CultureInfo(culture));
-    CultureInfo? originalCulture;
-    CultureInfo? originalUICulture;
+    private readonly Lazy<CultureInfo> culture;
+    private CultureInfo? originalCulture;
+    private CultureInfo? originalUICulture;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UseCultureAttribute"/> class.
+    /// </summary>
+    /// <param name="culture">The culture to be used for the test.</param>
+    public UseCultureAttribute(string culture)
+    {
+        this.culture = new(() => new CultureInfo(culture));
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CultureInfo"/> that is set for this attribute.
+    /// </summary>
     public CultureInfo Culture => culture.Value;
 
     /// <summary>
     /// Stores the current <see cref="CultureInfo.CurrentCulture" />
-    /// <see cref="CultureInfo.CurrentCulture" /> and <see cref="CultureInfo.CurrentUICulture" />
+    /// and <see cref="CultureInfo.CurrentUICulture" />
     /// and replaces them with the new cultures defined in the constructor.
     /// </summary>
     /// <param name="methodUnderTest">The method under test</param>

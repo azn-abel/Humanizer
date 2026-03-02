@@ -1,8 +1,17 @@
 ﻿namespace ruRU;
 
+/// <summary>
+/// Tests for humanizing time spans in the Russian culture.
+/// </summary>
 [UseCulture("ru-RU")]
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Tests the humanization of age based on the number of days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to age.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
+    /// <param name="expected">The expected humanized age string.</param>
     [Theory]
     [Trait("Translation", "Native speaker")]
     [InlineData(4, false, "4 дня")]
@@ -16,6 +25,12 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of years based on the number of days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to years.</param>
+    /// <param name="expected">The expected humanized year string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [Trait("Translation", "Native speaker")]
     [InlineData(366, "один год", true)]
@@ -26,6 +41,12 @@ public class TimeSpanHumanizeTests
     public void Years(int days, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year, toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of months based on the number of days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to months.</param>
+    /// <param name="expected">The expected humanized month string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [Trait("Translation", "Native speaker")]
     [InlineData(31, "один месяц", true)]
@@ -36,6 +57,12 @@ public class TimeSpanHumanizeTests
     public void Months(int days, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(maxUnit: TimeUnit.Year, toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of weeks based on the number of days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to weeks.</param>
+    /// <param name="expected">The expected humanized week string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(7, "одна неделя", true)]
     [InlineData(7, "1 неделя")]
@@ -47,6 +74,12 @@ public class TimeSpanHumanizeTests
     public void Weeks(int days, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of days based on the number of days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to days.</param>
+    /// <param name="expected">The expected humanized day string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(1, "один день", true)]
     [InlineData(1, "1 день")]
@@ -58,6 +91,12 @@ public class TimeSpanHumanizeTests
     public void Days(int days, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromDays(days).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of hours based on the number of hours.
+    /// </summary>
+    /// <param name="hours">The number of hours to convert to hours.</param>
+    /// <param name="expected">The expected humanized hour string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(1, "один час", true)]
     [InlineData(1, "1 час")]
@@ -76,6 +115,12 @@ public class TimeSpanHumanizeTests
     public void Hours(int hours, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromHours(hours).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of minutes based on the number of minutes.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to minutes.</param>
+    /// <param name="expected">The expected humanized minute string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(1, "одна минута", true)]
     [InlineData(1, "1 минута")]
@@ -98,6 +143,12 @@ public class TimeSpanHumanizeTests
     public void Minutes(int minutes, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromMinutes(minutes).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of seconds based on the number of seconds.
+    /// </summary>
+    /// <param name="seconds">The number of seconds to convert to seconds.</param>
+    /// <param name="expected">The expected humanized second string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(1, "одна секунда", true)]
     [InlineData(1, "1 секунда")]
@@ -120,6 +171,12 @@ public class TimeSpanHumanizeTests
     public void Seconds(int seconds, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromSeconds(seconds).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of milliseconds based on the number of milliseconds.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds to convert to milliseconds.</param>
+    /// <param name="expected">The expected humanized millisecond string.</param>
+    /// <param name="toWords">Indicates whether to convert the result to words.</param>
     [Theory]
     [InlineData(1, "одна миллисекунда", true)]
     [InlineData(1, "1 миллисекунда")]
@@ -143,10 +200,16 @@ public class TimeSpanHumanizeTests
     public void Milliseconds(int milliseconds, string expected, bool toWords = false) =>
         Assert.Equal(expected, TimeSpan.FromMilliseconds(milliseconds).Humanize(toWords: toWords));
 
+    /// <summary>
+    /// Tests the humanization of zero time.
+    /// </summary>
     [Fact]
     public void NoTime() =>
         Assert.Equal("0 миллисекунд", TimeSpan.Zero.Humanize());
 
+    /// <summary>
+    /// Tests the humanization of zero time to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords() =>
         // This one doesn't make a lot of sense but ... w/e

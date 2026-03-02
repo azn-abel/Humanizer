@@ -16,3 +16,19 @@ public interface ITruncator
     [return: NotNullIfNotNull(nameof(value))]
     string? Truncate(string? value, int length, string? truncationString, TruncateFrom truncateFrom = TruncateFrom.Right);
 }
+
+/// <summary>
+/// Specifies the direction from which to truncate the string.
+/// </summary>
+public enum TruncateFrom
+{
+    /// <summary>
+    /// Truncate from the left side of the string.
+    /// </summary>
+    Left,
+
+    /// <summary>
+    /// Truncate from the right side of the string.
+    /// </summary>
+    Right
+}

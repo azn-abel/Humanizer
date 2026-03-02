@@ -1,9 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace Humanizer;
 
+/// <summary>
+/// Converts a <see cref="TimeOnly"/> to a clock notation string.
+/// </summary>
 class DefaultTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
 {
+    /// <summary>
+    /// Converts the specified <see cref="TimeOnly"/> to a clock notation string.
+    /// </summary>
+    /// <param name="time">The time to convert.</param>
+    /// <param name="roundToNearestFive">The rounding option for minutes.</param>
+    /// <returns>A string representing the time in clock notation.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the time is out of range.</exception>
     public string Convert(TimeOnly time, ClockNotationRounding roundToNearestFive)
     {
         switch (time)

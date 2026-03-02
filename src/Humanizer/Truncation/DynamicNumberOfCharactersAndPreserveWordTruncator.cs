@@ -10,7 +10,14 @@ namespace Humanizer;
 /// </summary>
 public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
 {
-    [return: NotNullIfNotNull(nameof(value))]
+    /// <summary>
+    /// Truncates the specified string to a specified total length, preserving whole words.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The total length to truncate to.</param>
+    /// <param name="delimiter">The delimiter to append if truncation occurs.</param>
+    /// <param name="truncateFrom">Specifies whether to truncate from the left or right.</param>
+    /// <returns>The truncated string, or null if the input value is null.</returns>
     public string? Truncate(string? value, int totalLength, string? delimiter, TruncateFrom truncateFrom = TruncateFrom.Right)
     {
         if (value == null)
@@ -43,6 +50,13 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
             : TruncateLeft(value, totalLength, delimiter);
     }
 
+    /// <summary>
+    /// Truncates the specified string from the right side.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The total length to truncate to.</param>
+    /// <param name="delimiter">The delimiter to append if truncation occurs.</param>
+    /// <returns>The truncated string.</returns>
     static string TruncateRight(string value, int totalLength, string delimiter)
     {
         var dLen = delimiter.Length;
@@ -132,6 +146,13 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
         return prefix + delimiter;
     }
 
+    /// <summary>
+    /// Truncates the specified string from the left side.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The total length to truncate to.</param>
+    /// <param name="delimiter">The delimiter to append if truncation occurs.</param>
+    /// <returns>The truncated string.</returns>
     static string TruncateLeft(string value, int totalLength, string delimiter)
     {
         var dLen = delimiter.Length;

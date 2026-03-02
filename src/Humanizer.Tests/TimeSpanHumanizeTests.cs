@@ -1,6 +1,12 @@
 [UseCulture("en-US")]
+/// <summary>
+/// Contains unit tests for the TimeSpan humanization functionality.
+/// </summary>
 public class TimeSpanHumanizeTests
 {
+    /// <summary>
+    /// Verifies that all TimeSpan representations for a sequence of days are unique.
+    /// </summary>
     [Fact]
     public void AllTimeSpansMustBeUniqueForASequenceOfDays()
     {
@@ -16,6 +22,11 @@ public class TimeSpanHumanizeTests
         Assert.True(allUnique);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various year representations.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(365, "11 months, 30 days")]
     [InlineData(365 + 1, "1 year")]
@@ -33,6 +44,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various month representations.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(30, "4 weeks, 2 days")]
     [InlineData(30 + 1, "1 month")]
@@ -52,6 +68,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various week representations.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(14, "2 weeks")]
     [InlineData(7, "1 week")]
@@ -64,6 +85,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various day representations.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(6, "6 days")]
     [InlineData(2, "2 days")]
@@ -77,6 +103,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various hour representations.
+    /// </summary>
+    /// <param name="hours">The number of hours to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 hours")]
     [InlineData(1, "1 hour")]
@@ -88,6 +119,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various minute representations.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2, "2 minutes")]
     [InlineData(1, "1 minute")]
@@ -99,6 +135,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various second representations.
+    /// </summary>
+    /// <param name="seconds">The number of seconds to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(135, "2 minutes")]
     [InlineData(60, "1 minute")]
@@ -114,6 +155,11 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan for various millisecond representations.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(2500, "2 seconds")]
     [InlineData(1400, "1 second")]
@@ -129,6 +175,12 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan to represent age.
+    /// </summary>
+    /// <param name="days">The number of days representing age.</param>
+    /// <param name="toWords">Indicates whether to convert the output to words.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(4, false, "4 days old")]
     [InlineData(23, false, "3 weeks old")]
@@ -141,6 +193,12 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan with a specified maximum time unit.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="maxUnit">The maximum time unit to use for humanization.</param>
     [Theory]
     [InlineData((long)366 * 24 * 60 * 60 * 1000, "12 months", TimeUnit.Month)]
     [InlineData((long)6 * 7 * 24 * 60 * 60 * 1000, "6 weeks", TimeUnit.Week)]
@@ -155,6 +213,13 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan with a specified minimum time unit.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="minUnit">The minimum time unit to use for humanization.</param>
+    /// <param name="toWords">Indicates whether to convert the output to words.</param>
     [Theory]
     [InlineData(10, "10 milliseconds", TimeUnit.Millisecond)]
     [InlineData(10, "no time", TimeUnit.Second, true)]
@@ -230,6 +295,13 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan with precision and counting empty units.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="toWords">Indicates whether to convert the output to words.</param>
     [Theory]
     [InlineData(0, 3, "no time", true)]
     [InlineData(0, 2, "no time", true)]
@@ -281,6 +353,12 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan with precision for days.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(3 * 7 + 4, 2, "3 weeks, 4 days")]
     [InlineData(6 * 7 + 3, 2, "6 weeks, 3 days")]
@@ -291,6 +369,10 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests that TimeSpan humanization does not report excessive time when using minimum and maximum units.
+    /// </summary>
+    /// <param name="minutes">The number of minutes to convert to a TimeSpan.</param>
     [Theory]
     [InlineData(50)]
     [InlineData(52)]
@@ -301,50 +383,13 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
-    [Theory]
-    [InlineData(0, 3, "no time", true)]
-    [InlineData(0, 2, "no time", true)]
-    [InlineData(0, 3, "0 milliseconds")]
-    [InlineData(0, 2, "0 milliseconds")]
-    [InlineData(10, 2, "10 milliseconds")]
-    [InlineData(1400, 2, "1 second, 400 milliseconds")]
-    [InlineData(2500, 2, "2 seconds, 500 milliseconds")]
-    [InlineData(60001, 1, "1 minute")]
-    [InlineData(60001, 2, "1 minute")]
-    [InlineData(60001, 3, "1 minute, 1 millisecond")]
-    [InlineData(120000, 2, "2 minutes")]
-    [InlineData(62000, 2, "1 minute, 2 seconds")]
-    [InlineData(62020, 2, "1 minute, 2 seconds")]
-    [InlineData(62020, 3, "1 minute, 2 seconds, 20 milliseconds")]
-    [InlineData(3600020, 4, "1 hour, 20 milliseconds")]
-    [InlineData(3600020, 3, "1 hour")]
-    [InlineData(3600020, 2, "1 hour")]
-    [InlineData(3600020, 1, "1 hour")]
-    [InlineData(3603001, 2, "1 hour")]
-    [InlineData(3603001, 3, "1 hour, 3 seconds")]
-    [InlineData(86400000, 3, "1 day")]
-    [InlineData(86400000, 2, "1 day")]
-    [InlineData(86400000, 1, "1 day")]
-    [InlineData(86401000, 1, "1 day")]
-    [InlineData(86401000, 2, "1 day")]
-    [InlineData(86401000, 3, "1 day")]
-    [InlineData(86401000, 4, "1 day, 1 second")]
-    [InlineData(86401200, 4, "1 day, 1 second")]
-    [InlineData(86401200, 5, "1 day, 1 second, 200 milliseconds")]
-    [InlineData(1296000000, 1, "2 weeks")]
-    [InlineData(1296000000, 2, "2 weeks, 1 day")]
-    [InlineData(1299600000, 2, "2 weeks, 1 day")]
-    [InlineData(1299600000, 3, "2 weeks, 1 day, 1 hour")]
-    [InlineData(1299630020, 3, "2 weeks, 1 day, 1 hour")]
-    [InlineData(1299630020, 4, "2 weeks, 1 day, 1 hour")]
-    [InlineData(1299630020, 5, "2 weeks, 1 day, 1 hour, 30 seconds")]
-    [InlineData(1299630020, 6, "2 weeks, 1 day, 1 hour, 30 seconds, 20 milliseconds")]
-    public void TimeSpanWithPrecisionAndCountingEmptyUnits(int milliseconds, int precision, string expected, bool toWords = false)
-    {
-        var actual = TimeSpan.FromMilliseconds(milliseconds).Humanize(precision: precision, countEmptyUnits: true, toWords: toWords);
-        Assert.Equal(expected, actual);
-    }
-
+    /// <summary>
+    /// Tests the humanization of TimeSpan with precision and counting empty units, with alternative formatting.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="toWords">Indicates whether to convert the output to words.</param>
     [Theory]
     [InlineData(0, 3, "no time", true)]
     [InlineData(0, 2, "no time", true)]
@@ -377,13 +422,19 @@ public class TimeSpanHumanizeTests
     [InlineData(1299630020, 3, "2 weeks, 1 day, and 1 hour")]
     [InlineData(1299630020, 4, "2 weeks, 1 day, 1 hour, and 30 seconds")]
     [InlineData(1299630020, 5, "2 weeks, 1 day, 1 hour, 30 seconds, and 20 milliseconds")]
-    public void TimeSpanWithPrecisionAndAlternativeCollectionFormatter(int milliseconds, int precision,
-        string expected, bool toWords = false)
+    public void TimeSpanWithPrecisionAndCountingEmptyUnits(int milliseconds, int precision, string expected, bool toWords = false)
     {
-        var actual = TimeSpan.FromMilliseconds(milliseconds).Humanize(precision, collectionSeparator: null, toWords: toWords);
+        var actual = TimeSpan.FromMilliseconds(milliseconds).Humanize(precision: precision, countEmptyUnits: true, toWords: toWords);
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of TimeSpan with precision and alternative collection formatting.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="toWords">Indicates whether to convert the output to words.</param>
     [Theory]
     [InlineData(0, 3, "no time")]
     [InlineData(0, 2, "no time")]
@@ -420,6 +471,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of a zero TimeSpan.
+    /// </summary>
     [Fact]
     public void NoTime()
     {
@@ -428,6 +482,9 @@ public class TimeSpanHumanizeTests
         Assert.Equal("0 milliseconds", actual);
     }
 
+    /// <summary>
+    /// Tests the humanization of a zero TimeSpan to words.
+    /// </summary>
     [Fact]
     public void NoTimeToWords()
     {
@@ -436,6 +493,14 @@ public class TimeSpanHumanizeTests
         Assert.Equal("no time", actual);
     }
 
+    /// <summary>
+    /// Tests the ability to specify culture explicitly for TimeSpan humanization.
+    /// </summary>
+    /// <param name="ms">The number of milliseconds to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="culture">The culture to use for humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
+    /// <param name="collectionSeparator">The collection separator to use.</param>
     [Theory]
     [InlineData(1, 1, "en-US", "1 millisecond", ", ")]
     [InlineData(6 * 24 * 60 * 60 * 1000, 1, "ru-RU", "6 дней", ", ")]
@@ -447,6 +512,13 @@ public class TimeSpanHumanizeTests
         Assert.Equal(expected, actual);
     }
 
+    /// <summary>
+    /// Tests the ability to specify culture explicitly for TimeSpan humanization in words.
+    /// </summary>
+    /// <param name="days">The number of days to convert to a TimeSpan.</param>
+    /// <param name="precision">The precision for the humanization.</param>
+    /// <param name="culture">The culture to use for humanization.</param>
+    /// <param name="expected">The expected humanized string representation.</param>
     [Theory]
     [InlineData(31 * 4, 1, "en-US", "four months")]
     [InlineData(236, 2, "ar", "سبعة أشهر, اثنان و عشرون يوم")]

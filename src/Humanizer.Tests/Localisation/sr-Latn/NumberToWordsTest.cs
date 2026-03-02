@@ -1,8 +1,16 @@
 ﻿namespace sr_Latn;
 
+/// <summary>
+/// Unit tests for converting numbers to words in Serbian (Latin).
+/// </summary>
 [UseCulture("sr-Latn")]
 public class NumberToWordsTest
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation in Serbian (Latin).
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nula")]
     [InlineData(1, "jedan")]

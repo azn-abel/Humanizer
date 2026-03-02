@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Catalan, supporting both cardinal and ordinal forms.
+/// </summary>
 class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 {
     // Cardinal units
@@ -7,6 +10,7 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     [
         "", "un", "dos", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou"
     ];
+
     private static readonly string[] UnitsFeminine =
     [
         "", "una", "dues", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou"
@@ -27,7 +31,7 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     // Centenas (masculino y femenino)
     private static readonly string[] HundredsMasculine =
     [
-        "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-cents"
+        "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-centes"
     ];
     private static readonly string[] HundredsFeminine =
     [
@@ -41,6 +45,14 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     ];
 
     #region Convert
+    /// <summary>
+    /// Converts a number to its corresponding word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to include "and" in the output.</param>
+    /// <returns>The word representation of the number in Catalan.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is greater than one billion.</exception>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -86,9 +98,21 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         throw new NotImplementedException("Nombres més grans de mil milions no estan implementats.");
     }
 
+    /// <summary>
+    /// Gets the word representation of a unit in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The unit number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the unit in Catalan.</returns>
     private static string GetUnit(int number, GrammaticalGender gender)
         => gender == GrammaticalGender.Feminine ? UnitsFeminine[number] : UnitsMasculine[number];
 
+    /// <summary>
+    /// Gets the word representation of a tens number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The tens number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the tens number in Catalan.</returns>
     private static string GetTens(int number, GrammaticalGender gender)
     {
         var tens = number / 10;
@@ -112,6 +136,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{Tens[tens]}{conjunction}{num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a hundreds number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The hundreds number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the hundreds number in Catalan.</returns>
     private static string GetHundreds(int number, GrammaticalGender gender)
     {
         var hundreds = number / 100;
@@ -130,6 +160,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{hundredPart} {num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a thousands number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The thousands number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the thousands number in Catalan.</returns>
     private string GetThousands(int number, GrammaticalGender gender)
     {
         var thousands = number / 1000;
@@ -156,6 +192,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{thousandPart} {num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a millions number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The millions number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the millions number in Catalan.</returns>
     private string GetMillions(int number, GrammaticalGender gender)
     {
         var millions = number / 1000000;
@@ -185,6 +227,13 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     #endregion
 
     #region ConvertToOrdinal
+    /// <summary>
+    /// Converts a number to its corresponding ordinal word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal word representation of the number in Catalan.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is greater than one hundred million.</exception>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number < 0)
@@ -231,6 +280,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 
     // Helpers
 
+    /// <summary>
+    /// Gets the word representation of a tens ordinal number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The tens number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the tens ordinal number in Catalan.</returns>
     private static string GetOrdinalTens(int number, GrammaticalGender gender)
     {
         var dec = number / 10;
@@ -261,6 +316,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{tens[dec]}{conj}{num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a hundreds ordinal number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The hundreds number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the hundreds ordinal number in Catalan.</returns>
     private string GetOrdinalHundreds(int number, GrammaticalGender gender)
     {
         var centenas = number / 100;
@@ -297,6 +358,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{hundred} {num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a thousands ordinal number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The thousands number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the thousands ordinal number in Catalan.</returns>
     private string GetOrdinalThousands(int number, GrammaticalGender gender)
     {
         var mils = number / 1000;
@@ -321,6 +388,12 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{milStr} {num}";
     }
 
+    /// <summary>
+    /// Gets the word representation of a millions ordinal number in Catalan based on the specified gender.
+    /// </summary>
+    /// <param name="number">The millions number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the millions ordinal number in Catalan.</returns>
     private string GetOrdinalMillions(int number, GrammaticalGender gender)
     {
         var mills = number / 1000000;
@@ -340,6 +413,13 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{millsStr} {num}";
     }
 
+    /// <summary>
+    /// Converts a number to its corresponding ordinal word representation in Catalan, with support for abbreviations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="wordForm">The form of the word (e.g., abbreviation).</param>
+    /// <returns>The ordinal word representation of the number in Catalan.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender, WordForm wordForm)
     {
         // ordinal (Ej: 1r, 1a, 2n, 2a, 11è, 11a, etc.)
@@ -401,6 +481,11 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 
     #endregion
 
+    /// <summary>
+    /// Converts a number to its corresponding tuple word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The tuple word representation of the number in Catalan.</returns>
     public override string ConvertToTuple(int number)
     {
         number = Math.Abs(number);

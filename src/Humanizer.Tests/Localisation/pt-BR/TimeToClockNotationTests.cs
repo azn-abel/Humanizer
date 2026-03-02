@@ -1,10 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace ptBR;
 
+/// <summary>
+/// Contains tests for converting time to clock notation in Brazilian Portuguese.
+/// </summary>
 [UseCulture("pt-BR")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of a TimeOnly instance to clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "meia-noite")]
     [InlineData(04, 00, "quatro em ponto")]
@@ -28,6 +37,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of a TimeOnly instance to rounded clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "meia-noite")]
     [InlineData(04, 00, "quatro em ponto")]

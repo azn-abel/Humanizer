@@ -1,6 +1,9 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 namespace Humanizer;
 
+/// <summary>
+/// Provides fluent date accessors for January
+/// </summary>
 public class OnDate
 {
     /// <summary>
@@ -11,6 +14,8 @@ public class OnDate
         /// <summary>
         /// The nth day of January of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in January.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in January.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 1, dayNumber);
 
@@ -208,6 +213,8 @@ public class OnDate
         /// <summary>
         /// The nth day of February of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in February.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in February.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 2, dayNumber);
 
@@ -393,6 +400,8 @@ public class OnDate
         /// <summary>
         /// The nth day of March of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in March.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in March.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 3, dayNumber);
 
@@ -590,6 +599,8 @@ public class OnDate
         /// <summary>
         /// The nth day of April of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in April.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in April.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 4, dayNumber);
 
@@ -781,6 +792,8 @@ public class OnDate
         /// <summary>
         /// The nth day of May of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in May.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in May.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 5, dayNumber);
 
@@ -978,6 +991,8 @@ public class OnDate
         /// <summary>
         /// The nth day of June of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in June.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in June.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 6, dayNumber);
 
@@ -1169,6 +1184,8 @@ public class OnDate
         /// <summary>
         /// The nth day of July of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in July.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in July.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 7, dayNumber);
 
@@ -1366,6 +1383,8 @@ public class OnDate
         /// <summary>
         /// The nth day of August of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in August.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in August.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 8, dayNumber);
 
@@ -1563,6 +1582,8 @@ public class OnDate
         /// <summary>
         /// The nth day of September of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in September.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in September.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 9, dayNumber);
 
@@ -1754,6 +1775,8 @@ public class OnDate
         /// <summary>
         /// The nth day of October of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in October.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in October.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 10, dayNumber);
 
@@ -1951,6 +1974,8 @@ public class OnDate
         /// <summary>
         /// The nth day of November of the current year
         /// </summary>
+        /// <param name="dayNumber">The day number in November.</param>
+        /// <returns>A <see cref="DateOnly"/> representing the specified day in November.</returns>
         public static DateOnly The(int dayNumber)
             => new(DateTime.Now.Year, 11, dayNumber);
 
@@ -2052,285 +2077,4 @@ public class OnDate
 
         /// <summary>
         /// The 17th day of November of the current year
-        /// </summary>
-        public static DateOnly The17th
-            => new(DateTime.Now.Year, 11, 17);
-
-        /// <summary>
-        /// The 18th day of November of the current year
-        /// </summary>
-        public static DateOnly The18th
-            => new(DateTime.Now.Year, 11, 18);
-
-        /// <summary>
-        /// The 19th day of November of the current year
-        /// </summary>
-        public static DateOnly The19th
-            => new(DateTime.Now.Year, 11, 19);
-
-        /// <summary>
-        /// The 20th day of November of the current year
-        /// </summary>
-        public static DateOnly The20th
-            => new(DateTime.Now.Year, 11, 20);
-
-        /// <summary>
-        /// The 21st day of November of the current year
-        /// </summary>
-        public static DateOnly The21st
-            => new(DateTime.Now.Year, 11, 21);
-
-        /// <summary>
-        /// The 22nd day of November of the current year
-        /// </summary>
-        public static DateOnly The22nd
-            => new(DateTime.Now.Year, 11, 22);
-
-        /// <summary>
-        /// The 23rd day of November of the current year
-        /// </summary>
-        public static DateOnly The23rd
-            => new(DateTime.Now.Year, 11, 23);
-
-        /// <summary>
-        /// The 24th day of November of the current year
-        /// </summary>
-        public static DateOnly The24th
-            => new(DateTime.Now.Year, 11, 24);
-
-        /// <summary>
-        /// The 25th day of November of the current year
-        /// </summary>
-        public static DateOnly The25th
-            => new(DateTime.Now.Year, 11, 25);
-
-        /// <summary>
-        /// The 26th day of November of the current year
-        /// </summary>
-        public static DateOnly The26th
-            => new(DateTime.Now.Year, 11, 26);
-
-        /// <summary>
-        /// The 27th day of November of the current year
-        /// </summary>
-        public static DateOnly The27th
-            => new(DateTime.Now.Year, 11, 27);
-
-        /// <summary>
-        /// The 28th day of November of the current year
-        /// </summary>
-        public static DateOnly The28th
-            => new(DateTime.Now.Year, 11, 28);
-
-        /// <summary>
-        /// The 29th day of November of the current year
-        /// </summary>
-        public static DateOnly The29th
-            => new(DateTime.Now.Year, 11, 29);
-
-        /// <summary>
-        /// The 30th day of November of the current year
-        /// </summary>
-        public static DateOnly The30th
-            => new(DateTime.Now.Year, 11, 30);
-    }
-    /// <summary>
-    /// Provides fluent date accessors for December
-    /// </summary>
-    public class December
-    {
-        /// <summary>
-        /// The nth day of December of the current year
-        /// </summary>
-        public static DateOnly The(int dayNumber)
-            => new(DateTime.Now.Year, 12, dayNumber);
-
-        /// <summary>
-        /// The 1st day of December of the current year
-        /// </summary>
-        public static DateOnly The1st
-            => new(DateTime.Now.Year, 12, 1);
-
-        /// <summary>
-        /// The 2nd day of December of the current year
-        /// </summary>
-        public static DateOnly The2nd
-            => new(DateTime.Now.Year, 12, 2);
-
-        /// <summary>
-        /// The 3rd day of December of the current year
-        /// </summary>
-        public static DateOnly The3rd
-            => new(DateTime.Now.Year, 12, 3);
-
-        /// <summary>
-        /// The 4th day of December of the current year
-        /// </summary>
-        public static DateOnly The4th
-            => new(DateTime.Now.Year, 12, 4);
-
-        /// <summary>
-        /// The 5th day of December of the current year
-        /// </summary>
-        public static DateOnly The5th
-            => new(DateTime.Now.Year, 12, 5);
-
-        /// <summary>
-        /// The 6th day of December of the current year
-        /// </summary>
-        public static DateOnly The6th
-            => new(DateTime.Now.Year, 12, 6);
-
-        /// <summary>
-        /// The 7th day of December of the current year
-        /// </summary>
-        public static DateOnly The7th
-            => new(DateTime.Now.Year, 12, 7);
-
-        /// <summary>
-        /// The 8th day of December of the current year
-        /// </summary>
-        public static DateOnly The8th
-            => new(DateTime.Now.Year, 12, 8);
-
-        /// <summary>
-        /// The 9th day of December of the current year
-        /// </summary>
-        public static DateOnly The9th
-            => new(DateTime.Now.Year, 12, 9);
-
-        /// <summary>
-        /// The 10th day of December of the current year
-        /// </summary>
-        public static DateOnly The10th
-            => new(DateTime.Now.Year, 12, 10);
-
-        /// <summary>
-        /// The 11th day of December of the current year
-        /// </summary>
-        public static DateOnly The11th
-            => new(DateTime.Now.Year, 12, 11);
-
-        /// <summary>
-        /// The 12th day of December of the current year
-        /// </summary>
-        public static DateOnly The12th
-            => new(DateTime.Now.Year, 12, 12);
-
-        /// <summary>
-        /// The 13th day of December of the current year
-        /// </summary>
-        public static DateOnly The13th
-            => new(DateTime.Now.Year, 12, 13);
-
-        /// <summary>
-        /// The 14th day of December of the current year
-        /// </summary>
-        public static DateOnly The14th
-            => new(DateTime.Now.Year, 12, 14);
-
-        /// <summary>
-        /// The 15th day of December of the current year
-        /// </summary>
-        public static DateOnly The15th
-            => new(DateTime.Now.Year, 12, 15);
-
-        /// <summary>
-        /// The 16th day of December of the current year
-        /// </summary>
-        public static DateOnly The16th
-            => new(DateTime.Now.Year, 12, 16);
-
-        /// <summary>
-        /// The 17th day of December of the current year
-        /// </summary>
-        public static DateOnly The17th
-            => new(DateTime.Now.Year, 12, 17);
-
-        /// <summary>
-        /// The 18th day of December of the current year
-        /// </summary>
-        public static DateOnly The18th
-            => new(DateTime.Now.Year, 12, 18);
-
-        /// <summary>
-        /// The 19th day of December of the current year
-        /// </summary>
-        public static DateOnly The19th
-            => new(DateTime.Now.Year, 12, 19);
-
-        /// <summary>
-        /// The 20th day of December of the current year
-        /// </summary>
-        public static DateOnly The20th
-            => new(DateTime.Now.Year, 12, 20);
-
-        /// <summary>
-        /// The 21st day of December of the current year
-        /// </summary>
-        public static DateOnly The21st
-            => new(DateTime.Now.Year, 12, 21);
-
-        /// <summary>
-        /// The 22nd day of December of the current year
-        /// </summary>
-        public static DateOnly The22nd
-            => new(DateTime.Now.Year, 12, 22);
-
-        /// <summary>
-        /// The 23rd day of December of the current year
-        /// </summary>
-        public static DateOnly The23rd
-            => new(DateTime.Now.Year, 12, 23);
-
-        /// <summary>
-        /// The 24th day of December of the current year
-        /// </summary>
-        public static DateOnly The24th
-            => new(DateTime.Now.Year, 12, 24);
-
-        /// <summary>
-        /// The 25th day of December of the current year
-        /// </summary>
-        public static DateOnly The25th
-            => new(DateTime.Now.Year, 12, 25);
-
-        /// <summary>
-        /// The 26th day of December of the current year
-        /// </summary>
-        public static DateOnly The26th
-            => new(DateTime.Now.Year, 12, 26);
-
-        /// <summary>
-        /// The 27th day of December of the current year
-        /// </summary>
-        public static DateOnly The27th
-            => new(DateTime.Now.Year, 12, 27);
-
-        /// <summary>
-        /// The 28th day of December of the current year
-        /// </summary>
-        public static DateOnly The28th
-            => new(DateTime.Now.Year, 12, 28);
-
-        /// <summary>
-        /// The 29th day of December of the current year
-        /// </summary>
-        public static DateOnly The29th
-            => new(DateTime.Now.Year, 12, 29);
-
-        /// <summary>
-        /// The 30th day of December of the current year
-        /// </summary>
-        public static DateOnly The30th
-            => new(DateTime.Now.Year, 12, 30);
-
-        /// <summary>
-        /// The 31st day of December of the current year
-        /// </summary>
-        public static DateOnly The31st
-            => new(DateTime.Now.Year, 12, 31);
-    }
-}
-
-#endif
+        /// </

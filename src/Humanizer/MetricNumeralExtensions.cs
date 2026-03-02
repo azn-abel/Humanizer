@@ -1,26 +1,3 @@
-// Wrote by Alois de Gouvello https://github.com/aloisdg
-
-// The MIT License (MIT)
-
-// Copyright (c) 2015 Alois de Gouvello
-
-// Permission is hereby granted, free of charge, to any person obtaining a copy of
-// this software and associated documentation files (the "Software"), to deal in
-// the Software without restriction, including without limitation the rights to
-// use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-// the Software, and to permit persons to whom the Software is furnished to do so,
-// subject to the following conditions:
-
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
-
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-// FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-// IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-// CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 namespace Humanizer;
 
 /// <summary>
@@ -480,7 +457,7 @@ public static class MetricNumeralExtensions
     /// <remarks>
     /// ToDo: Performance: Use (string input, out number) to escape the double use of Parse()
     /// </remarks>
-    /// <param name="input">>A string that may contain an invalid Metric representation.</param>
+    /// <param name="input">A string that may contain an invalid Metric representation.</param>
     /// <returns>True if input is not a valid Metric representation.</returns>
     static bool IsInvalidMetricNumeral(this string input)
     {
@@ -490,10 +467,37 @@ public static class MetricNumeralExtensions
         return !double.TryParse(isSymbol ? input[..index] : input, out _);
     }
 
-    struct UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)
+    /// <summary>
+    /// Represents a unit prefix in the Metric system.
+    /// </summary>
+    struct UnitPrefix
     {
-        public string Name { get; } = name;
-        public string ShortScaleWord { get; } = shortScaleWord;
-        public readonly string LongScaleWord => longScaleWord ?? ShortScaleWord;
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UnitPrefix"/> struct.
+        /// </summary>
+        /// <param name="name">The name of the unit prefix.</param>
+        /// <param name="shortScaleWord">The short scale word for the unit prefix.</param>
+        /// <param name="longScaleWord">The long scale word for the unit prefix (optional).</param>
+        public UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)
+        {
+            Name = name;
+            ShortScaleWord = shortScaleWord;
+            LongScaleWord = longScaleWord ?? ShortScaleWord;
+        }
+
+        /// <summary>
+        /// Gets the name of the unit prefix.
+        /// </summary>
+        public string Name { get; }
+
+        /// <summary>
+        /// Gets the short scale word for the unit prefix.
+        /// </summary>
+        public string ShortScaleWord { get; }
+
+        /// <summary>
+        /// Gets the long scale word for the unit prefix.
+        /// </summary>
+        public string LongScaleWord { get; }
     }
 }

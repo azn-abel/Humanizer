@@ -1,8 +1,16 @@
 ﻿namespace de;
 
+/// <summary>
+/// Contains tests for heading localization in German.
+/// </summary>
 [UseCulture("de-DE")]
 public class HeadingTests
 {
+    /// <summary>
+    /// Tests the abbreviated heading conversion from a double value.
+    /// </summary>
+    /// <param name="heading">The heading in degrees.</param>
+    /// <param name="expected">The expected abbreviated heading string.</param>
     [InlineData(0, "N")]
     [InlineData(11.2, "N")]
     [InlineData(11.3, "NNO")]
@@ -56,6 +64,11 @@ public class HeadingTests
     public void ToHeadingAbbreviated(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading());
 
+    /// <summary>
+    /// Tests the full heading conversion from a double value.
+    /// </summary>
+    /// <param name="heading">The heading in degrees.</param>
+    /// <param name="expected">The expected full heading string.</param>
     [InlineData(0, "Nord")]
     [InlineData(22.5, "Nordnordost")]
     [InlineData(45, "Nordost")]
@@ -77,6 +90,11 @@ public class HeadingTests
     public void ToHeading(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading(HeadingStyle.Full));
 
+    /// <summary>
+    /// Tests the conversion from a short heading string to a double value.
+    /// </summary>
+    /// <param name="heading">The abbreviated heading string.</param>
+    /// <param name="expected">The expected heading in degrees.</param>
     [InlineData("N", 0)]
     [InlineData("NNO", 22.5)]
     [InlineData("NO", 45)]

@@ -1,108 +1,89 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Greek word representation.
+/// </summary>
 class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps single-digit numbers to their Greek word representation.
+    /// </summary>
     static readonly string[] UnitMap = ["μηδέν", "ένα", "δύο", "τρία", "τέσσερα", "πέντε", "έξι", "επτά", "οκτώ", "εννέα", "δέκα", "έντεκα", "δώδεκα"];
+    
+    /// <summary>
+    /// Maps single-digit numbers to their Greek word representation without diacritics.
+    /// </summary>
     static readonly string[] UnitsMap = ["μηδέν", "ένα", "δύο", "τρείς", "τέσσερις", "πέντε", "έξι", "επτά", "οκτώ", "εννέα", "δέκα", "έντεκα", "δώδεκα"];
+    
+    /// <summary>
+    /// Maps tens to their Greek word representation.
+    /// </summary>
     static readonly string[] TensMap = ["", "δέκα", "είκοσι", "τριάντα", "σαράντα", "πενήντα", "εξήντα", "εβδομήντα", "ογδόντα", "ενενήντα"];
+    
+    /// <summary>
+    /// Maps tens to their Greek word representation without diacritics.
+    /// </summary>
     static readonly string[] TensNoDiacriticsMap = ["", "δεκα", "εικοσι", "τριαντα", "σαραντα", "πενηντα", "εξηντα", "εβδομηντα", "ογδοντα", "ενενηντα"];
+    
+    /// <summary>
+    /// Maps hundreds to their Greek word representation.
+    /// </summary>
     static readonly string[] HundredMap = ["", "εκατό", "διακόσια", "τριακόσια", "τετρακόσια", "πεντακόσια", "εξακόσια", "επτακόσια", "οκτακόσια", "εννιακόσια"];
+    
+    /// <summary>
+    /// Maps hundreds to their Greek word representation with gender.
+    /// </summary>
     static readonly string[] HundredsMap = ["", "εκατόν", "διακόσιες", "τριακόσιες", "τετρακόσιες", "πεντακόσιες", "εξακόσιες", "επτακόσιες", "οκτακόσιες", "εννιακόσιες"];
 
+    /// <summary>
+    /// Maps ordinal numbers to their Greek word representation.
+    /// </summary>
     static readonly FrozenDictionary<long, string> ΟrdinalMap = new Dictionary<long, string>
     {
-        {
-            0, string.Empty
-        },
-        {
-            1, "πρώτος"
-        },
-        {
-            2, "δεύτερος"
-        },
-        {
-            3, "τρίτος"
-        },
-        {
-            4, "τέταρτος"
-        },
-        {
-            5, "πέμπτος"
-        },
-        {
-            6, "έκτος"
-        },
-        {
-            7, "έβδομος"
-        },
-        {
-            8, "όγδοος"
-        },
-        {
-            9, "ένατος"
-        },
-        {
-            10, "δέκατος"
-        },
-        {
-            20, "εικοστός"
-        },
-        {
-            30, "τριακοστός"
-        },
-        {
-            40, "τεσσαρακοστός"
-        },
-        {
-            50, "πεντηκοστός"
-        },
-        {
-            60, "εξηκοστός"
-        },
-        {
-            70, "εβδομηκοστός"
-        },
-        {
-            80, "ογδοηκοστός"
-        },
-        {
-            90, "ενενηκοστός"
-        },
-        {
-            100, "εκατοστός"
-        },
-        {
-            200, "διακοσιοστός"
-        },
-        {
-            300, "τριακοσιοστός"
-        },
-        {
-            400, "τετρακοσιστός"
-        },
-        {
-            500, "πεντακοσιοστός"
-        },
-        {
-            600, "εξακοσιοστός"
-        },
-        {
-            700, "εφτακοσιοστός"
-        },
-        {
-            800, "οχτακοσιοστός"
-        },
-        {
-            900, "εννιακοσιοστός"
-        },
-        {
-            1000, "χιλιοστός"
-        }
+        { 0, string.Empty },
+        { 1, "πρώτος" },
+        { 2, "δεύτερος" },
+        { 3, "τρίτος" },
+        { 4, "τέταρτος" },
+        { 5, "πέμπτος" },
+        { 6, "έκτος" },
+        { 7, "έβδομος" },
+        { 8, "όγδοος" },
+        { 9, "ένατος" },
+        { 10, "δέκατος" },
+        { 20, "εικοστός" },
+        { 30, "τριακοστός" },
+        { 40, "τεσσαρακοστός" },
+        { 50, "πεντηκοστός" },
+        { 60, "εξηκοστός" },
+        { 70, "εβδομηκοστός" },
+        { 80, "ογδοηκοστός" },
+        { 90, "ενενηκοστός" },
+        { 100, "εκατοστός" },
+        { 200, "διακοσιοστός" },
+        { 300, "τριακοσιοστός" },
+        { 400, "τετρακοσιστός" },
+        { 500, "πεντακοσιοστός" },
+        { 600, "εξακοσιοστός" },
+        { 700, "εφτακοσιοστός" },
+        { 800, "οχτακοσιοστός" },
+        { 900, "εννιακοσιοστός" },
+        { 1000, "χιλιοστός" }
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     public override string Convert(long number) =>
         ConvertImpl(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Greek ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         if (number / 10 == 0)
@@ -113,7 +94,6 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         if (number / 10 > 0 && number / 10 < 10)
         {
             return GetTwoDigitOrdinal(number);
-
         }
 
         if (number / 100 > 0 && number / 100 < 10)
@@ -129,6 +109,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Empty;
     }
 
+    /// <summary>
+    /// Gets the ordinal representation for one-digit numbers.
+    /// </summary>
+    /// <param name="number">The one-digit number.</param>
+    /// <returns>The Greek ordinal word representation of the number.</returns>
     static string GetOneDigitOrdinal(int number)
     {
         if (ΟrdinalMap.TryGetValue(number, out var output))
@@ -139,6 +124,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Empty;
     }
 
+    /// <summary>
+    /// Gets the ordinal representation for two-digit numbers.
+    /// </summary>
+    /// <param name="number">The two-digit number.</param>
+    /// <returns>The Greek ordinal word representation of the number.</returns>
     static string GetTwoDigitOrdinal(int number)
     {
         if (number == 11)
@@ -166,6 +156,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return decadesString;
     }
 
+    /// <summary>
+    /// Gets the ordinal representation for three-digit numbers.
+    /// </summary>
+    /// <param name="number">The three-digit number.</param>
+    /// <returns>The Greek ordinal word representation of the number.</returns>
     static string GetThreeDigitOrdinal(int number)
     {
         var hundreds = number / 100;
@@ -188,6 +183,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return hundredsString;
     }
 
+    /// <summary>
+    /// Gets the ordinal representation for four-digit numbers.
+    /// </summary>
+    /// <param name="number">The four-digit number.</param>
+    /// <returns>The Greek ordinal word representation of the number.</returns>
     static string GetFourDigitOrdinal(int number)
     {
         var thousands = number / 1000;
@@ -215,6 +215,12 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return thousandsString;
     }
 
+    /// <summary>
+    /// Converts a number to its Greek word representation using the implementation details.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="returnPluralized">Indicates whether to return the pluralized form.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertImpl(long number, bool returnPluralized)
     {
         if (number < 13)
@@ -250,9 +256,21 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return "";
     }
 
+    /// <summary>
+    /// Converts numbers less than 13 to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="returnPluralized">Indicates whether to return the pluralized form.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     static string ConvertIntB13(long number, bool returnPluralized) =>
         returnPluralized ? UnitsMap[number] : UnitMap[number];
 
+    /// <summary>
+    /// Converts numbers in the tens range to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="returnPluralized">Indicates whether to return the pluralized form.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertIntBH(long number, bool returnPluralized)
     {
         var result = number / 10 == 1 ? TensNoDiacriticsMap[number / 10] : TensMap[number / 10];
@@ -271,6 +289,12 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return result;
     }
 
+    /// <summary>
+    /// Converts numbers in the hundreds range to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="returnPluralized">Indicates whether to return the pluralized form.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertIntBT(long number, bool returnPluralized)
     {
         string result;
@@ -297,6 +321,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return result;
     }
 
+    /// <summary>
+    /// Converts numbers in the thousands range to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertIntBM(long number)
     {
         if (number / 1000 == 1)
@@ -319,6 +348,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return result;
     }
 
+    /// <summary>
+    /// Converts numbers in the millions range to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertIntBB(long number)
     {
         if (number / 1000000 == 1)
@@ -341,6 +375,11 @@ class GreekNumberToWordsConverter : GenderlessNumberToWordsConverter
         return result;
     }
 
+    /// <summary>
+    /// Converts numbers in the billions range to their Greek word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Greek word representation of the number.</returns>
     string ConvertIntBTR(long number)
     {
         if (number / 1000000000 == 1)

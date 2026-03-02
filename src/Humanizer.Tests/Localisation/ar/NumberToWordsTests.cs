@@ -1,8 +1,16 @@
 ﻿namespace ar;
 
+/// <summary>
+/// Tests for converting numbers to words in Arabic.
+/// </summary>
 [UseCulture("ar")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of positive integers to Arabic words.
+    /// </summary>
+    /// <param name="expected">The expected Arabic word representation of the number.</param>
+    /// <param name="number">The number to convert.</param>
     [Theory]
     [InlineData("صفر", 0)]
     [InlineData("واحد", 1)]
@@ -14,6 +22,11 @@ public class NumberToWordsTests
     public void ToWordsArabic(string expected, int number) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of negative integers to Arabic words.
+    /// </summary>
+    /// <param name="expected">The expected Arabic word representation of the negative number.</param>
+    /// <param name="number">The negative number to convert.</param>
     [Theory]
     [InlineData("سالب واحد", -1)]
     [InlineData("سالب اثنان", -2)]
@@ -24,6 +37,11 @@ public class NumberToWordsTests
     public void ToWordsArabicNegative(string expected, int number) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of long integers to Arabic words.
+    /// </summary>
+    /// <param name="number">The long number to convert.</param>
+    /// <param name="expected">The expected Arabic word representation of the long number.</param>
     [Theory]
     [InlineData(1L, "واحد")]
     [InlineData(11L, "أحد عشر")]
@@ -51,6 +69,11 @@ public class NumberToWordsTests
     public void ToWordsArabicLong(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of feminine long integers to Arabic words.
+    /// </summary>
+    /// <param name="expected">The expected Arabic word representation of the feminine long number.</param>
+    /// <param name="number">The feminine long number to convert.</param>
     [Theory]
     [InlineData("صفر", 0)]
     [InlineData("واحدة", 1)]
@@ -62,12 +85,23 @@ public class NumberToWordsTests
     public void ToWordsArabicFeminine(string expected, long number) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of feminine long integers to Arabic words.
+    /// </summary>
+    /// <param name="expected">The expected Arabic word representation of the feminine long number.</param>
+    /// <param name="number">The feminine long number to convert.</param>
     [Theory]
     [InlineData("عشرة مليارات و واحدة", 10000000001)]
     [InlineData("ثمانية تريليونات و سبع مئة و خمسون ملياراً و خمس مئة ألفاً و واحدة", 8750000500001)]
     public void ToWordsArabicLongFeminine(string expected, long number) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to Arabic words with specified grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected Arabic word representation of the number.</param>
+    /// <param name="gender">The grammatical gender to use for conversion.</param>
     [Theory]
     [InlineData(122, "مئة و اثنتان و عشرون", GrammaticalGender.Feminine)]
     [InlineData(3501, "ثلاثة آلاف و خمس مئة و واحدة", GrammaticalGender.Feminine)]
@@ -75,6 +109,11 @@ public class NumberToWordsTests
     public void ToWordsWithGender(long number, string expected, GrammaticalGender gender) =>
         Assert.Equal(expected, number.ToWords(gender));
 
+    /// <summary>
+    /// Tests the conversion of integers to Arabic ordinal words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected Arabic ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "الصفر")]
     [InlineData(1, "الأول")]
@@ -127,6 +166,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of integers to Arabic ordinal words with feminine gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected Arabic ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "الصفر")]
     [InlineData(1, "الأولى")]

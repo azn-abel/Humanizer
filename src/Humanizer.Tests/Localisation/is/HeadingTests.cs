@@ -1,8 +1,16 @@
 ﻿namespace @is;
 
+/// <summary>
+/// Contains tests for the heading localization in Icelandic.
+/// </summary>
 [UseCulture("is")]
 public class HeadingTests
 {
+    /// <summary>
+    /// Tests the abbreviated heading representation for various heading values.
+    /// </summary>
+    /// <param name="heading">The heading value to be converted.</param>
+    /// <param name="expected">The expected abbreviated heading string.</param>
     [InlineData(0, "N")]
     [InlineData(11.2, "N")]
     [InlineData(11.3, "NNA")]
@@ -56,6 +64,11 @@ public class HeadingTests
     public void ToHeadingAbbreviated(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading());
 
+    /// <summary>
+    /// Tests the full heading representation for various heading values.
+    /// </summary>
+    /// <param name="heading">The heading value to be converted.</param>
+    /// <param name="expected">The expected full heading string.</param>
     [InlineData(0, "norður")]
     [InlineData(45, "norðaustur")]
     [InlineData(67.5, "austnorðaustur")]

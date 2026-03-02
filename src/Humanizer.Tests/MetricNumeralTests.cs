@@ -1,7 +1,12 @@
 [UseCulture("en-US")]
+/// <summary>
+/// Contains tests for the MetricNumeral functionality.
+/// </summary>
 public class MetricNumeralTests
 {
-    // Return a sequence of -24 -> 26
+    /// <summary>
+    /// Gets a sequence of integers from -24 to 26.
+    /// </summary>
     public static IEnumerable<object[]> SymbolRange => Enumerable
         .Range(-24, 51)
         .Select(e => new object[]
@@ -9,6 +14,11 @@ public class MetricNumeralTests
             e
         });
 
+    /// <summary>
+    /// Tests the FromMetric method with valid inputs.
+    /// </summary>
+    /// <param name="expected">The expected double value.</param>
+    /// <param name="input">The input string to convert from metric.</param>
     [Theory]
     [InlineData(0, "0")]
     [InlineData(123d, "123")]
@@ -20,6 +30,10 @@ public class MetricNumeralTests
     public void FromMetric(double expected, string input) =>
         Assert.Equal(expected, input.FromMetric());
 
+    /// <summary>
+    /// Tests the FromMetric method with invalid inputs.
+    /// </summary>
+    /// <param name="input">The input string to convert from metric.</param>
     [Theory]
     [InlineData("")]
     [InlineData(" ")]
@@ -33,11 +47,18 @@ public class MetricNumeralTests
     public void FromMetricOnInvalid(string input) =>
         Assert.Throws<ArgumentException>(() => input.FromMetric());
 
+    /// <summary>
+    /// Tests the FromMetric method with a null input.
+    /// </summary>
     [Fact]
     public void FromMetricOnNull() =>
         Assert.Throws<ArgumentNullException>(() =>
             MetricNumeralExtensions.FromMetric(null!));
 
+    /// <summary>
+    /// Tests all symbols by converting them to and from metric.
+    /// </summary>
+    /// <param name="e">The exponent to test.</param>
     [Theory]
     [MemberData(nameof(SymbolRange))]
     public void TestAllSymbols(int e)
@@ -53,6 +74,10 @@ public class MetricNumeralTests
         Assert.True(c);
     }
 
+    /// <summary>
+    /// Tests all symbols as integers by converting them to and from metric.
+    /// </summary>
+    /// <param name="exponent">The exponent to test.</param>
     [Theory]
     [InlineData(-9)]
     [InlineData(-3)]
@@ -75,6 +100,12 @@ public class MetricNumeralTests
         Assert.True(isEquals);
     }
 
+    /// <summary>
+    /// Tests the ToMetric method with various inputs and expected outputs.
+    /// </summary>
+    /// <param name="subject">The long value to convert to metric.</param>
+    /// <param name="decimals">The number of decimal places to include.</param>
+    /// <param name="expected">The expected string output.</param>
     [Theory]
     [InlineData(0, 0, "0")]
     [InlineData(0, 1, "0.0")]
@@ -118,6 +149,13 @@ public class MetricNumeralTests
     public void TestAllSymbolsAsLong(long subject, int? decimals, string expected) =>
         Assert.Equal(expected, subject.ToMetric(decimals: decimals));
 
+    /// <summary>
+    /// Tests the ToMetric method with various inputs and expected outputs.
+    /// </summary>
+    /// <param name="expected">The expected string output.</param>
+    /// <param name="input">The double value to convert to metric.</param>
+    /// <param name="format">The format options for the conversion.</param>
+    /// <param name="decimals">The number of decimal places to include.</param>
     [Theory]
     [InlineData("1.3M", 1300000, null, null)]
     [InlineData("1.3million", 1300000, MetricNumeralFormats.UseShortScaleWord, null)]
@@ -205,6 +243,10 @@ public class MetricNumeralTests
     public void ToMetric(string expected, double input, MetricNumeralFormats? format, int? decimals) =>
         Assert.Equal(expected, input.ToMetric(format, decimals));
 
+    /// <summary>
+    /// Tests the ToMetric method with invalid inputs.
+    /// </summary>
+    /// <param name="input">The double value to convert to metric.</param>
     [Theory]
     [InlineData(1E+27)]
     [InlineData(1E-27)]

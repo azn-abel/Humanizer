@@ -1,8 +1,17 @@
 ﻿namespace lb.Bytes;
 
+/// <summary>
+/// Contains tests for humanizing byte rates.
+/// </summary>
 [UseCulture("lb-LU")]
 public class ByteRateTests
 {
+    /// <summary>
+    /// Tests the humanization of byte rates based on input bytes and time interval.
+    /// </summary>
+    /// <param name="inputBytes">The number of bytes to convert.</param>
+    /// <param name="perSeconds">The time interval in seconds.</param>
+    /// <param name="expectedValue">The expected humanized rate string.</param>
     [Theory]
     [InlineData(400, 1, "400 B/s")]
     [InlineData(4 * 1024, 1, "4 KB/s")]
@@ -22,6 +31,13 @@ public class ByteRateTests
         Assert.Equal(expectedValue, rate);
     }
 
+    /// <summary>
+    /// Tests the humanization of byte rates with different time units.
+    /// </summary>
+    /// <param name="megabytes">The number of megabytes to convert.</param>
+    /// <param name="measurementIntervalSeconds">The measurement interval in seconds.</param>
+    /// <param name="displayInterval">The time unit to display the rate in.</param>
+    /// <param name="expectedValue">The expected humanized rate string.</param>
     [Theory]
     [InlineData(1, 1, TimeUnit.Second, "1 MB/s")]
     [InlineData(1, 60, TimeUnit.Minute, "1 MB/min")]
@@ -43,6 +59,14 @@ public class ByteRateTests
         Assert.Equal(expectedValue, text);
     }
 
+    /// <summary>
+    /// Tests the humanization of byte rates with formatted time units.
+    /// </summary>
+    /// <param name="bytes">The number of bytes to convert.</param>
+    /// <param name="measurementIntervalSeconds">The measurement interval in seconds.</param>
+    /// <param name="displayInterval">The time unit to display the rate in.</param>
+    /// <param name="format">The format string for the output.</param>
+    /// <param name="expectedValue">The expected humanized rate string.</param>
     [Theory]
     [InlineData(19854651984, 1, TimeUnit.Second, null, "18,49 GB/s")]
     [InlineData(19854651984, 1, TimeUnit.Second, "#.##", "18,49 GB/s")]
@@ -56,6 +80,10 @@ public class ByteRateTests
         Assert.Equal(expectedValue, text);
     }
 
+    /// <summary>
+    /// Tests that an exception is thrown for unsupported time units.
+    /// </summary>
+    /// <param name="units">The time unit to test.</param>
     [Theory]
     [InlineData(TimeUnit.Millisecond)]
     [InlineData(TimeUnit.Day)]

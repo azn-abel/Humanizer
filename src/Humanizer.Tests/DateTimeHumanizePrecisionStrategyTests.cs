@@ -1,8 +1,19 @@
-﻿[UseCulture("en-US")]
+[UseCulture("en-US")]
+/// <summary>
+/// Tests for the <see cref="DateHumanize"/> class, specifically for the precision strategy of humanizing date and time.
+/// </summary>
 public class DateTimeHumanizePrecisionStrategyTests
 {
+    /// <summary>
+    /// The default precision used for humanizing time.
+    /// </summary>
     const double DefaultPrecision = .75;
 
+    /// <summary>
+    /// Tests the humanization of milliseconds ago.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "now")]
     [InlineData(749, "now")]
@@ -13,6 +24,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MillisecondsAgo(int milliseconds, string expected) =>
         DateHumanize.Verify(expected, milliseconds, TimeUnit.Millisecond, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of milliseconds from now.
+    /// </summary>
+    /// <param name="milliseconds">The number of milliseconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "now")]
     [InlineData(749, "now")]
@@ -23,6 +39,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MillisecondsFromNow(int milliseconds, string expected) =>
         DateHumanize.Verify(expected, milliseconds, TimeUnit.Millisecond, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of seconds ago.
+    /// </summary>
+    /// <param name="seconds">The number of seconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one second ago")]
     [InlineData(10, "10 seconds ago")]
@@ -35,6 +56,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void SecondsAgo(int seconds, string expected) =>
         DateHumanize.Verify(expected, seconds, TimeUnit.Second, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of seconds from now.
+    /// </summary>
+    /// <param name="seconds">The number of seconds.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one second from now")]
     [InlineData(10, "10 seconds from now")]
@@ -47,6 +73,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void SecondsFromNow(int seconds, string expected) =>
         DateHumanize.Verify(expected, seconds, TimeUnit.Second, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of minutes ago.
+    /// </summary>
+    /// <param name="minutes">The number of minutes.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "a minute ago")]
     [InlineData(10, "10 minutes ago")]
@@ -59,6 +90,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MinutesAgo(int minutes, string expected) =>
         DateHumanize.Verify(expected, minutes, TimeUnit.Minute, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of minutes from now.
+    /// </summary>
+    /// <param name="minutes">The number of minutes.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "a minute from now")]
     [InlineData(10, "10 minutes from now")]
@@ -71,6 +107,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MinutesFromNow(int minutes, string expected) =>
         DateHumanize.Verify(expected, minutes, TimeUnit.Minute, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of hours ago.
+    /// </summary>
+    /// <param name="hours">The number of hours.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "an hour ago")]
     [InlineData(10, "10 hours ago")]
@@ -84,6 +125,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void HoursAgo(int hours, string expected) =>
         DateHumanize.Verify(expected, hours, TimeUnit.Hour, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of hours from now.
+    /// </summary>
+    /// <param name="hours">The number of hours.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "an hour from now")]
     [InlineData(10, "10 hours from now")]
@@ -96,6 +142,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void HoursFromNow(int hours, string expected) =>
         DateHumanize.Verify(expected, hours, TimeUnit.Hour, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of days ago.
+    /// </summary>
+    /// <param name="days">The number of days.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "yesterday")]
     [InlineData(10, "10 days ago")]
@@ -108,6 +159,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void DaysAgo(int days, string expected) =>
         DateHumanize.Verify(expected, days, TimeUnit.Day, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of days from now.
+    /// </summary>
+    /// <param name="days">The number of days.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "tomorrow")]
     [InlineData(10, "10 days from now")]
@@ -120,6 +176,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void DaysFromNow(int days, string expected) =>
         DateHumanize.Verify(expected, days, TimeUnit.Day, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of months ago.
+    /// </summary>
+    /// <param name="months">The number of months.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one month ago")]
     [InlineData(8, "8 months ago")]
@@ -131,6 +192,11 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MonthsAgo(int months, string expected) =>
         DateHumanize.Verify(expected, months, TimeUnit.Month, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of months from now.
+    /// </summary>
+    /// <param name="months">The number of months.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one month from now")]
     [InlineData(8, "8 months from now")]
@@ -142,12 +208,22 @@ public class DateTimeHumanizePrecisionStrategyTests
     public void MonthsFromNow(int months, string expected) =>
         DateHumanize.Verify(expected, months, TimeUnit.Month, Tense.Future, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of years ago.
+    /// </summary>
+    /// <param name="years">The number of years.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one year ago")]
     [InlineData(2, "2 years ago")]
     public void YearsAgo(int years, string expected) =>
         DateHumanize.Verify(expected, years, TimeUnit.Year, Tense.Past, DefaultPrecision);
 
+    /// <summary>
+    /// Tests the humanization of years from now.
+    /// </summary>
+    /// <param name="years">The number of years.</param>
+    /// <param name="expected">The expected humanized string.</param>
     [Theory]
     [InlineData(1, "one year from now")]
     [InlineData(2, "2 years from now")]

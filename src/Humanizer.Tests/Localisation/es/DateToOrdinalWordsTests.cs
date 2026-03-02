@@ -1,8 +1,14 @@
 ﻿namespace es;
 
+/// <summary>
+/// Contains unit tests for the <see cref="DateTime"/> ordinalization to words in Spanish.
+/// </summary>
 [UseCulture("es-ES")]
 public class DateToOrdinalWordsTests
 {
+    /// <summary>
+    /// Tests the ordinalization of <see cref="DateTime"/> to words.
+    /// </summary>
     [Fact]
     public void OrdinalizeString()
     {
@@ -13,6 +19,9 @@ public class DateToOrdinalWordsTests
     }
 
 #if NET6_0_OR_GREATER
+    /// <summary>
+    /// Tests the ordinalization of <see cref="DateOnly"/> to words.
+    /// </summary>
     [Fact]
     public void OrdinalizeDateOnlyString()
     {

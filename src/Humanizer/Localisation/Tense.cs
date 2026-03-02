@@ -5,6 +5,13 @@
 /// </summary>
 public enum Tense
 {
+    /// <summary>
+    /// Represents a time reference in the future.
+    /// </summary>
     Future,
+
+    /// <summary>
+    /// Represents a time reference in the past.
+    /// </summary>
     Past
 }

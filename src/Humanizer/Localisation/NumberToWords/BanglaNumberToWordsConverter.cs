@@ -1,8 +1,14 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Bangla.
+/// </summary>
 class BanglaNumberToWordsConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of units to their corresponding Bangla words.
+    /// </summary>
     static readonly string[] UnitsMap =
     [
         "শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়", "দশ",
@@ -15,13 +21,19 @@ class BanglaNumberToWordsConverter :
         "একাত্তর", "বাহাত্তর", "তিয়াত্তর", "চুয়াত্তর", "পঁচাত্তর", "ছিয়াত্তর", "সাতাত্তর", "আটাত্তর", "উনআশি", "আশি",
         "একাশি", "বিরাশি", "তিরাশি", "চুরাশি", "পঁচাশি", "ছিয়াশি", "সাতাশি", "আটাশি", "উননব্বই", "নব্বই",
         "একানব্বই", "বিরানব্বই", "তিরানব্বিই", "চুরানব্বই", "পঁচানব্বই", "ছিয়ানব্বই", "সাতানব্বই", "আটানব্বই", "নিরানব্বই"
-    ];
+    };
 
+    /// <summary>
+    /// A mapping of hundreds to their corresponding Bangla words.
+    /// </summary>
     static readonly string[] HundredsMap =
     [
         "শূন্য", "একশ", "দুইশ", "তিনশ", "চারশ", "পাঁচশ", "ছয়শ", "সাতশ", "আটশ", "নয়শ"
     ];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal numbers and their corresponding Bangla words.
+    /// </summary>
     static readonly FrozenDictionary<int, string> OrdinalExceptions = new Dictionary<int, string>
     {
         {
@@ -92,6 +104,11 @@ class BanglaNumberToWordsConverter :
         },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a given integer to its corresponding ordinal representation in Bangla.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <returns>The ordinal representation of the number in Bangla.</returns>
     public override string ConvertToOrdinal(int number)
     {
         if (ExceptionNumbersToWords(number, out var exceptionString))
@@ -102,6 +119,12 @@ class BanglaNumberToWordsConverter :
         return Convert(number) + " তম";
     }
 
+    /// <summary>
+    /// Converts a given long integer to its corresponding word representation in Bangla.
+    /// </summary>
+    /// <param name="input">The long integer number to convert.</param>
+    /// <returns>The word representation of the number in Bangla.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input is outside the range of int.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -155,6 +178,12 @@ class BanglaNumberToWordsConverter :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Checks if the given number has an exception mapping in the ordinal exceptions dictionary.
+    /// </summary>
+    /// <param name="number">The integer number to check.</param>
+    /// <param name="words">The corresponding Bangla words if an exception exists.</param>
+    /// <returns>True if an exception exists; otherwise, false.</returns>
     static bool ExceptionNumbersToWords(int number, [NotNullWhen(true)] out string? words) =>
         OrdinalExceptions.TryGetValue(number, out words);
 }

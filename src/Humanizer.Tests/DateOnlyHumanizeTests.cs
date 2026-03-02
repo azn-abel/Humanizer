@@ -1,8 +1,14 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
+/// <summary>
+/// Contains unit tests for the DateOnly humanization functionality.
+/// </summary>
 [UseCulture("en-US")]
 public class DateOnlyHumanizeTests
 {
+    /// <summary>
+    /// Tests the default strategy when the input date is the same as the base date.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_SameDate()
     {
@@ -17,6 +23,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy when the input date is one month apart from the base date.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_MonthApart()
     {
@@ -31,6 +40,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy when the input date is a few days ago compared to the base date.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_DaysAgo()
     {
@@ -45,6 +57,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy when the input date is two years ago compared to the base date.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_YearsAgo()
     {
@@ -60,6 +75,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the precision strategy when the input date is the next day compared to the base date.
+    /// </summary>
     [Fact]
     public void PrecisionStrategy_NextDay()
     {
@@ -74,6 +92,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a null DateOnly value, expecting "never".
+    /// </summary>
     [Fact]
     public void Never()
     {
@@ -81,6 +102,9 @@ public class DateOnlyHumanizeTests
         Assert.Equal("never", never.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a nullable DateOnly value, expecting the same result for both.
+    /// </summary>
     [Fact]
     public void Nullable_ExpectSame()
     {

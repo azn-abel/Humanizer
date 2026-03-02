@@ -1,8 +1,16 @@
 ﻿namespace zhCN;
 
+/// <summary>
+/// Tests for converting numbers to words in Chinese (zh-CN).
+/// </summary>
 [UseCulture("zh-CN")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding Chinese words.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="expected">The expected Chinese word representation of the number.</param>
     [InlineData(1, "一")]
     [InlineData(2, "二")]
     [InlineData(3, "三")]
@@ -44,6 +52,11 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their corresponding ordinal words in Chinese.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal words.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(1, "第 一")]
     [InlineData(15, "第 十五")]

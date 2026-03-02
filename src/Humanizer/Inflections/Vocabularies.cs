@@ -1,7 +1,7 @@
 namespace Humanizer;
 
 /// <summary>
-/// Container for registered Vocabularies.  At present, only a single vocabulary is supported: Default.
+/// Container for registered Vocabularies. At present, only a single vocabulary is supported: Default.
 /// </summary>
 public static class Vocabularies
 {
@@ -9,11 +9,15 @@ public static class Vocabularies
 
     /// <summary>
     /// The default vocabulary used for singular/plural irregularities.
-    /// Rules can be added to this vocabulary and will be picked up by called to Singularize() and Pluralize().
+    /// Rules can be added to this vocabulary and will be picked up by calls to Singularize() and Pluralize().
     /// At this time, multiple vocabularies and removing existing rules are not supported.
     /// </summary>
     public static Vocabulary Default => Instance.Value;
 
+    /// <summary>
+    /// Builds the default vocabulary with predefined plural and singular rules.
+    /// </summary>
+    /// <returns>A <see cref="Vocabulary"/> instance containing the default rules.</returns>
     static Vocabulary BuildDefault()
     {
         var _default = new Vocabulary();

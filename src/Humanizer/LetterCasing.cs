@@ -6,19 +6,26 @@ namespace Humanizer;
 public enum LetterCasing
 {
     /// <summary>
-    /// SomeString -> Some String
+    /// Transforms the input string to title case.
+    /// Example: SomeString -> Some String
     /// </summary>
     Title,
+    
     /// <summary>
-    /// SomeString -> SOME STRING
+    /// Transforms the input string to all uppercase letters.
+    /// Example: SomeString -> SOME STRING
     /// </summary>
     AllCaps,
+    
     /// <summary>
-    /// SomeString -> some string
+    /// Transforms the input string to all lowercase letters.
+    /// Example: SomeString -> some string
     /// </summary>
     LowerCase,
+    
     /// <summary>
-    /// SomeString -> Some string
+    /// Transforms the input string to sentence case.
+    /// Example: SomeString -> Some string
     /// </summary>
     Sentence,
 }

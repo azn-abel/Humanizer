@@ -1,8 +1,16 @@
 ﻿namespace nl;
 
+/// <summary>
+/// Contains tests for converting numbers to their word representation in Dutch.
+/// </summary>
 [UseCulture("nl-NL")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "nul")]
     [InlineData(1, "een")]
@@ -46,6 +54,11 @@ public class NumberToWordsTests
     public void IntToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of a long integer to its word representation.
+    /// </summary>
+    /// <param name="number">The long integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(100_000_000_000L, "honderd miljard")]
     [InlineData(1_000_000_000_000L, "een biljoen")]
@@ -57,6 +70,11 @@ public class NumberToWordsTests
     public void LongToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "nulde")]
     [InlineData(1, "eerste")]

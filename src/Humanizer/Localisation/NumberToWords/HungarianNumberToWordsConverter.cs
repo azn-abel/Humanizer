@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Hungarian word representation.
+/// </summary>
 class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
     // Units
@@ -35,11 +38,26 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         }
     };
 
-
+    /// <summary>
+    /// Converts a number to its Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Hungarian word representation of the number.</returns>
     public override string Convert(long number) => ConvertInternal(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Hungarian word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) => ConvertInternal(number, true);
 
+    /// <summary>
+    /// Converts a number to its Hungarian word representation internally.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The Hungarian word representation of the number.</returns>
     private static string ConvertInternal(long number, bool isOrdinal)
     {
         // Handle zero and negative numbers
@@ -85,7 +103,12 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Join("-", parts);
     }
 
-    // Thousands part for numbers between 1000 and 1999
+    /// <summary>
+    /// Gets the part of the number that represents the thousands for numbers between 1000 and 1999.
+    /// </summary>
+    /// <param name="number">The number to process.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The Hungarian word representation of the thousands part.</returns>
     static string GetOneThousandPart(ref long number, bool isOrdinal)
     {
         const int divisor = 1_000;
@@ -96,6 +119,16 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         return oneThousandPart;
     }
 
+    /// <summary>
+    /// Collects parts of the number in Hungarian word representation.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="isLessThanTen">Indicates whether the number is less than ten.</param>
+    /// <param name="divisor">The divisor for the current part.</param>
+    /// <param name="word">The word representation for the current part.</param>
+    /// <param name="ordinal">The ordinal representation for the current part.</param>
     private static void CollectParts(List<string> parts, ref long number, bool isOrdinal, bool isLessThanTen,
         long divisor, string word,
         string ordinal)
@@ -112,6 +145,14 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         parts.Add(number == 0 && isOrdinal ? prefixNumber + ordinal : prefixNumber + word);
     }
 
+    /// <summary>
+    /// Gets the part of the number that is less than a thousand in Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to process.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="isPrefix">Indicates whether the part is a prefix.</param>
+    /// <param name="originalLessThanTen">Indicates whether the original number is less than ten.</param>
+    /// <returns>The Hungarian word representation of the part less than a thousand.</returns>
     private static string GetUnderAThousandPart(long number, bool isOrdinal, bool isPrefix, bool originalLessThanTen)
     {
         var numberString = "";
@@ -151,6 +192,12 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         return numberString;
     }
 
+    /// <summary>
+    /// Gets the ordinal representation of single digits in Hungarian.
+    /// </summary>
+    /// <param name="number">The number to process.</param>
+    /// <param name="lessThanTen">Indicates whether the number is less than ten.</param>
+    /// <returns>The ordinal Hungarian word representation of the number.</returns>
     private static string GetOrdinalOnes(long number, bool lessThanTen)
     {
         if (lessThanTen)
@@ -161,6 +208,11 @@ class HungarianNumberToWordsConverter : GenderlessNumberToWordsConverter
         return OrdinalUnitsExceptions.TryGetValue(number, out var value) ? value : OrdinalUnitsMap[number];
     }
 
+    /// <summary>
+    /// Converts a number to its tuple Hungarian word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The tuple Hungarian word representation of the number.</returns>
     public override string ConvertToTuple(int number) =>
         number switch
         {

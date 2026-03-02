@@ -1,12 +1,38 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Latvian word representation.
+/// </summary>
 class LatvianNumberToWordsConverter : GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of units in Latvian.
+    /// </summary>
     static readonly string[] UnitsMap = ["nulle", "vien", "div", "trīs", "četr", "piec", "seš", "septiņ", "astoņ", "deviņ", "desmit", "vienpadsmit", "divpadsmit", "trīspadsmit", "četrpadsmit", "piecpadsmit", "sešpadsmit", "septiņpadsmit", "astoņpadsmit", "deviņpadsmit"];
+    
+    /// <summary>
+    /// A mapping of tens in Latvian.
+    /// </summary>
     static readonly string[] TensMap = ["nulle", "desmit", "divdesmit", "trīsdesmit", "četrdesmit", "piecdesmit", "sešdesmit", "septiņdesmit", "astoņdesmit", "deviņdesmit"];
+    
+    /// <summary>
+    /// A mapping of hundreds in Latvian.
+    /// </summary>
     static readonly string[] HundredsMap = ["nulle", "simt", "divsimt", "trīssimt", "četrsimt", "piecsimt", "sešsimt", "septiņsimt", "astoņsimt", "deviņsimt"];
+    
+    /// <summary>
+    /// A mapping of ordinal units in Latvian.
+    /// </summary>
     static readonly string[] UnitsOrdinal = [string.Empty, "pirm", "otr", "treš", "ceturt", "piekt", "sest", "septīt", "astot", "devīt", "desmit", "vienpadsmit", "divpadsmit", "trīspadsmit", "četrpadsmit", "piecpadsmit", "sešpadsmit", "septiņpadsmit", "astoņpadsmit", "deviņpadsmit", "divdesmit"];
 
+    /// <summary>
+    /// Converts a number to its word representation in Latvian.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is outside the range of int.</exception>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -84,6 +110,12 @@ class LatvianNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Latvian.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int input, GrammaticalGender gender)
     {
         if (input == 0)
@@ -184,6 +216,12 @@ class LatvianNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Gets the ordinal ending for a given grammatical gender.
+    /// </summary>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <returns>The ordinal ending as a string.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is out of range.</exception>
     static string GetOrdinalEndingForGender(GrammaticalGender gender) =>
         gender switch
         {
@@ -192,6 +230,13 @@ class LatvianNumberToWordsConverter : GenderedNumberToWordsConverter
             _ => throw new ArgumentOutOfRangeException(nameof(gender))
         };
 
+    /// <summary>
+    /// Gets the cardinal ending for a given grammatical gender and number.
+    /// </summary>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <param name="number">The number to determine the ending for.</param>
+    /// <returns>The cardinal ending as a string.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is out of range.</exception>
     static string GetCardinalEndingForGender(GrammaticalGender gender, long number)
     {
         switch (gender)

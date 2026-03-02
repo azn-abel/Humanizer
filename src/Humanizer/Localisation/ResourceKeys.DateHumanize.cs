@@ -1,9 +1,12 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Encapsulates the logic required to get the resource keys for DateTime.Humanize
+/// </summary>
 public partial class ResourceKeys
 {
     /// <summary>
-    /// Encapsulates the logic required to get the resource keys for DateTime.Humanize
+    /// Provides resource keys for date humanization.
     /// </summary>
     public static class DateHumanize
     {
@@ -24,6 +27,7 @@ public partial class ResourceKeys
         /// <param name="timeUnitTense">Is time unit in future or past</param>
         /// <param name="count">Number of units, default is One.</param>
         /// <returns>Resource key, like DateHumanize_SingleMinuteAgo</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the time unit is out of range.</exception>
         public static string GetResourceKey(TimeUnit timeUnit, Tense timeUnitTense, int count = 1)
         {
             ValidateRange(count);

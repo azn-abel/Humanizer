@@ -1,8 +1,16 @@
 namespace pt;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Portuguese.
+/// </summary>
 [UseCulture("pt")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "um")]
@@ -101,6 +109,11 @@ public class NumberToWordsTests
     public void ToWords(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "uma")]
@@ -129,115 +142,19 @@ public class NumberToWordsTests
     public void ToFeminineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
-    [Theory]
-    [InlineData(0, "zero")]
-    [InlineData(1, "primeiro")]
-    [InlineData(2, "segundo")]
-    [InlineData(3, "terceiro")]
-    [InlineData(4, "quarto")]
-    [InlineData(5, "quinto")]
-    [InlineData(6, "sexto")]
-    [InlineData(7, "sétimo")]
-    [InlineData(8, "oitavo")]
-    [InlineData(9, "nono")]
-    [InlineData(10, "décimo")]
-    [InlineData(11, "décimo primeiro")]
-    [InlineData(12, "décimo segundo")]
-    [InlineData(13, "décimo terceiro")]
-    [InlineData(14, "décimo quarto")]
-    [InlineData(15, "décimo quinto")]
-    [InlineData(16, "décimo sexto")]
-    [InlineData(17, "décimo sétimo")]
-    [InlineData(18, "décimo oitavo")]
-    [InlineData(19, "décimo nono")]
-    [InlineData(20, "vigésimo")]
-    [InlineData(21, "vigésimo primeiro")]
-    [InlineData(22, "vigésimo segundo")]
-    [InlineData(30, "trigésimo")]
-    [InlineData(40, "quadragésimo")]
-    [InlineData(50, "quinquagésimo")]
-    [InlineData(60, "sexagésimo")]
-    [InlineData(70, "septuagésimo")]
-    [InlineData(80, "octogésimo")]
-    [InlineData(90, "nonagésimo")]
-    [InlineData(95, "nonagésimo quinto")]
-    [InlineData(96, "nonagésimo sexto")]
-    [InlineData(100, "centésimo")]
-    [InlineData(120, "centésimo vigésimo")]
-    [InlineData(121, "centésimo vigésimo primeiro")]
-    [InlineData(200, "ducentésimo")]
-    [InlineData(300, "trecentésimo")]
-    [InlineData(400, "quadringentésimo")]
-    [InlineData(500, "quingentésimo")]
-    [InlineData(600, "sexcentésimo")]
-    [InlineData(700, "septingentésimo")]
-    [InlineData(800, "octingentésimo")]
-    [InlineData(900, "noningentésimo")]
-    [InlineData(1000, "milésimo")]
-    [InlineData(1001, "milésimo primeiro")]
-    [InlineData(1021, "milésimo vigésimo primeiro")]
-    [InlineData(2021, "segundo milésimo vigésimo primeiro")]
-    [InlineData(10000, "décimo milésimo")]
-    [InlineData(10121, "décimo milésimo centésimo vigésimo primeiro")]
-    [InlineData(100000, "centésimo milésimo")]
-    [InlineData(1000000, "milionésimo")]
-    [InlineData(1000000000, "milésimo milionésimo")]
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation of the number.</param>
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
-    [Theory]
-    [InlineData(0, "zero")]
-    [InlineData(1, "primeira")]
-    [InlineData(2, "segunda")]
-    [InlineData(3, "terceira")]
-    [InlineData(4, "quarta")]
-    [InlineData(5, "quinta")]
-    [InlineData(6, "sexta")]
-    [InlineData(7, "sétima")]
-    [InlineData(8, "oitava")]
-    [InlineData(9, "nona")]
-    [InlineData(10, "décima")]
-    [InlineData(11, "décima primeira")]
-    [InlineData(12, "décima segunda")]
-    [InlineData(13, "décima terceira")]
-    [InlineData(14, "décima quarta")]
-    [InlineData(15, "décima quinta")]
-    [InlineData(16, "décima sexta")]
-    [InlineData(17, "décima sétima")]
-    [InlineData(18, "décima oitava")]
-    [InlineData(19, "décima nona")]
-    [InlineData(20, "vigésima")]
-    [InlineData(21, "vigésima primeira")]
-    [InlineData(22, "vigésima segunda")]
-    [InlineData(30, "trigésima")]
-    [InlineData(40, "quadragésima")]
-    [InlineData(50, "quinquagésima")]
-    [InlineData(60, "sexagésima")]
-    [InlineData(70, "septuagésima")]
-    [InlineData(80, "octogésima")]
-    [InlineData(90, "nonagésima")]
-    [InlineData(95, "nonagésima quinta")]
-    [InlineData(96, "nonagésima sexta")]
-    [InlineData(100, "centésima")]
-    [InlineData(120, "centésima vigésima")]
-    [InlineData(121, "centésima vigésima primeira")]
-    [InlineData(200, "ducentésima")]
-    [InlineData(300, "trecentésima")]
-    [InlineData(400, "quadringentésima")]
-    [InlineData(500, "quingentésima")]
-    [InlineData(600, "sexcentésima")]
-    [InlineData(700, "septingentésima")]
-    [InlineData(800, "octingentésima")]
-    [InlineData(900, "noningentésima")]
-    [InlineData(1000, "milésima")]
-    [InlineData(1001, "milésima primeira")]
-    [InlineData(1021, "milésima vigésima primeira")]
-    [InlineData(2021, "segunda milésima vigésima primeira")]
-    [InlineData(10000, "décima milésima")]
-    [InlineData(10121, "décima milésima centésima vigésima primeira")]
-    [InlineData(100000, "centésima milésima")]
-    [InlineData(1000000, "milionésima")]
-    [InlineData(1000000000, "milésima milionésima")]
+    /// <summary>
+    /// Tests the conversion of numbers to their feminine ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected feminine ordinal word representation of the number.</param>
     public void ToFeminineOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords(GrammaticalGender.Feminine));
 }

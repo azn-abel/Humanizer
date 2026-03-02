@@ -1,4 +1,4 @@
-﻿//The MIT License (MIT)
+//The MIT License (MIT)
 
 //Copyright (c) 2013-2014 Omar Khudeira (http://omar.io)
 
@@ -20,8 +20,14 @@
 //OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 //THE SOFTWARE.
 
+/// <summary>
+/// Contains tests for the <see cref="ByteSize"/> class.
+/// </summary>
 public class CreatingTests
 {
+    /// <summary>
+    /// Tests the constructor of the <see cref="ByteSize"/> class.
+    /// </summary>
     [Fact]
     public void Constructor()
     {
@@ -35,6 +41,9 @@ public class CreatingTests
         Assert.Equal(1, result.Terabytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromBits(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromBits()
     {
@@ -44,6 +53,9 @@ public class CreatingTests
         Assert.Equal(1, result.Bytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromBytes(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromBytes()
     {
@@ -53,6 +65,9 @@ public class CreatingTests
         Assert.Equal(1.5, result.Bytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromKilobytes(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromKilobytes()
     {
@@ -62,6 +77,9 @@ public class CreatingTests
         Assert.Equal(1.5, result.Kilobytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromMegabytes(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromMegabytes()
     {
@@ -71,6 +89,9 @@ public class CreatingTests
         Assert.Equal(1.5, result.Megabytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromGigabytes(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromGigabytes()
     {
@@ -80,6 +101,9 @@ public class CreatingTests
         Assert.Equal(1.5, result.Gigabytes);
     }
 
+    /// <summary>
+    /// Tests the <see cref="ByteSize.FromTerabytes(double)"/> method.
+    /// </summary>
     [Fact]
     public void FromTerabytes()
     {

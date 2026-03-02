@@ -1,8 +1,16 @@
 ﻿namespace it;
 
+/// <summary>
+/// Contains tests for converting numbers to words in Italian.
+/// </summary>
 [UseCulture("it")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "uno")]
@@ -63,6 +71,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its feminine word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "una")]
@@ -76,6 +89,11 @@ public class NumberToWordsTests
     public void ToFeminineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its masculine word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "uno")]
@@ -89,6 +107,11 @@ public class NumberToWordsTests
     public void ToMasculineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primo")]
@@ -151,6 +174,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its feminine ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "prima")]
@@ -171,6 +199,11 @@ public class NumberToWordsTests
     public void ToFeminineOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its masculine ordinal word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine ordinal word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primo")]

@@ -1,10 +1,19 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace fr;
 
+/// <summary>
+/// Contains tests for converting time to clock notation in French.
+/// </summary>
 [UseCulture("fr")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of a TimeOnly instance to clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "minuit")]
     [InlineData(00, 07, "minuit sept")]
@@ -31,6 +40,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of a TimeOnly instance to rounded clock notation string.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "minuit")]
     [InlineData(00, 07, "minuit cinq")]

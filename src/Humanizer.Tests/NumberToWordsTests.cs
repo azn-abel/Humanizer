@@ -1,6 +1,14 @@
 [UseCulture("en-US")]
+/// <summary>
+/// Contains unit tests for converting numbers to their ordinal word representations.
+/// </summary>
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="words">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(0, "zeroth")]
     [InlineData(1, "first")]
@@ -48,6 +56,12 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string words) =>
         Assert.Equal(words, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their ordinal word representations with specified culture.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1021, "en-US", "thousand and twenty-first")]
     [InlineData(21, "ar", "الحادي و العشرون")]
@@ -55,6 +69,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords_CanSpecifyCultureExplicitly(int number, string culture, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(new(culture)));
 
+    /// <summary>
+    /// Tests that the word form is ignored when converting numbers to their ordinal word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, "first")]
     [InlineData(2, "second")]
@@ -76,6 +95,12 @@ public class NumberToWordsTests
             item => Assert.Equal(expected, item));
     }
 
+    /// <summary>
+    /// Tests that the word form is ignored when converting numbers to their ordinal word representations with specified culture.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected ordinal word representation.</param>
     [Theory]
     [InlineData(1, "en-US", "first")]
     [InlineData(3, "en-US", "third")]
@@ -104,6 +129,11 @@ public class NumberToWordsTests
             item => Assert.Equal(expected, item));
     }
 
+    /// <summary>
+    /// Tests the conversion of numbers to their tuple word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected tuple word representation.</param>
     [Theory]
     [InlineData(0, "0-tuple")]
     [InlineData(1, "single")]
@@ -121,6 +151,12 @@ public class NumberToWordsTests
     public void ToTuple(int number, string expected) =>
         Assert.Equal(expected, number.ToTuple());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their word representations with specified culture.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(11, "en-US", "eleven")]
     [InlineData(22, "ar", "اثنان و عشرون")]
@@ -132,6 +168,11 @@ public class NumberToWordsTests
     public void ToWords_CanSpecifyCultureExplicitly(int number, string culture, string expected) =>
         Assert.Equal(expected, number.ToWords(new(culture)));
 
+    /// <summary>
+    /// Tests that the word form is ignored when converting numbers to their word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(1, "one")]
     [InlineData(3, "three")]
@@ -157,6 +198,12 @@ public class NumberToWordsTests
             item => Assert.Equal(expected, item));
     }
 
+    /// <summary>
+    /// Tests that the word form is ignored when converting numbers to their word representations with specified culture.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="culture">The culture to use for conversion.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(1, "en-US", "one")]
     [InlineData(3, "en-US", "three")]
@@ -185,6 +232,11 @@ public class NumberToWordsTests
             item => Assert.Equal(expected, item));
     }
 
+    /// <summary>
+    /// Tests the conversion of integers to their word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(-1, "minus one")]
     [InlineData(1, "one")]
@@ -220,6 +272,11 @@ public class NumberToWordsTests
     public void ToWordsInt(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of long integers to their word representations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
     [Theory]
     [InlineData(-1L, "minus one")]
     [InlineData(1L, "one")]
@@ -244,6 +301,12 @@ public class NumberToWordsTests
     public void ToWordsLong(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of numbers to their word representations without using "and".
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the representation.</param>
     [Theory]
     [InlineData(3501L, "three thousand five hundred one", false)]
     public void ToWordsWithoutAnd(int number, string expected, bool addAnd) =>

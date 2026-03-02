@@ -1,8 +1,14 @@
 ﻿namespace fr;
 
+/// <summary>
+/// Tests for converting dates to ordinal words in French.
+/// </summary>
 [UseCulture("fr")]
 public class DateToOrdinalWordsTests
 {
+    /// <summary>
+    /// Tests the ordinalization of date strings.
+    /// </summary>
     [Fact]
     public void OrdinalizeString()
     {
@@ -12,6 +18,9 @@ public class DateToOrdinalWordsTests
     }
 
 #if NET6_0_OR_GREATER
+    /// <summary>
+    /// Tests the ordinalization of DateOnly strings.
+    /// </summary>
     [Fact]
     public void OrdinalizeDateOnlyString()
     {

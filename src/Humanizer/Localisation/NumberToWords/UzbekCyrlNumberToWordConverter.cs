@@ -1,12 +1,31 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Uzbek Cyrillic.
+/// </summary>
 class UzbekCyrlNumberToWordConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A map of unit words in Uzbek Cyrillic.
+    /// </summary>
     static readonly string[] UnitsMap = ["нол", "бир", "икки", "уч", "тўрт", "беш", "олти", "етти", "саккиз", "тўққиз"];
+    
+    /// <summary>
+    /// A map of tens words in Uzbek Cyrillic.
+    /// </summary>
     static readonly string[] TensMap = ["нол", "ўн", "йигирма", "ўттиз", "қирқ", "эллик", "олтмиш", "етмиш", "саксон", "тўқсон"];
 
+    /// <summary>
+    /// A map of ordinal suffixes in Uzbek Cyrillic.
+    /// </summary>
     static readonly string[] OrdinalSuffixes = ["инчи", "нчи"];
 
+    /// <summary>
+    /// Converts a long integer to its corresponding word representation in Uzbek Cyrillic.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input is outside the range of int.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -23,6 +42,12 @@ class UzbekCyrlNumberToWordConverter : GenderlessNumberToWordsConverter
         return Convert(number, true);
     }
 
+    /// <summary>
+    /// Converts an integer to its corresponding word representation in Uzbek Cyrillic.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="checkForHundredRule">A flag indicating whether to check for the hundred rule.</param>
+    /// <returns>The word representation of the number.</returns>
     static string Convert(int number, bool checkForHundredRule)
     {
         if (number == 0)
@@ -79,6 +104,11 @@ class UzbekCyrlNumberToWordConverter : GenderlessNumberToWordsConverter
             .Trim();
     }
 
+    /// <summary>
+    /// Converts an integer to its corresponding ordinal word representation in Uzbek Cyrillic.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);

@@ -1,9 +1,22 @@
 using System.Globalization;
 
+/// <summary>
+/// Benchmark class for testing the performance of Italian number conversions.
+/// </summary>
 [MemoryDiagnoser(false)]
 public class ItalianNumberBenchmarks
 {
+    /// <summary>
+    /// The culture information for Italian.
+    /// </summary>
     static readonly CultureInfo culture = new("it");
+
+    /// <summary>
+    /// Benchmark method to test the conversion of numbers to ordinal words in Italian.
+    /// </summary>
+    /// <remarks>
+    /// This method iterates through a predefined set of numbers and converts each to its ordinal word representation.
+    /// </remarks>
     [Benchmark(Description = "ItalianNumber.ToOrdinalWords")]
     public void ToOrdinalWords()
     {
@@ -14,8 +27,11 @@ public class ItalianNumberBenchmarks
         }
     }
 
+    /// <summary>
+    /// Predefined set of integers for benchmarking.
+    /// </summary>
     static readonly int[] numbers =
-    [
+    {
         0,
         1,
         2,
@@ -74,5 +90,5 @@ public class ItalianNumberBenchmarks
         100000000,
         1000000000,
         2000000000,
-    ];
+    };
 }

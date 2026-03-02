@@ -1,10 +1,24 @@
 ﻿namespace Humanizer;
 
-class LithuanianFormatter(CultureInfo culture) :
-    DefaultFormatter(culture)
+/// <summary>
+/// A formatter for Lithuanian localization, extending the default formatter.
+/// </summary>
+class LithuanianFormatter : DefaultFormatter
 {
-    private static readonly HashSet<string> KeysWithoutNumberForms = ["TimeSpanHumanize_Zero", "DateHumanize_Now"];
+    private static readonly HashSet<string> KeysWithoutNumberForms = new HashSet<string> { "TimeSpanHumanize_Zero", "DateHumanize_Now" };
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LithuanianFormatter"/> class.
+    /// </summary>
+    /// <param name="culture">The culture information for the formatter.</param>
+    public LithuanianFormatter(CultureInfo culture) : base(culture) { }
+
+    /// <summary>
+    /// Gets the resource key based on the provided resource key and number.
+    /// </summary>
+    /// <param name="resourceKey">The resource key to format.</param>
+    /// <param name="number">The number to determine the grammatical form.</param>
+    /// <returns>The formatted resource key.</returns>
     protected override string GetResourceKey(string resourceKey, int number)
     {
         if (KeysWithoutNumberForms.Contains(resourceKey))
@@ -17,6 +31,11 @@ class LithuanianFormatter(CultureInfo culture) :
         return resourceKey + suffix;
     }
 
+    /// <summary>
+    /// Gets the suffix based on the grammatical number form.
+    /// </summary>
+    /// <param name="form">The grammatical number form.</param>
+    /// <returns>The corresponding suffix for the grammatical number form.</returns>
     static string GetSuffix(LithuanianNumberForm form)
     {
         if (form == LithuanianNumberForm.Singular)

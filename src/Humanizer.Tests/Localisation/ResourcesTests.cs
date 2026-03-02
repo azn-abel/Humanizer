@@ -1,19 +1,29 @@
-﻿namespace Humanizer.Tests.Localisation;
-
-public class ResourcesTests
+﻿namespace Humanizer.Tests.Localisation
 {
-    [Fact]
-    [UseCulture("ro")]
-    public void CanGetCultureSpecificTranslationsWithImplicitCulture()
+    /// <summary>
+    /// Contains tests for verifying the functionality of resource localization.
+    /// </summary>
+    public class ResourcesTests
     {
-        var format = Resources.GetResource("DateHumanize_MultipleYearsAgo");
-        Assert.Equal("acum {0}{1} ani", format);
-    }
+        /// <summary>
+        /// Tests if the culture-specific translations can be retrieved using the implicit culture.
+        /// </summary>
+        [Fact]
+        [UseCulture("ro")]
+        public void CanGetCultureSpecificTranslationsWithImplicitCulture()
+        {
+            var format = Resources.GetResource("DateHumanize_MultipleYearsAgo");
+            Assert.Equal("acum {0}{1} ani", format);
+        }
 
-    [Fact]
-    public void CanGetCultureSpecificTranslationsWithExplicitCulture()
-    {
-        var format = Resources.GetResource("DateHumanize_MultipleYearsAgo", new("ro"));
-        Assert.Equal("acum {0}{1} ani", format);
+        /// <summary>
+        /// Tests if the culture-specific translations can be retrieved using the explicit culture.
+        /// </summary>
+        [Fact]
+        public void CanGetCultureSpecificTranslationsWithExplicitCulture()
+        {
+            var format = Resources.GetResource("DateHumanize_MultipleYearsAgo", new("ro"));
+            Assert.Equal("acum {0}{1} ani", format);
+        }
     }
 }

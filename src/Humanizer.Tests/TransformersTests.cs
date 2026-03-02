@@ -1,5 +1,10 @@
-﻿public class TransformersTests
+public class TransformersTests
 {
+    /// <summary>
+    /// Tests the transformation of a string to title case.
+    /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="expectedOutput">The expected output string after transformation.</param>
     [Theory]
     [InlineData("lower case statement", "Lower Case Statement")]
     [InlineData("Sentence casing", "Sentence Casing")]
@@ -13,6 +18,11 @@
     public void TransformToTitleCase(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.TitleCase));
 
+    /// <summary>
+    /// Tests the transformation of a string to lower case.
+    /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="expectedOutput">The expected output string after transformation.</param>
     [Theory]
     [InlineData("lower case statement", "lower case statement")]
     [InlineData("Sentence casing", "sentence casing")]
@@ -21,6 +31,11 @@
     public void TransformToLowerCase(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.LowerCase));
 
+    /// <summary>
+    /// Tests the transformation of a string to sentence case.
+    /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="expectedOutput">The expected output string after transformation.</param>
     [Theory]
     [InlineData("lower case statement", "Lower case statement")]
     [InlineData("Sentence casing", "Sentence casing")]
@@ -28,6 +43,11 @@
     public void TransformToSentenceCase(string input, string expectedOutput) =>
         Assert.Equal(expectedOutput, input.Transform(To.SentenceCase));
 
+    /// <summary>
+    /// Tests the transformation of a string to upper case.
+    /// </summary>
+    /// <param name="input">The input string to be transformed.</param>
+    /// <param name="expectedOutput">The expected output string after transformation.</param>
     [Theory]
     [InlineData("lower case statement", "LOWER CASE STATEMENT")]
     [InlineData("Sentence casing", "SENTENCE CASING")]

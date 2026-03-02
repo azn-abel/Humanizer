@@ -2,9 +2,18 @@
 
 namespace en;
 
+/// <summary>
+/// Contains unit tests for converting time to clock notation in English.
+/// </summary>
 [UseCulture("en")]
 public class TimeToClockNotationTests
 {
+    /// <summary>
+    /// Tests the conversion of time to clock notation for various hour and minute combinations.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "midnight")]
     [InlineData(04, 00, "four o'clock")]
@@ -28,6 +37,12 @@ public class TimeToClockNotationTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the conversion of time to rounded clock notation for various hour and minute combinations.
+    /// </summary>
+    /// <param name="hours">The hour part of the time.</param>
+    /// <param name="minutes">The minute part of the time.</param>
+    /// <param name="expectedResult">The expected rounded clock notation string.</param>
     [Theory]
     [InlineData(00, 00, "midnight")]
     [InlineData(04, 00, "four o'clock")]

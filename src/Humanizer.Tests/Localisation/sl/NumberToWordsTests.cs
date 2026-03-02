@@ -1,8 +1,19 @@
 ﻿namespace sl;
 
+/// <summary>
+/// Contains unit tests for converting numbers to words in Slovenian.
+/// </summary>
 [UseCulture("sl-SI")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of various integers to their corresponding word representations in Slovenian.
+    /// </summary>
+    /// <param name="number">The integer number to convert to words.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
+    /// <remarks>
+    /// This method uses inline data to test a variety of numbers, including edge cases and large values.
+    /// </remarks>
     [Theory]
     [InlineData(0, "nič")]
     [InlineData(1, "ena")]

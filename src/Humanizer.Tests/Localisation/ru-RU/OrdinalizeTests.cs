@@ -1,8 +1,16 @@
 ﻿namespace ruRU;
 
+/// <summary>
+/// Contains tests for ordinalizing numbers in Russian.
+/// </summary>
 [UseCulture("ru-RU")]
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of a string representation of a number in masculine form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0-й")]
     [InlineData("1", "1-й")]
@@ -20,6 +28,11 @@ public class OrdinalizeTests
     public void OrdinalizeString(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of a string representation of a number in feminine form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0-я")]
     [InlineData("1", "1-я")]
@@ -37,6 +50,11 @@ public class OrdinalizeTests
     public void OrdinalizeStringFeminine(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Feminine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of a string representation of a number in neuter form.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData("0", "0-е")]
     [InlineData("1", "1-е")]
@@ -54,6 +72,11 @@ public class OrdinalizeTests
     public void OrdinalizeStringNeuter(string number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Neuter), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of an integer number in masculine form.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0-й")]
     [InlineData(1, "1-й")]
@@ -72,6 +95,11 @@ public class OrdinalizeTests
     public void OrdinalizeNumber(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Masculine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of an integer number in feminine form.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0-я")]
     [InlineData(1, "1-я")]
@@ -90,6 +118,11 @@ public class OrdinalizeTests
     public void OrdinalizeNumberFeminine(int number, string ordinalized) =>
         Assert.Equal(number.Ordinalize(GrammaticalGender.Feminine), ordinalized);
 
+    /// <summary>
+    /// Tests the ordinalization of an integer number in neuter form.
+    /// </summary>
+    /// <param name="number">The integer number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string.</param>
     [Theory]
     [InlineData(0, "0-е")]
     [InlineData(1, "1-е")]

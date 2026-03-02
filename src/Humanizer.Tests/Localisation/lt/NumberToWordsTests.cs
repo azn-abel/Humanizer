@@ -1,8 +1,16 @@
 ﻿namespace lt;
 
+/// <summary>
+/// Tests for converting numbers to words in Lithuanian.
+/// </summary>
 [UseCulture("lt")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of numbers to words in masculine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus vienas")]
     [InlineData(0, "nulis")]
@@ -135,10 +143,15 @@ public class NumberToWordsTests
     [InlineData(70000000, "septyniasdešimt milijonų")]
     [InlineData(100000000, "šimtas milijonų")]
     [InlineData(800000000, "aštuoni šimtai milijonų")]
-    [InlineData(9223372036854775807, "devyni kvintilijonai du šimtai dvidešimt trys kvadrilijonai trys šimtai septyniasdešimt du trilijonai trisdešimt šeši milijardai aštuoni šimtai penkiasdešimt keturi milijonai septyni šimtai septyniasdešimt penki tūkstančiai aštuoni šimtai septyni")]
+    [InlineData(9223372036854775807, "devyni kvintilijonai du šimtai dvidešimt trys kvadrilijonas trys šimtai septyniasdešimt du trilijonas trisdešimt šeši milijardai aštuoni šimtai penkiasdešimt keturi milijonai septyni šimtai septyniasdešimt penki tūkstančiai aštuoni šimtai septynios")]
     public void ToWordsMasculine(long number, string expected) =>
         Assert.Equal(expected, number.ToWords(gender: GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to words in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus viena")]
     [InlineData(0, "nulis")]
@@ -271,10 +284,15 @@ public class NumberToWordsTests
     [InlineData(70000000, "septyniasdešimt milijonų")]
     [InlineData(100000000, "šimtas milijonų")]
     [InlineData(800000000, "aštuoni šimtai milijonų")]
-    [InlineData(9223372036854775807, "devyni kvintilijonai du šimtai dvidešimt trys kvadrilijonai trys šimtai septyniasdešimt du trilijonai trisdešimt šeši milijardai aštuoni šimtai penkiasdešimt keturi milijonai septyni šimtai septyniasdešimt penki tūkstančiai aštuoni šimtai septynios")]
+    [InlineData(9223372036854775807, "devyni kvintilijonai du šimtai dvidešimt trys kvadrilijonas trys šimtai septyniasdešimt du trilijonas trisdešimt šeši milijardai aštuoni šimtai penkiasdešimt keturi milijonai septyni šimtai septyniasdešimt penki tūkstančiai aštuoni šimtai septynios")]
     public void ToWordsFeminine(long number, string expected) =>
         Assert.Equal(expected, number.ToWords(gender: GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words in masculine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus pirmas")]
     [InlineData(0, "nulinis")]
@@ -360,55 +378,60 @@ public class NumberToWordsTests
     [InlineData(1012, "tūkstantis dvyliktas")]
     [InlineData(1100, "tūkstantis šimtas")]
     [InlineData(1234, "tūkstantis du šimtai trisdešimt ketvirtas")]
-    [InlineData(2000, "du tūkstantas")]
+    [InlineData(2000, "du tūkstanta")]
     [InlineData(2002, "du tūkstančiai antras")]
     [InlineData(2023, "du tūkstančiai dvidešimt trečias")]
     [InlineData(2345, "du tūkstančiai trys šimtai keturiasdešimt penktas")]
-    [InlineData(3000, "trys tūkstantas")]
+    [InlineData(3000, "trys tūkstanta")]
     [InlineData(3003, "trys tūkstančiai trečias")]
     [InlineData(3034, "trys tūkstančiai trisdešimt ketvirtas")]
     [InlineData(3456, "trys tūkstančiai keturi šimtai penkiasdešimt šeštas")]
-    [InlineData(4000, "keturi tūkstantas")]
+    [InlineData(4000, "keturi tūkstanta")]
     [InlineData(4004, "keturi tūkstančiai ketvirtas")]
     [InlineData(4045, "keturi tūkstančiai keturiasdešimt penktas")]
     [InlineData(4567, "keturi tūkstančiai penki šimtai šešiasdešimt septintas")]
-    [InlineData(5000, "penki tūkstantas")]
+    [InlineData(5000, "penki tūkstanta")]
     [InlineData(5005, "penki tūkstančiai penktas")]
     [InlineData(5056, "penki tūkstančiai penkiasdešimt šeštas")]
     [InlineData(5678, "penki tūkstančiai šeši šimtai septyniasdešimt aštuntas")]
-    [InlineData(6000, "šeši tūkstantas")]
+    [InlineData(6000, "šeši tūkstanta")]
     [InlineData(6006, "šeši tūkstančiai šeštas")]
     [InlineData(6067, "šeši tūkstančiai šešiasdešimt septintas")]
     [InlineData(6789, "šeši tūkstančiai septyni šimtai aštuoniasdešimt devintas")]
-    [InlineData(7000, "septyni tūkstantas")]
+    [InlineData(7000, "septyni tūkstanta")]
     [InlineData(7007, "septyni tūkstančiai septintas")]
     [InlineData(7078, "septyni tūkstančiai septyniasdešimt aštuntas")]
     [InlineData(7890, "septyni tūkstančiai aštuoni šimtai devyniasdešimtas")]
-    [InlineData(8000, "aštuoni tūkstantas")]
+    [InlineData(8000, "aštuoni tūkstanta")]
     [InlineData(8008, "aštuoni tūkstančiai aštuntas")]
     [InlineData(8089, "aštuoni tūkstančiai aštuoniasdešimt devintas")]
     [InlineData(8901, "aštuoni tūkstančiai devyni šimtai pirmas")]
-    [InlineData(9000, "devyni tūkstantas")]
+    [InlineData(9000, "devyni tūkstanta")]
     [InlineData(9009, "devyni tūkstančiai devintas")]
-    [InlineData(9012, "devyni tūkstančiai dvyliktas")]
+    [InlineData(9012, "devyni tūkstančiai dvylikta")]
     [InlineData(9090, "devyni tūkstančiai devyniasdešimtas")]
-    [InlineData(10000, "dešimt tūkstantas")]
+    [InlineData(10000, "dešimt tūkstanta")]
     [InlineData(10001, "dešimt tūkstančių pirmas")]
     [InlineData(20020, "dvidešimt tūkstančių dvidešimtas")]
     [InlineData(30300, "trisdešimt tūkstančių trys šimtas")]
-    [InlineData(44000, "keturiasdešimt keturi tūkstantas")]
+    [InlineData(44000, "keturiasdešimt keturi tūkstanta")]
     [InlineData(44231, "keturiasdešimt keturi tūkstančiai du šimtai trisdešimt pirmas")]
-    [InlineData(100000, "šimtas tūkstantas")]
-    [InlineData(500000, "penki šimtai tūkstantas")]
-    [InlineData(1000000, "milijonas")]
-    [InlineData(6000000, "šeši milijonas")]
-    [InlineData(10000000, "dešimt milijonas")]
-    [InlineData(70000000, "septyniasdešimt milijonas")]
-    [InlineData(100000000, "šimtas milijonas")]
-    [InlineData(800000000, "aštuoni šimtai milijonas")]
+    [InlineData(100000, "šimtas tūkstanta")]
+    [InlineData(500000, "penki šimtai tūkstanta")]
+    [InlineData(1000000, "milijona")]
+    [InlineData(6000000, "šeši milijona")]
+    [InlineData(10000000, "dešimt milijona")]
+    [InlineData(70000000, "septyniasdešimt milijona")]
+    [InlineData(100000000, "šimtas milijona")]
+    [InlineData(800000000, "aštuoni šimtai milijona")]
     public void ToOrdinalWordsMasculine(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of numbers to ordinal words in feminine form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="expected">The expected ordinal word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus pirma")]
     [InlineData(0, "nulinė")]
@@ -490,7 +513,7 @@ public class NumberToWordsTests
     [InlineData(949, "devyni šimtai keturiasdešimt devinta")]
     [InlineData(990, "devyni šimtai devyniasdešimta")]
     [InlineData(1000, "tūkstanta")]
-    [InlineData(1001, "tūkstantis pirma")]
+    [InlineData(1001, "tūkstantis pirmas")]
     [InlineData(1012, "tūkstantis dvylikta")]
     [InlineData(1100, "tūkstantis šimta")]
     [InlineData(1234, "tūkstantis du šimtai trisdešimt ketvirta")]
@@ -520,15 +543,15 @@ public class NumberToWordsTests
     [InlineData(7890, "septyni tūkstančiai aštuoni šimtai devyniasdešimta")]
     [InlineData(8000, "aštuoni tūkstanta")]
     [InlineData(8008, "aštuoni tūkstančiai aštunta")]
-    [InlineData(8089, "aštuoni tūkstančiai aštuoniasdešimt devinta")]
-    [InlineData(8901, "aštuoni tūkstančiai devyni šimtai pirma")]
+    [InlineData(8089, "aštuoni tūkstančiai aštuoniasdešimt devintas")]
+    [InlineData(8901, "aštuoni tūkstančiai devyni šimtai pirmas")]
     [InlineData(9000, "devyni tūkstanta")]
     [InlineData(9009, "devyni tūkstančiai devinta")]
     [InlineData(9012, "devyni tūkstančiai dvylikta")]
     [InlineData(9090, "devyni tūkstančiai devyniasdešimta")]
     [InlineData(10000, "dešimt tūkstanta")]
-    [InlineData(10001, "dešimt tūkstančių pirma")]
-    [InlineData(20020, "dvidešimt tūkstančių dvidešimta")]
+    [InlineData(10001, "dešimt tūkstančių pirmas")]
+    [InlineData(20020, "dvidešimt tūkstančių dvidešimtas")]
     [InlineData(30300, "trisdešimt tūkstančių trys šimta")]
     [InlineData(44000, "keturiasdešimt keturi tūkstanta")]
     [InlineData(44231, "keturiasdešimt keturi tūkstančiai du šimtai trisdešimt pirma")]

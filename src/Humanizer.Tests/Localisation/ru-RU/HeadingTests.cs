@@ -1,8 +1,16 @@
 ﻿namespace ruRU;
 
+/// <summary>
+/// Contains tests for heading localization in Russian.
+/// </summary>
 [UseCulture("ru-RU")]
 public class HeadingTests
 {
+    /// <summary>
+    /// Tests the abbreviated heading conversion from a given heading value.
+    /// </summary>
+    /// <param name="heading">The heading value in degrees.</param>
+    /// <param name="expected">The expected abbreviated heading string.</param>
     [InlineData(0, "С")]
     [InlineData(11.2, "С")]
     [InlineData(11.3, "ССВ")]
@@ -57,6 +65,11 @@ public class HeadingTests
     public void ToHeadingAbbreviated(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading());
 
+    /// <summary>
+    /// Tests the full heading conversion from a given heading value.
+    /// </summary>
+    /// <param name="heading">The heading value in degrees.</param>
+    /// <param name="expected">The expected full heading string.</param>
     [InlineData(0, "север")]
     [InlineData(22.5, "северо-северо-восток")]
     [InlineData(45, "северо-восток")]
@@ -79,6 +92,11 @@ public class HeadingTests
     public void ToHeading(double heading, string expected) =>
         Assert.Equal(expected, heading.ToHeading(HeadingStyle.Full));
 
+    /// <summary>
+    /// Tests the conversion from a short heading string to a heading value.
+    /// </summary>
+    /// <param name="heading">The abbreviated heading string.</param>
+    /// <param name="expected">The expected heading value in degrees.</param>
     [InlineData("С", 0)]
     [InlineData("ССВ", 22.5)]
     [InlineData("СВ", 45)]

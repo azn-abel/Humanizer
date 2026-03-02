@@ -1,8 +1,16 @@
 ﻿namespace roRO;
 
+/// <summary>
+/// Contains tests for converting numbers to their Romanian word representations.
+/// </summary>
 [UseCulture("ro-RO")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected Romanian word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus unu")]
     [InlineData(0, "zero")]
@@ -62,6 +70,11 @@ public class NumberToWordsTests
     public void ToWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its masculine Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine Romanian word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus unu")]
     [InlineData(0, "zero")]
@@ -121,6 +134,11 @@ public class NumberToWordsTests
     public void ToMasculineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its feminine Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine Romanian word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus una")]
     [InlineData(0, "zero")]
@@ -180,6 +198,11 @@ public class NumberToWordsTests
     public void ToFeminineWords(int number, string expected) =>
         Assert.Equal(expected, number.ToWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its neuter Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected neuter Romanian word representation of the number.</param>
     [Theory]
     [InlineData(-1, "minus unu")]
     [InlineData(0, "zero")]
@@ -193,6 +216,11 @@ public class NumberToWordsTests
 
     // Test cases taken from Romanian Grammar, Mika Sarlin.
 
+    /// <summary>
+    /// Tests the conversion of an integer to its ordinal Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected ordinal Romanian word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primul")]
@@ -244,6 +272,11 @@ public class NumberToWordsTests
     public void ToOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its masculine ordinal Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected masculine ordinal Romanian word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primul")]
@@ -295,6 +328,11 @@ public class NumberToWordsTests
     public void ToMasculineOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Masculine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its feminine ordinal Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected feminine ordinal Romanian word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "prima")]
@@ -346,6 +384,11 @@ public class NumberToWordsTests
     public void ToFeminineOrdinalWords(int number, string expected) =>
         Assert.Equal(expected, number.ToOrdinalWords(GrammaticalGender.Feminine));
 
+    /// <summary>
+    /// Tests the conversion of an integer to its neuter ordinal Romanian word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected neuter ordinal Romanian word representation of the number.</param>
     [Theory]
     [InlineData(0, "zero")]
     [InlineData(1, "primul")]

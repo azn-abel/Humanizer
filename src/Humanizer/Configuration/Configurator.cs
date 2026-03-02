@@ -47,43 +47,54 @@ public static class Configurator
     public static LocaliserRegistry<ITimeOnlyToClockNotationConverter> TimeOnlyToClockNotationConverters { get; } = new TimeOnlyToClockNotationConvertersRegistry();
 #endif
 
+    /// <summary>
+    /// Gets the collection formatter for the current UI culture.
+    /// </summary>
     internal static ICollectionFormatter CollectionFormatter => CollectionFormatters.ResolveForUiCulture();
 
     /// <summary>
-    /// The formatter to be used
+    /// Retrieves the formatter for the specified culture.
     /// </summary>
     /// <param name="culture">The culture to retrieve formatter for. Null means that current thread's UI culture should be used.</param>
+    /// <returns>The formatter for the specified culture.</returns>
     internal static IFormatter GetFormatter(CultureInfo? culture) =>
         Formatters.ResolveForCulture(culture);
 
     /// <summary>
-    /// The converter to be used
+    /// Retrieves the number to words converter for the specified culture.
     /// </summary>
     /// <param name="culture">The culture to retrieve number to words converter for. Null means that current thread's UI culture should be used.</param>
+    /// <returns>The number to words converter for the specified culture.</returns>
     internal static INumberToWordsConverter GetNumberToWordsConverter(CultureInfo? culture) =>
         NumberToWordsConverters.ResolveForCulture(culture);
 
+    /// <summary>
+    /// Retrieves the words to number converter for the specified culture.
+    /// </summary>
+    /// <param name="culture">The culture to retrieve words to number converter for.</param>
+    /// <returns>The words to number converter for the specified culture.</returns>
     internal static IWordsToNumberConverter GetWordsToNumberConverter(CultureInfo culture) =>
         WordsToNumberConverters.ResolveForCulture(culture);
 
-
-
     /// <summary>
-    /// The ordinalizer to be used
+    /// Gets the ordinalizer for the current UI culture.
     /// </summary>
     internal static IOrdinalizer Ordinalizer => Ordinalizers.ResolveForUiCulture();
 
     /// <summary>
-    /// The ordinalizer to be used
+    /// Gets the date to ordinal word converter for the current UI culture.
     /// </summary>
     internal static IDateToOrdinalWordConverter DateToOrdinalWordsConverter => DateToOrdinalWordsConverters.ResolveForUiCulture();
 
 #if NET6_0_OR_GREATER
     /// <summary>
-    /// The ordinalizer to be used
+    /// Gets the date only to ordinal word converter for the current UI culture.
     /// </summary>
     internal static IDateOnlyToOrdinalWordConverter DateOnlyToOrdinalWordsConverter => DateOnlyToOrdinalWordsConverters.ResolveForUiCulture();
 
+    /// <summary>
+    /// Gets the time only to clock notation converter for the current UI culture.
+    /// </summary>
     internal static ITimeOnlyToClockNotationConverter TimeOnlyToClockNotationConverter => TimeOnlyToClockNotationConverters.ResolveForUiCulture();
 #endif
 
@@ -129,11 +140,29 @@ public static class Configurator
     public static ITimeOnlyHumanizeStrategy TimeOnlyHumanizeStrategy { get; set; } = new DefaultTimeOnlyHumanizeStrategy();
 #endif
 
+    /// <summary>
+    /// The default predicate function for description property of attribute to use for Enum.Humanize
+    /// </summary>
     static readonly Func<PropertyInfo, bool> DefaultEnumDescriptionPropertyLocator = p => p.Name == "Description";
+
+    /// <summary>
+    /// Lock object for thread safety when accessing the enum description property locator.
+    /// </summary>
     static readonly object EnumDescriptionPropertyLocatorLock = new();
+
+    /// <summary>
+    /// The current predicate function for description property of attribute to use for Enum.Humanize
+    /// </summary>
     static volatile Func<PropertyInfo, bool> enumDescriptionPropertyLocator = DefaultEnumDescriptionPropertyLocator;
+
+    /// <summary>
+    /// Indicates whether the enum description property locator has been used.
+    /// </summary>
     static volatile bool enumDescriptionPropertyLocatorHasBeenUsed;
 
+    /// <summary>
+    /// Gets or sets the predicate function for description property of attribute to use for Enum.Humanize
+    /// </summary>
     internal static Func<PropertyInfo, bool> EnumDescriptionPropertyLocator
     {
         get
@@ -147,19 +176,24 @@ public static class Configurator
     /// <summary>
     /// Use a predicate function for description property of attribute to use for Enum.Humanize
     /// </summary>
+    /// <param name="func">The predicate function to use for the description property.</param>
+    /// <exception cref="InvalidOperationException">Thrown if this method is called after any Enum.Humanize has already been invoked.</exception>
     public static void UseEnumDescriptionPropertyLocator(Func<PropertyInfo, bool> func)
     {
         lock (EnumDescriptionPropertyLocatorLock)
         {
             if (enumDescriptionPropertyLocatorHasBeenUsed)
             {
-                throw new("UseEnumDescriptionPropertyLocator must be called before any Enum.Humanize has already been. Move the call to UseEnumDescriptionPropertyLocator to the app startup or a ModuleInitializer.");
+                throw new InvalidOperationException("UseEnumDescriptionPropertyLocator must be called before any Enum.Humanize has already been. Move the call to UseEnumDescriptionPropertyLocator to the app startup or a ModuleInitializer.");
             }
 
             EnumDescriptionPropertyLocator = func;
         }
     }
 
+    /// <summary>
+    /// Resets the use of the enum description property locator to the default.
+    /// </summary>
     internal static void ResetUseEnumDescriptionPropertyLocator()
     {
         lock (EnumDescriptionPropertyLocatorLock)

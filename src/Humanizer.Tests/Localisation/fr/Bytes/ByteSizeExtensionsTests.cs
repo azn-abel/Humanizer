@@ -1,8 +1,17 @@
 ﻿namespace fr.Bytes;
 
+/// <summary>
+/// Tests for the <see cref="ByteSizeExtensions"/> class.
+/// </summary>
 [UseCulture("fr-FR")]
 public class ByteSizeExtensionsTests
 {
+    /// <summary>
+    /// Tests the humanization of terabytes.
+    /// </summary>
+    /// <param name="input">The input value in terabytes.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(2, null, "2 To")]
     [InlineData(2, "GB", "2048 Go")]
@@ -10,6 +19,12 @@ public class ByteSizeExtensionsTests
     public void HumanizesTerabytes(double input, string? format, string expectedValue) =>
         Assert.Equal(expectedValue, input.Terabytes().Humanize(format));
 
+    /// <summary>
+    /// Tests the humanization of gigabytes.
+    /// </summary>
+    /// <param name="input">The input value in gigabytes.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(0, null, "0 b")]
     [InlineData(0, "GB", "0 Go")]
@@ -19,6 +34,12 @@ public class ByteSizeExtensionsTests
     public void HumanizesGigabytes(double input, string? format, string expectedValue) =>
         Assert.Equal(expectedValue, input.Gigabytes().Humanize(format));
 
+    /// <summary>
+    /// Tests the humanization of megabytes.
+    /// </summary>
+    /// <param name="input">The input value in megabytes.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(0, null, "0 b")]
     [InlineData(0, "MB", "0 Mo")]
@@ -28,6 +49,12 @@ public class ByteSizeExtensionsTests
     public void HumanizesMegabytes(double input, string? format, string expectedValue) =>
         Assert.Equal(expectedValue, input.Megabytes().Humanize(format));
 
+    /// <summary>
+    /// Tests the humanization of kilobytes.
+    /// </summary>
+    /// <param name="input">The input value in kilobytes.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(0, null, "0 b")]
     [InlineData(0, "KB", "0 Ko")]
@@ -37,6 +64,12 @@ public class ByteSizeExtensionsTests
     public void HumanizesKilobytes(double input, string? format, string expectedValue) =>
         Assert.Equal(expectedValue, input.Kilobytes().Humanize(format));
 
+    /// <summary>
+    /// Tests the humanization of bytes.
+    /// </summary>
+    /// <param name="input">The input value in bytes.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(0, null, "0 b")]
     [InlineData(0, "#.##", "0 b")]
@@ -58,6 +91,12 @@ public class ByteSizeExtensionsTests
                 .Humanize(format));
     }
 
+    /// <summary>
+    /// Tests the humanization of bits.
+    /// </summary>
+    /// <param name="input">The input value in bits.</param>
+    /// <param name="format">The format string to use for humanization.</param>
+    /// <param name="expectedValue">The expected humanized string.</param>
     [Theory]
     [InlineData(0, null, "0 b")]
     [InlineData(0, "b", "0 b")]

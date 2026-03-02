@@ -1,20 +1,34 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// This is thrown on String.DehumanizeTo enum when the provided string cannot be mapped to the target enum
+/// This exception is thrown when a string cannot be mapped to the target enum during the 
+/// String.DehumanizeTo operation.
 /// </summary>
 #pragma warning disable 1591
 public class NoMatchFoundException : Exception
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NoMatchFoundException"/> class.
+    /// </summary>
     public NoMatchFoundException()
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NoMatchFoundException"/> class with a specified error message.
+    /// </summary>
+    /// <param name="message">The message that describes the error.</param>
     public NoMatchFoundException(string message)
         : base(message)
     {
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NoMatchFoundException"/> class with a specified error message 
+    /// and a reference to the inner exception that is the cause of this exception.
+    /// </summary>
+    /// <param name="message">The message that describes the error.</param>
+    /// <param name="inner">The exception that is the cause of the current exception, or a null reference if no inner exception is specified.</param>
     public NoMatchFoundException(string message, Exception inner)
         : base(message, inner)
     {

@@ -8,16 +8,29 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace Humanizer.Analyzers;
 
+/// <summary>
+/// Analyzes the usage of old Humanizer namespaces and reports diagnostics for their usage.
+/// </summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
 {
+    /// <summary>
+    /// The diagnostic ID for the analyzer.
+    /// </summary>
     public const string DiagnosticId = "HUMANIZER001";
+
+    /// <summary>
+    /// The category of the diagnostic.
+    /// </summary>
     private const string Category = "Usage";
 
     private static readonly LocalizableString Title = "Old Humanizer namespace usage";
     private static readonly LocalizableString MessageFormat = "The namespace '{0}' has been consolidated into 'Humanizer' in v3. Update your using directive.";
-    private static readonly LocalizableString Description = "Humanizer v3 consolidates sub-namespaces into the root Humanizer namespace. This using directive should be updated to 'using Humanizer;'.";
+    private static readonly LocalizableString Description = "Humanizer v3 consolidates sub-namespaces into the root Humanizer namespace. This using directive should be updated to 'using Humanizer';.";
 
+    /// <summary>
+    /// The diagnostic rule for reporting old namespace usage.
+    /// </summary>
     private static readonly DiagnosticDescriptor Rule = new(
         DiagnosticId,
         Title,
@@ -27,8 +40,10 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         isEnabledByDefault: true,
         description: Description);
 
-    // All the old namespaces that were consolidated in v3
-    // Using FrozenSet for optimal lookup performance
+    /// <summary>
+    /// All the old namespaces that were consolidated in v3.
+    /// Using FrozenSet for optimal lookup performance.
+    /// </summary>
     private static readonly FrozenSet<string> OldNamespaces = FrozenSet.ToFrozenSet(
         [
             "Humanizer.Bytes",
@@ -45,8 +60,15 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         ],
         StringComparer.Ordinal);
 
+    /// <summary>
+    /// Gets the supported diagnostics for this analyzer.
+    /// </summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule];
 
+    /// <summary>
+    /// Initializes the analyzer by registering syntax node actions.
+    /// </summary>
+    /// <param name="context">The analysis context.</param>
     public override void Initialize(AnalysisContext context)
     {
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
@@ -56,6 +78,10 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         context.RegisterSyntaxNodeAction(AnalyzeQualifiedName, SyntaxKind.QualifiedName);
     }
 
+    /// <summary>
+    /// Analyzes a using directive for old namespace usage.
+    /// </summary>
+    /// <param name="context">The syntax node analysis context.</param>
     private static void AnalyzeUsingDirective(SyntaxNodeAnalysisContext context)
     {
         if (context.Node is not UsingDirectiveSyntax usingDirective)
@@ -73,6 +99,10 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         }
     }
 
+    /// <summary>
+    /// Analyzes a qualified name for old namespace usage.
+    /// </summary>
+    /// <param name="context">The syntax node analysis context.</param>
     private static void AnalyzeQualifiedName(SyntaxNodeAnalysisContext context)
     {
         if (context.Node is not QualifiedNameSyntax qualifiedName)
@@ -104,6 +134,12 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
         }
     }
 
+    /// <summary>
+    /// Checks if the full name matches the old namespace.
+    /// </summary>
+    /// <param name="fullName">The full namespace name.</param>
+    /// <param name="oldNamespace">The old namespace to match against.</param>
+    /// <returns>True if there is a match; otherwise, false.</returns>
     private static bool IsNamespaceMatch(ReadOnlySpan<char> fullName, ReadOnlySpan<char> oldNamespace)
     {
         // Exact match
@@ -116,6 +152,11 @@ public class NamespaceMigrationAnalyzer : DiagnosticAnalyzer
             && fullName.StartsWith(oldNamespace, StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// Checks if the specified namespace name matches any of the old namespaces.
+    /// </summary>
+    /// <param name="namespaceName">The namespace name to check.</param>
+    /// <returns>True if a matching namespace is found; otherwise, false.</returns>
     private static bool HasMatchingNamespace(string namespaceName)
     {
         var nameSpan = namespaceName.AsSpan();

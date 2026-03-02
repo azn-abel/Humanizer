@@ -1,8 +1,16 @@
 ﻿namespace invariant;
 
+/// <summary>
+/// Unit tests for converting numbers to words.
+/// </summary>
 [UseCulture("")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the <see cref="ToWordsInt(int, string)"/> method with various integer inputs.
+    /// </summary>
+    /// <param name="number">The integer number to convert to words.</param>
+    /// <param name="expected">The expected string representation of the number in words.</param>
     [InlineData(1, "one")]
     [InlineData(10, "ten")]
     [InlineData(11, "eleven")]

@@ -1,5 +1,11 @@
-﻿public class TruncatorTests
+public class TruncatorTests
 {
+    /// <summary>
+    /// Tests the Truncate method with various inputs and expected outputs.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "01 - Truncate")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -10,6 +16,13 @@
     public void Truncate(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length));
 
+    /// <summary>
+    /// Tests the Truncate method with a custom truncation string.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="trunactionString">The custom truncation string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "02.1 - TruncateWithFixedLengthTruncator")]
     [InlineData("short text", 20, null, "short text")]
     [InlineData("short text", 20, "trunc", "short text")]
@@ -19,6 +32,12 @@
     public void TruncateWithCustomTruncationString(string? input, int length, string? trunactionString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, trunactionString));
 
+    /// <summary>
+    /// Tests the Truncate method with a fixed length truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "02.2 - TruncateWithFixedLengthTruncator")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -29,6 +48,12 @@
     public void TruncateWithFixedLengthTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedLength));
 
+    /// <summary>
+    /// Tests the Truncate method with a fixed number of characters truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "03 - TruncateWithFixedNumberOfCharactersTruncator")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -39,7 +64,13 @@
     public void TruncateWithFixedNumberOfCharactersTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters));
 
-    [Theory(DisplayName = "04 - TruncateWithFixedNumberOfCharactersTruncator")]
+    /// <summary>
+    /// Tests the Truncate method with a fixed number of words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum number of words in the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
+    [Theory(DisplayName = "04 - TruncateWithFixedNumberOfWordsTruncator")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
     [InlineData("a", 1, "a")]
@@ -50,6 +81,12 @@
     public void TruncateWithFixedNumberOfWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords));
 
+    /// <summary>
+    /// Tests the Truncate method with dynamic length and preserve words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "05 - TruncateWithDynamicLengthAndPreserveWordsTruncator")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -63,6 +100,12 @@
     public void TruncateWithDynamicLengthAndPreserveWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicLengthAndPreserveWords));
 
+    /// <summary>
+    /// Tests the Truncate method with dynamic number of characters and preserve words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "06 - TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncator")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -76,6 +119,13 @@
     public void TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicNumberOfCharactersAndPreserveWords));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "07 - TruncateWithTruncationString")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -88,6 +138,13 @@
     public void TruncateWithTruncationString(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed length truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "08 - TruncateWithTruncationStringAndFixedLengthTruncator")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -101,6 +158,13 @@
     public void TruncateWithTruncationStringAndFixedLengthTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedLength));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed number of characters truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "09 - TruncateWithTruncationStringAndFixedNumberOfCharactersTruncator")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -115,6 +179,13 @@
     public void TruncateWithTruncationStringAndFixedNumberOfCharactersTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfCharacters));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed number of words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum number of words in the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "10 - TruncateWithTruncationStringAndFixedNumberOfWordsTruncator")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -128,6 +199,13 @@
     public void TruncateWithTruncationStringAndFixedNumberOfWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfWords));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and dynamic length and preserve words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "11 - TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncator")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -146,6 +224,13 @@
     public void TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicLengthAndPreserveWords));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and dynamic number of characters and preserve words truncator.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "12 - TruncateWithTruncationStringAndDynamicNumberOfCharactersAndPreserveWordsTruncator")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -169,6 +254,12 @@
     public void TruncateWithTruncationStringAndDynamicNumberOfCharactersAndPreserveWordsTruncator(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicNumberOfCharactersAndPreserveWords));
 
+    /// <summary>
+    /// Tests the Truncate method with a fixed length truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "13 - TruncateWithFixedLengthTruncatorTruncateFromLeft")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -179,6 +270,12 @@
     public void TruncateWithFixedLengthTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedLength, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a fixed number of characters truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "14 - TruncateWithFixedNumberOfCharactersTruncatorTruncateFromLeft")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -190,6 +287,12 @@
     public void TruncateWithFixedNumberOfCharactersTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfCharacters, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a fixed number of words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum number of words in the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "15 - TruncateWithFixedNumberOfWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -202,6 +305,12 @@
     public void TruncateWithFixedNumberOfWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.FixedNumberOfWords, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with dynamic length and preserve words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "16 - TruncateWithDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -216,6 +325,12 @@
     public void TruncateWithDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicLengthAndPreserveWords, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with dynamic number of characters and preserve words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "17 - TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, null)]
     [InlineData("", 10, "")]
@@ -230,6 +345,13 @@
     public void TruncateWithDynamicNumberOfCharactersAndPreserveWordsTruncatorTruncateFromLeft(string? input, int length, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, Truncator.DynamicNumberOfCharactersAndPreserveWords, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed length truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "18 - TruncateWithTruncationStringAndFixedLengthTruncatorTruncateFromLeft")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -243,6 +365,13 @@
     public void TruncateWithTruncationStringAndFixedLengthTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedLength, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed number of characters truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "19 - TruncateWithTruncationStringAndFixedNumberOfCharactersTruncatorTruncateFromLeft")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -256,6 +385,13 @@
     public void TruncateWithTruncationStringAndFixedNumberOfCharactersTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfCharacters, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and fixed number of words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum number of words in the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "20 - TruncateWithTruncationStringAndFixedNumberOfWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -270,6 +406,13 @@
     public void TruncateWithTruncationStringAndFixedNumberOfWordsTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.FixedNumberOfWords, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and dynamic length and preserve words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "20 - TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]
@@ -293,6 +436,13 @@
     public void TruncateWithTruncationStringAndDynamicLengthAndPreserveWordsTruncatorTruncateFromLeft(string? input, int length, string? truncationString, string? expectedOutput) =>
         Assert.Equal(expectedOutput, input.Truncate(length, truncationString, Truncator.DynamicLengthAndPreserveWords, TruncateFrom.Left));
 
+    /// <summary>
+    /// Tests the Truncate method with a truncation string and dynamic number of characters and preserve words truncator that truncates from the left.
+    /// </summary>
+    /// <param name="input">The input string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The truncation string to append.</param>
+    /// <param name="expectedOutput">The expected output after truncation.</param>
     [Theory(DisplayName = "21 - TruncateWithTruncationStringAndDynamicNumberOfCharactersAndPreserveWordsTruncatorTruncateFromLeft")]
     [InlineData(null, 10, "...", null)]
     [InlineData("", 10, "...", "")]

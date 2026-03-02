@@ -13,6 +13,7 @@ public partial class ResourceKeys
         /// </summary>
         /// <param name="unit">Time unit, <see cref="TimeUnit"/>.</param>
         /// <returns>Resource key, like TimeSpanHumanize_SingleMinute</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the provided time unit is not recognized.</exception>
         public static string GetResourceKey(TimeUnit unit) =>
             unit switch
             {

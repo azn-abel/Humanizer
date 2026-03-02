@@ -1,8 +1,14 @@
 ﻿#if NET6_0_OR_GREATER
 
+/// <summary>
+/// Contains unit tests for the humanization of <see cref="TimeOnly"/> values.
+/// </summary>
 [UseCulture("en-US")]
 public class TimeOnlyHumanizeTests
 {
+    /// <summary>
+    /// Tests the default strategy when the input time is the same as the base time.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_SameTime()
     {
@@ -17,6 +23,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy when the input time is hours apart from the base time.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_HoursApart()
     {
@@ -31,6 +40,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the default strategy when the input time is hours ago compared to the base time.
+    /// </summary>
     [Fact]
     public void DefaultStrategy_HoursAgo()
     {
@@ -45,6 +57,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the precision strategy when the input time is on the next day.
+    /// </summary>
     [Fact]
     public void PrecisionStrategy_NextDay()
     {
@@ -59,6 +74,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal(expectedResult, actualResult);
     }
 
+    /// <summary>
+    /// Tests the humanization of a null <see cref="TimeOnly"/> value.
+    /// </summary>
     [Fact]
     public void Never()
     {
@@ -66,6 +84,9 @@ public class TimeOnlyHumanizeTests
         Assert.Equal("never", never.Humanize());
     }
 
+    /// <summary>
+    /// Tests the humanization of a non-null <see cref="TimeOnly"/> value against its value.
+    /// </summary>
     [Fact]
     public void Nullable_ExpectSame()
     {

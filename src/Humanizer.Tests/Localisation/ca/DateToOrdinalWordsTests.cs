@@ -1,8 +1,14 @@
 namespace ca;
 
+/// <summary>
+/// Contains unit tests for the <see cref="DateToOrdinalWords"/> functionality.
+/// </summary>
 [UseCulture("ca")]
 public class DateToOrdinalWordsTests
 {
+    /// <summary>
+    /// Tests the <see cref="ToOrdinalWords"/> method for various <see cref="DateTime"/> instances.
+    /// </summary>
     [Fact]
     public void OrdinalizeString()
     {
@@ -13,6 +19,9 @@ public class DateToOrdinalWordsTests
     }
 
 #if NET6_0_OR_GREATER
+    /// <summary>
+    /// Tests the <see cref="ToOrdinalWords"/> method for various <see cref="DateOnly"/> instances.
+    /// </summary>
     [Fact]
     public void OrdinalizeDateOnlyString()
     {

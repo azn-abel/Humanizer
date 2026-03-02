@@ -1,8 +1,16 @@
 ﻿namespace ja;
 
+/// <summary>
+/// Tests for converting numbers to words in Japanese.
+/// </summary>
 [UseCulture("ja")]
 public class NumberToWordsTests
 {
+    /// <summary>
+    /// Tests the conversion of an integer to its Japanese word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="expected">The expected Japanese word representation of the number.</param>
     [Theory]
     [InlineData(0, "〇")]
     [InlineData(1, "一")]
@@ -38,6 +46,11 @@ public class NumberToWordsTests
     public void ToWordsInt(int number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of a long integer to its Japanese word representation.
+    /// </summary>
+    /// <param name="number">The long integer number to convert.</param>
+    /// <param name="expected">The expected Japanese word representation of the number.</param>
     [Theory]
     [InlineData(1L, "一")]
     [InlineData(11L, "十一")]
@@ -61,6 +74,11 @@ public class NumberToWordsTests
     public void ToWordsLong(long number, string expected) =>
         Assert.Equal(expected, number.ToWords());
 
+    /// <summary>
+    /// Tests the conversion of an integer to its ordinal Japanese word representation.
+    /// </summary>
+    /// <param name="number">The integer number to convert.</param>
+    /// <param name="words">The expected ordinal Japanese word representation of the number.</param>
     [Theory]
     [InlineData(0, "〇番目")]
     [InlineData(1, "一番目")]

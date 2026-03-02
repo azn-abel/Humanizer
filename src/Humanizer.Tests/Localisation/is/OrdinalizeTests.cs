@@ -1,8 +1,16 @@
 ﻿namespace @is;
 
+/// <summary>
+/// Contains tests for the ordinalization of numbers in the Icelandic culture.
+/// </summary>
 [UseCulture("is")]
 public class OrdinalizeTests
 {
+    /// <summary>
+    /// Tests the ordinalization of various string representations of numbers.
+    /// </summary>
+    /// <param name="number">The string representation of the number to be ordinalized.</param>
+    /// <param name="ordinalized">The expected ordinalized string representation of the number.</param>
     [Theory]
     [InlineData("0", "0.")]
     [InlineData("1", "1.")]

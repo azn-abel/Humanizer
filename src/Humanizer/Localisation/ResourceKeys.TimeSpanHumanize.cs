@@ -15,6 +15,7 @@ public partial class ResourceKeys
         /// <param name="count">Number of units, default is One.</param>
         /// <param name="toWords">Result to words, default is false.</param>
         /// <returns>Resource key, like TimeSpanHumanize_SingleMinute</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the unit is not a valid <see cref="TimeUnit"/>.</exception>
         public static string GetResourceKey(TimeUnit unit, int count = 1, bool toWords = false)
         {
             ValidateRange(count);

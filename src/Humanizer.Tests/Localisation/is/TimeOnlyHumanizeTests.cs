@@ -1,44 +1,64 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
-namespace @is;
-
-[UseCulture("is")]
-public class TimeOnlyHumanizeTests
+namespace @is
 {
-    [Theory]
-    [InlineData("13:07:05", "13:07:05", "núna")]
-    [InlineData("13:08:05", "1:08:05", "eftir 12 klukkustundir")]
-    [InlineData("13:08:05", "13:38:05", "fyrir 30 mínútum")]
-    [InlineData("13:07:02", "17:07:05", "fyrir 4 klukkustundum")]
-    public void DefaultStrategy(string inputTime, string timeToCompareAgainst, string expectedResult)
+    /// <summary>
+    /// Contains tests for the humanization of TimeOnly values in the Icelandic culture.
+    /// </summary>
+    [UseCulture("is")]
+    public class TimeOnlyHumanizeTests
     {
-        Configurator.TimeOnlyHumanizeStrategy = new DefaultTimeOnlyHumanizeStrategy();
+        /// <summary>
+        /// Tests the default humanization strategy for TimeOnly values.
+        /// </summary>
+        /// <param name="inputTime">The input time as a string.</param>
+        /// <param name="timeToCompareAgainst">The time to compare against as a string.</param>
+        /// <param name="expectedResult">The expected humanized result.</param>
+        [Theory]
+        [InlineData("13:07:05", "13:07:05", "núna")]
+        [InlineData("13:08:05", "1:08:05", "eftir 12 klukkustundir")]
+        [InlineData("13:08:05", "13:38:05", "fyrir 30 mínútum")]
+        [InlineData("13:07:02", "17:07:05", "fyrir 4 klukkustundum")]
+        public void DefaultStrategy(string inputTime, string timeToCompareAgainst, string expectedResult)
+        {
+            Configurator.TimeOnlyHumanizeStrategy = new DefaultTimeOnlyHumanizeStrategy();
 
-        var parsedInputTime = TimeOnly.Parse(inputTime);
-        var parsedBaseTime = TimeOnly.Parse(timeToCompareAgainst);
-        var actualResult = parsedInputTime.Humanize(parsedBaseTime);
+            var parsedInputTime = TimeOnly.Parse(inputTime);
+            var parsedBaseTime = TimeOnly.Parse(timeToCompareAgainst);
+            var actualResult = parsedInputTime.Humanize(parsedBaseTime);
 
-        Assert.Equal(expectedResult, actualResult);
+            Assert.Equal(expectedResult, actualResult);
+        }
+
+        /// <summary>
+        /// Tests the precision humanization strategy for TimeOnly values.
+        /// </summary>
+        /// <param name="inputTime">The input time as a string.</param>
+        /// <param name="timeToCompareAgainst">The time to compare against as a string.</param>
+        /// <param name="expectedResult">The expected humanized result.</param>
+        /// <param name="precision">The precision factor for the humanization.</param>
+        [Theory]
+        [InlineData("18:10:49", "13:07:04", "eftir 5 klukkustundir", 0.75)]
+        [InlineData("13:10:49", "13:07:04", "eftir 4 mínútur", 0.5)]
+        [InlineData("18:10:49", "13:07:04", "eftir 5 klukkustundir", 1.0)]
+        public void PrecisionStrategy(string inputTime, string timeToCompareAgainst, string expectedResult, double precision)
+        {
+            Configurator.TimeOnlyHumanizeStrategy = new PrecisionTimeOnlyHumanizeStrategy(precision);
+
+            var parsedInputTime = TimeOnly.Parse(inputTime);
+            var parsedBaseTime = TimeOnly.Parse(timeToCompareAgainst);
+            var actualResult = parsedInputTime.Humanize(parsedBaseTime);
+
+            Assert.Equal(expectedResult, actualResult);
+        }
+
+        /// <summary>
+        /// Tests the humanization of a null TimeOnly value.
+        /// </summary>
+        [Fact]
+        public void TestNever() =>
+            Assert.Equal("aldrei", ((TimeOnly?)null).Humanize());
     }
-
-    [Theory]
-    [InlineData("18:10:49", "13:07:04", "eftir 5 klukkustundir", 0.75)]
-    [InlineData("13:10:49", "13:07:04", "eftir 4 mínútur", 0.5)]
-    [InlineData("18:10:49", "13:07:04", "eftir 5 klukkustundir", 1.0)]
-    public void PrecisionStrategy(string inputTime, string timeToCompareAgainst, string expectedResult, double precision)
-    {
-        Configurator.TimeOnlyHumanizeStrategy = new PrecisionTimeOnlyHumanizeStrategy(precision);
-
-        var parsedInputTime = TimeOnly.Parse(inputTime);
-        var parsedBaseTime = TimeOnly.Parse(timeToCompareAgainst);
-        var actualResult = parsedInputTime.Humanize(parsedBaseTime);
-
-        Assert.Equal(expectedResult, actualResult);
-    }
-
-    [Fact]
-    public void TestNever() =>
-        Assert.Equal("aldrei", ((TimeOnly?)null).Humanize());
 }
 
 #endif
