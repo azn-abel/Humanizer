@@ -1,11 +1,31 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Central Kurdish.
+/// </summary>
 class CentralKurdishNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of hundreds in Central Kurdish.
+    /// </summary>
     static readonly string[] KurdishHundredsMap = ["سفر", "سەد", "دوو سەد", "سێ سەد", "چوار سەد", "پێنج سەد", "شەش سەد", "حەوت سەد", "هەشت سەد", "نۆ سەد"];
+
+    /// <summary>
+    /// A mapping of tens in Central Kurdish.
+    /// </summary>
     static readonly string[] KurdishTensMap = ["سفر", "دە", "بیست", "سی", "چل", "پەنجا", "شەست", "حەفتا", "هەشتا", "نەوەد"];
+
+    /// <summary>
+    /// A mapping of units in Central Kurdish.
+    /// </summary>
     static readonly string[] KurdishUnitsMap = ["سفر", "یەک", "دوو", "سێ", "چوار", "پێنج", "شەش", "حەوت", "هەشت", "نۆ", "دە", "یازدە", "دوازدە", "سێزدە", "چواردە", "پازدە", "شازدە", "حەڤدە", "هەژدە", "نۆزدە"];
 
+    /// <summary>
+    /// Converts a number to its corresponding words in Central Kurdish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The number in words.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is out of the supported range.</exception>
     public override string Convert(long number)
     {
         var largestNumber = Math.Pow(10, 15) * 1000 - 1;
@@ -76,12 +96,22 @@ class CentralKurdishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return sentence;
     }
 
+    /// <summary>
+    /// Converts a number to its corresponding ordinal words in Central Kurdish.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal.</param>
+    /// <returns>The ordinal number in words.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);
         return $"{word}{(IsVowel(word[^1]) ? "یەم" : "ەم")}";
     }
 
+    /// <summary>
+    /// Determines whether a character is a vowel in Central Kurdish.
+    /// </summary>
+    /// <param name="c">The character to check.</param>
+    /// <returns><c>true</c> if the character is a vowel; otherwise, <c>false</c>.</returns>
     static bool IsVowel(char c) =>
         c is 'ا' or 'ێ' or 'ۆ' or 'ە' or 'ی';
 }

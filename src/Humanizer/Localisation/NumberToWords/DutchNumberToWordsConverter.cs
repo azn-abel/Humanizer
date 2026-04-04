@@ -9,18 +9,50 @@ namespace Humanizer;
 class DutchNumberToWordsConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps single-digit and teen numbers to their Dutch word representations.
+    /// </summary>
     static readonly string[] UnitsMap = ["nul", "een", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf", "dertien", "veertien", "vijftien", "zestien", "zeventien", "achttien", "negentien"];
+    
+    /// <summary>
+    /// Maps tens to their Dutch word representations.
+    /// </summary>
     static readonly string[] TensMap = ["nul", "tien", "twintig", "dertig", "veertig", "vijftig", "zestig", "zeventig", "tachtig", "negentig"];
 
+    /// <summary>
+    /// Represents a fact about a number, including its value and how it should be displayed in words.
+    /// </summary>
     class Fact
     {
+        /// <summary>
+        /// Gets or sets the numeric value of the fact.
+        /// </summary>
         public long Value { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the fact in Dutch.
+        /// </summary>
         public required string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the prefix to be used when displaying the fact.
+        /// </summary>
         public required string Prefix { get; set; }
+
+        /// <summary>
+        /// Gets or sets the postfix to be used when displaying the fact.
+        /// </summary>
         public required string Postfix { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to display the unit for one.
+        /// </summary>
         public bool DisplayOneUnit { get; set; }
     }
 
+    /// <summary>
+    /// An array of facts representing large number values and their corresponding names in Dutch.
+    /// </summary>
     static readonly Fact[] Hunderds =
     [
         new()
@@ -81,6 +113,11 @@ class DutchNumberToWordsConverter :
         }
     ];
 
+    /// <summary>
+    /// Converts a given number to its Dutch word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Dutch word representation of the number.</returns>
     public override string Convert(long input)
     {
         var number = input;
@@ -148,6 +185,9 @@ class DutchNumberToWordsConverter :
         return word;
     }
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number conversions.
+    /// </summary>
     static readonly Dictionary<string, string> OrdinalExceptions = new()
     {
         {
@@ -167,6 +207,11 @@ class DutchNumberToWordsConverter :
     static readonly char[] EndingCharForSte = ['t', 'g', 'd'];
 #endif
 
+    /// <summary>
+    /// Converts a given number to its ordinal form in Dutch.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal.</param>
+    /// <returns>The Dutch ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);

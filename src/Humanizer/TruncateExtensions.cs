@@ -1,7 +1,7 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Allow strings to be truncated
+/// Allow strings to be truncated.
 /// </summary>
 public static class TruncateExtensions
 {

@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Catalan, supporting both cardinal and ordinal forms.
+/// </summary>
 class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 {
     // Cardinal units
@@ -7,6 +10,7 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     [
         "", "un", "dos", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou"
     ];
+
     private static readonly string[] UnitsFeminine =
     [
         "", "una", "dues", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou"
@@ -27,7 +31,7 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     // Centenas (masculino y femenino)
     private static readonly string[] HundredsMasculine =
     [
-        "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-cents"
+        "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-centes"
     ];
     private static readonly string[] HundredsFeminine =
     [
@@ -41,6 +45,14 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     ];
 
     #region Convert
+    /// <summary>
+    /// Converts a number to its corresponding word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output for numbers in the tens.</param>
+    /// <returns>The word representation of the number in Catalan.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is greater than one billion.</exception>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -185,6 +197,13 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
     #endregion
 
     #region ConvertToOrdinal
+    /// <summary>
+    /// Converts a number to its corresponding ordinal word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal word representation of the number in Catalan.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is greater than one hundred million.</exception>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number < 0)
@@ -268,7 +287,7 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 
         var hundred = gender == GrammaticalGender.Feminine
             ? new[] { "", "cent", "dues-centes", "tres-centes", "quatre-centes", "cinc-centes", "sis-centes", "set-centes", "vuit-centes", "nou-centes" }[centenas]
-            : new[] { "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-cents" }[centenas];
+            : new[] { "", "cent", "dos-cents", "tres-cents", "quatre-cents", "cinc-cents", "sis-cents", "set-cents", "vuit-cents", "nou-centes" }[centenas];
 
         if (rest == 0 && centenas == 1)
         {
@@ -340,6 +359,13 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
         return $"{millsStr} {num}";
     }
 
+    /// <summary>
+    /// Converts a number to its corresponding ordinal word representation in Catalan, with support for abbreviations.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="wordForm">The form of the word (abbreviation or full).</param>
+    /// <returns>The ordinal word representation of the number in Catalan.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender, WordForm wordForm)
     {
         // ordinal (Ej: 1r, 1a, 2n, 2a, 11è, 11a, etc.)
@@ -401,6 +427,11 @@ class CatalanNumberToWordsConverter : GenderedNumberToWordsConverter
 
     #endregion
 
+    /// <summary>
+    /// Converts a number to its corresponding tuple word representation in Catalan.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The tuple word representation of the number in Catalan.</returns>
     public override string ConvertToTuple(int number)
     {
         number = Math.Abs(number);

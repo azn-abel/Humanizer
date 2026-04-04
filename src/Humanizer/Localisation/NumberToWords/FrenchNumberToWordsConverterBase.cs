@@ -1,10 +1,20 @@
 namespace Humanizer;
 
+/// <summary>
+/// Abstract base class for converting numbers to their French word representation.
+/// </summary>
 abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
 {
     static readonly string[] UnitsMap = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
     static readonly string[] TensMap = ["zéro", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "septante", "octante", "nonante"];
 
+    /// <summary>
+    /// Converts a number to its French word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "et" for numbers like "21" (vingt et un).</param>
+    /// <returns>The French word representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -32,6 +42,12 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal French word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal French word representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 1)
@@ -69,6 +85,12 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return convertedNumber;
     }
 
+    /// <summary>
+    /// Gets the French word representation of the units for a given number.
+    /// </summary>
+    /// <param name="number">The number to get the units for.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The French word representation of the units.</returns>
     protected static string GetUnits(long number, GrammaticalGender gender)
     {
         if (number == 1 && gender == GrammaticalGender.Feminine)
@@ -79,6 +101,14 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return UnitsMap[number];
     }
 
+    /// <summary>
+    /// Collects the hundreds part of the number and adds it to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="d">The divisor for hundreds.</param>
+    /// <param name="form">The French word for the hundreds.</param>
+    /// <param name="pluralize">Indicates whether to pluralize the form.</param>
     static void CollectHundreds(List<string> parts, ref long number, long d, string form, bool pluralize)
     {
         if (number < d)
@@ -107,6 +137,13 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         number %= d;
     }
 
+    /// <summary>
+    /// Collects the parts of the number for a given divisor and adds them to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="d">The divisor for the parts.</param>
+    /// <param name="form">The French word for the parts.</param>
     void CollectParts(List<string> parts, ref long number, long d, string form)
     {
         if (number < d)
@@ -130,6 +167,13 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         number %= d;
     }
 
+    /// <summary>
+    /// Collects the parts of the number that are under a thousand and adds them to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="pluralize">Indicates whether to pluralize the form.</param>
     void CollectPartsUnderAThousand(List<string> parts, long number, GrammaticalGender gender, bool pluralize)
     {
         CollectHundreds(parts, ref number, 100, "cent", pluralize);
@@ -140,6 +184,13 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects the thousands part of the number and adds it to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="d">The divisor for thousands.</param>
+    /// <param name="form">The French word for the thousands.</param>
     void CollectThousands(List<string> parts, ref long number, int d, string form)
     {
         if (number < d)
@@ -158,6 +209,13 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         number %= d;
     }
 
+    /// <summary>
+    /// Collects the parts of the number that are under a hundred and adds them to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="pluralize">Indicates whether to pluralize the form.</param>
     protected virtual void CollectPartsUnderAHundred(List<string> parts, ref long number, GrammaticalGender gender, bool pluralize)
     {
         if (number < 20)
@@ -185,6 +243,11 @@ abstract class FrenchNumberToWordsConverterBase : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Gets the French word representation of the tens for a given number.
+    /// </summary>
+    /// <param name="tens">The tens value to convert.</param>
+    /// <returns>The French word representation of the tens.</returns>
     protected virtual string GetTens(long tens) =>
         TensMap[tens];
 }

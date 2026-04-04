@@ -1,17 +1,45 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Chinese word representation.
+/// </summary>
 class ChineseNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of digits to their Chinese word equivalents.
+    /// </summary>
     static readonly string[] UnitsMap = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 
+    /// <summary>
+    /// Converts a long number to its Chinese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>A string representing the number in Chinese words.</returns>
     public override string Convert(long number) =>
         Convert(number, false, IsSpecial(number));
 
+    /// <summary>
+    /// Converts an integer number to its ordinal Chinese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>A string representing the ordinal number in Chinese words.</returns>
     public override string ConvertToOrdinal(int number) =>
         Convert(number, true, IsSpecial(number));
 
+    /// <summary>
+    /// Determines if a number is a special case in the range of 11 to 19.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <returns>True if the number is between 11 and 19; otherwise, false.</returns>
     static bool IsSpecial(long number) => number is > 10 and < 20;
 
+    /// <summary>
+    /// Converts a long number to its Chinese word representation with options for ordinal and special cases.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="isSpecial">Indicates whether the number is a special case.</param>
+    /// <returns>A string representing the number in Chinese words.</returns>
     static string Convert(long number, bool isOrdinal, bool isSpecial)
     {
         if (number == 0)

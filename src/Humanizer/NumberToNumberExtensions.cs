@@ -3,7 +3,7 @@
 namespace Humanizer;
 
 /// <summary>
-/// Number to Number extensions
+/// Provides extension methods for converting numbers to their respective multiples (tens, hundreds, thousands, millions, and billions).
 /// </summary>
 public static class NumberToNumberExtensions
 {

@@ -1,7 +1,26 @@
 namespace Humanizer;
 
-class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+/// <summary>
+/// Converts cardinal numbers to their Italian word representation.
+/// </summary>
+class ItalianCardinalNumberCruncher
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ItalianCardinalNumberCruncher"/> class.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="gender">The grammatical gender to use for conversion.</param>
+    public ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+    {
+        this.fullNumber = number;
+        this.gender = gender;
+        this.threeDigitParts = SplitEveryThreeDigits(number);
+    }
+
+    /// <summary>
+    /// Converts the initialized number to its word representation.
+    /// </summary>
+    /// <returns>The word representation of the number.</returns>
     public string Convert()
     {
         // it's easier to treat zero as a completely distinct case
@@ -26,9 +45,9 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
         return words.TrimEnd();
     }
 
-    readonly int fullNumber = number;
-    readonly List<int> threeDigitParts = SplitEveryThreeDigits(number);
-    readonly GrammaticalGender gender = gender;
+    readonly int fullNumber;
+    readonly List<int> threeDigitParts;
+    readonly GrammaticalGender gender;
 
     protected ThreeDigitSets _nextSet = ThreeDigitSets.Units;
 
@@ -91,7 +110,7 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
                 break;
 
             default:
-                throw new ArgumentOutOfRangeException("Unknow ThreeDigitSet: " + _nextSet);
+                throw new ArgumentOutOfRangeException("Unknown ThreeDigitSet: " + _nextSet);
         }
 
         return converter;

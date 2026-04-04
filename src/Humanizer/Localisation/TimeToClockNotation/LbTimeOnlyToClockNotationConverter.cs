@@ -1,9 +1,18 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace Humanizer;
 
+/// <summary>
+/// Converts a <see cref="TimeOnly"/> instance to a clock notation string in Luxembourgish.
+/// </summary>
 class LbTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
 {
+    /// <summary>
+    /// Converts the specified time to a clock notation string.
+    /// </summary>
+    /// <param name="time">The time to convert.</param>
+    /// <param name="roundToNearestFive">The rounding option for the conversion.</param>
+    /// <returns>A string representing the time in clock notation.</returns>
     public string Convert(TimeOnly time, ClockNotationRounding roundToNearestFive)
     {
         var roundedTime = roundToNearestFive is ClockNotationRounding.NearestFiveMinutes
@@ -36,6 +45,11 @@ class LbTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
         };
     }
 
+    /// <summary>
+    /// Rounds the specified time to the nearest five minutes.
+    /// </summary>
+    /// <param name="time">The time to round.</param>
+    /// <returns>A <see cref="TimeOnly"/> instance representing the rounded time.</returns>
     private static TimeOnly GetRoundedTime(TimeOnly time)
     {
         var tempRoundedMinutes = (int)(5 * Math.Round(time.Minute / 5.0));
@@ -44,9 +58,21 @@ class LbTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
         return new(roundedHours, roundedMinutes);
     }
 
+    /// <summary>
+    /// Gets the minute expression for the specified minute value.
+    /// </summary>
+    /// <param name="minute">The minute value.</param>
+    /// <param name="nextWord">An optional word to append after the minute expression.</param>
+    /// <returns>A formatted string representing the minute expression.</returns>
     private static string GetMinuteExpression(int minute, string nextWord = "")
         => GetFormattedExpression(minute, nextWord);
 
+    /// <summary>
+    /// Gets the hour expression for the specified hour value.
+    /// </summary>
+    /// <param name="hour">The hour value.</param>
+    /// <param name="nextWord">An optional word to append after the hour expression.</param>
+    /// <returns>A formatted string representing the hour expression.</returns>
     private static string GetHourExpression(int hour, string nextWord = "")
     {
         var normalizedHour = hour % 12;
@@ -55,6 +81,12 @@ class LbTimeOnlyToClockNotationConverter : ITimeOnlyToClockNotationConverter
         return GetFormattedExpression(hourExpression, nextWord);
     }
 
+    /// <summary>
+    /// Formats the specified number into a string expression.
+    /// </summary>
+    /// <param name="number">The number to format.</param>
+    /// <param name="nextWord">An optional word to append after the number expression.</param>
+    /// <returns>A formatted string representing the number expression.</returns>
     private static string GetFormattedExpression(int number, string nextWord) =>
         (number switch
         {

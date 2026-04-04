@@ -1,7 +1,7 @@
 namespace Humanizer;
 
 /// <summary>
-/// Humanizes TimeSpan into human readable form
+/// Humanizes TimeSpan into human readable form.
 /// </summary>
 public static class TimeSpanHumanizeExtensions
 {
@@ -14,18 +14,21 @@ public static class TimeSpanHumanizeExtensions
     /// <summary>
     /// Turns a TimeSpan into a human readable form. E.g. 1 day.
     /// </summary>
-    /// <param name="precision">The maximum number of time units to return. Defaulted is 1 which means the largest unit is returned</param>
+    /// <param name="timeSpan">The TimeSpan to humanize.</param>
+    /// <param name="precision">The maximum number of time units to return. Defaulted is 1 which means the largest unit is returned.</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
-    /// <param name="maxUnit">The maximum unit of time to output. The default value is <see cref="TimeUnit.Week"/>. The time units <see cref="TimeUnit.Month"/> and <see cref="TimeUnit.Year"/> will give approximations for time spans bigger 30 days by calculating with 365.2425 days a year and 30.4369 days a month.</param>
+    /// <param name="maxUnit">The maximum unit of time to output. The default value is <see cref="TimeUnit.Week"/>. The time units <see cref="TimeUnit.Month"/> and <see cref="TimeUnit.Year"/> will give approximations for time spans bigger than 30 days by calculating with 365.2425 days a year and 30.4369 days a month.</param>
     /// <param name="minUnit">The minimum unit of time to output.</param>
     /// <param name="collectionSeparator">The separator to use when combining humanized time parts. If null, the default collection formatter for the current culture is used.</param>
     /// <param name="toWords">Uses words instead of numbers if true. E.g. one day.</param>
+    /// <returns>A human-readable string representation of the TimeSpan.</returns>
     public static string Humanize(this TimeSpan timeSpan, int precision = 1, CultureInfo? culture = null, TimeUnit maxUnit = TimeUnit.Week, TimeUnit minUnit = TimeUnit.Millisecond, string? collectionSeparator = ", ", bool toWords = false) =>
         Humanize(timeSpan, precision, false, culture, maxUnit, minUnit, collectionSeparator, toWords);
 
     /// <summary>
     /// Turns a TimeSpan into a human readable form. E.g. 1 day.
     /// </summary>
+    /// <param name="timeSpan">The TimeSpan to humanize.</param>
     /// <param name="precision">The maximum number of time units to return.</param>
     /// <param name="countEmptyUnits">Controls whether empty time units should be counted towards maximum number of time units. Leading empty time units never count.</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
@@ -33,6 +36,7 @@ public static class TimeSpanHumanizeExtensions
     /// <param name="minUnit">The minimum unit of time to output.</param>
     /// <param name="collectionSeparator">The separator to use when combining humanized time parts. If null, the default collection formatter for the current culture is used.</param>
     /// <param name="toWords">Uses words instead of numbers if true. E.g. one day.</param>
+    /// <returns>A human-readable string representation of the TimeSpan.</returns>
     public static string Humanize(this TimeSpan timeSpan, int precision, bool countEmptyUnits, CultureInfo? culture = null, TimeUnit maxUnit = TimeUnit.Week, TimeUnit minUnit = TimeUnit.Millisecond, string? collectionSeparator = ", ", bool toWords = false)
     {
         var timeParts = CreateTheTimePartsWithUpperAndLowerLimits(timeSpan, culture, maxUnit, minUnit, toWords);
@@ -42,13 +46,13 @@ public static class TimeSpanHumanizeExtensions
     }
 
     /// <summary>
-    /// Turns a TimeSpan into an age expression, e.g. "40 years old"
+    /// Turns a TimeSpan into an age expression, e.g. "40 years old".
     /// </summary>
-    /// <param name="timeSpan">Elapsed time</param>
+    /// <param name="timeSpan">Elapsed time.</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
     /// <param name="maxUnit">The maximum unit of time to output. The default value is <see cref="TimeUnit.Year"/>.</param>
     /// <param name="toWords">Uses words instead of numbers if true. E.g. "forty years old".</param>
-    /// <returns>Age expression in the given culture/language</returns>
+    /// <returns>Age expression in the given culture/language.</returns>
     public static string ToAge(this TimeSpan timeSpan, CultureInfo? culture = null, TimeUnit maxUnit = TimeUnit.Year, bool toWords = false)
     {
         var timeSpanExpression = timeSpan.Humanize(culture: culture, maxUnit: maxUnit, toWords: toWords);
@@ -171,7 +175,7 @@ public static class TimeSpanHumanizeExtensions
             }
             catch
             {
-                //To be implemented so that TimeSpanHumanize method accepts double type as unit
+                // To be implemented so that TimeSpanHumanize method accepts double type as unit
                 return 0;
             }
         }

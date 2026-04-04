@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts cardinal numbers to their Romanian textual representation.
+/// </summary>
 class RomanianCardinalNumberConverter
 {
     /// <summary>
@@ -91,6 +94,12 @@ class RomanianCardinalNumberConverter
         More = 4
     }
 
+    /// <summary>
+    /// Converts a given integer number to its Romanian textual representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Romanian textual representation of the number.</returns>
     public string Convert(int number, GrammaticalGender gender)
     {
         if (number == 0)
@@ -135,7 +144,7 @@ class RomanianCardinalNumberConverter
     }
 
     /// <summary>
-    /// Splits a number into a sequence of three-digits numbers,
+    /// Splits a number into a sequence of three-digit numbers,
     /// starting from units, then thousands, millions, and so on.
     /// </summary>
     /// <param name="number">The number to split.</param>
@@ -161,6 +170,7 @@ class RomanianCardinalNumberConverter
     /// During number conversion to text, finds out the converter
     /// to use for the next three-digit set.
     /// </summary>
+    /// <param name="currentSet">The current three-digit set being processed.</param>
     /// <returns>The next conversion function to use.</returns>
     Func<int, GrammaticalGender, string>? GetNextPartConverter(ThreeDigitSets currentSet) =>
         currentSet switch
@@ -170,7 +180,7 @@ class RomanianCardinalNumberConverter
             ThreeDigitSets.Millions => MillionsConverter,
             ThreeDigitSets.Billions => BillionsConverter,
             ThreeDigitSets.More => null,
-            _ => throw new ArgumentOutOfRangeException("Unknow ThreeDigitSet: " + currentSet)
+            _ => throw new ArgumentOutOfRangeException("Unknown ThreeDigitSet: " + currentSet)
         };
 
     /// <summary>
@@ -224,6 +234,12 @@ class RomanianCardinalNumberConverter
         return words;
     }
 
+    /// <summary>
+    /// Gets the appropriate part of the text based on the grammatical gender.
+    /// </summary>
+    /// <param name="multiGenderPart">The multi-gender part of the text.</param>
+    /// <param name="gender">The grammatical gender to consider.</param>
+    /// <returns>The part of the text corresponding to the specified gender.</returns>
     static string GetPartByGender(string multiGenderPart, GrammaticalGender gender)
     {
         if (multiGenderPart.Contains('|'))
@@ -245,9 +261,19 @@ class RomanianCardinalNumberConverter
         return multiGenderPart;
     }
 
+    /// <summary>
+    /// Determines if the given number is above 20.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <returns>True if the number is 20 or above; otherwise, false.</returns>
     static bool IsAbove20(int number) =>
         number >= 20;
 
+    /// <summary>
+    /// Converts hundreds to text.
+    /// </summary>
+    /// <param name="hundreds">The hundreds digit to convert.</param>
+    /// <returns>The text representation of the hundreds.</returns>
     string HundredsToText(int hundreds)
     {
         if (hundreds == 0)

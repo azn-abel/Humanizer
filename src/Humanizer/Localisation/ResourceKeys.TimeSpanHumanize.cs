@@ -3,18 +3,23 @@
 public partial class ResourceKeys
 {
     /// <summary>
-    /// Encapsulates the logic required to get the resource keys for TimeSpan.Humanize
+    /// Encapsulates the logic required to get the resource keys for TimeSpan.Humanize.
     /// Examples: TimeSpanHumanize_SingleMinute, TimeSpanHumanize_MultipleHours.
     /// </summary>
     public static class TimeSpanHumanize
     {
         /// <summary>
-        /// Generates Resource Keys according to convention.
+        /// Generates Resource Keys according to convention based on the specified time unit and count.
         /// </summary>
-        /// <param name="unit">Time unit, <see cref="TimeUnit"/>.</param>
-        /// <param name="count">Number of units, default is One.</param>
-        /// <param name="toWords">Result to words, default is false.</param>
-        /// <returns>Resource key, like TimeSpanHumanize_SingleMinute</returns>
+        /// <param name="unit">The time unit for which the resource key is generated, <see cref="TimeUnit"/>.</param>
+        /// <param name="count">The number of units, default is One.</param>
+        /// <param name="toWords">Indicates whether the result should be converted to words, default is false.</param>
+        /// <returns>
+        /// A string representing the resource key, such as TimeSpanHumanize_SingleMinute or TimeSpanHumanize_MultipleHours.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Thrown when the <paramref name="unit"/> is not a valid <see cref="TimeUnit"/>.
+        /// </exception>
         public static string GetResourceKey(TimeUnit unit, int count = 1, bool toWords = false)
         {
             ValidateRange(count);

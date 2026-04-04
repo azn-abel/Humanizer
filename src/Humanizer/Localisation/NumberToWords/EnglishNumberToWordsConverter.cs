@@ -1,20 +1,57 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their English word representation.
+/// </summary>
 class EnglishNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of unit numbers to their word representation.
+    /// </summary>
     static readonly string[] UnitsMap = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+    
+    /// <summary>
+    /// The mapping of ordinal unit numbers to their word representation.
+    /// </summary>
     static readonly string[] UnitsMapTh = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"];
+    
+    /// <summary>
+    /// The mapping of tens numbers to their word representation.
+    /// </summary>
     static readonly string[] TensMap = ["zero", "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 
+    /// <summary>
+    /// Converts a number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number) =>
         Convert(number, false);
 
+    /// <summary>
+    /// Converts a number to its word representation, with an option to include "and".
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="addAnd">Indicates whether to include "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number, bool addAnd = true) =>
         Convert(number, false, addAnd);
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         Convert(number, true);
 
+    /// <summary>
+    /// Converts a number to its word representation, with options for ordinal and "and".
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="addAnd">Indicates whether to include "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     string Convert(long number, bool isOrdinal, bool addAnd = true)
     {
         if (number == 0)
@@ -47,6 +84,15 @@ class EnglishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Collects parts of the number in word form for large values.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="divisor">The divisor for the current part.</param>
+    /// <param name="word">The word representation for the current part.</param>
+    /// <param name="ordinal">The ordinal representation for the current part.</param>
     static void CollectParts(List<string> parts, ref long number, bool isOrdinal, long divisor, string word, string ordinal)
     {
         var result = number / divisor;
@@ -61,6 +107,13 @@ class EnglishNumberToWordsConverter : GenderlessNumberToWordsConverter
         parts.Add(number == 0 && isOrdinal ? ordinal : word);
     }
 
+    /// <summary>
+    /// Collects parts of the number in word form for values under one thousand.
+    /// </summary>
+    /// <param name="parts">The list to collect parts into.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="addAnd">Indicates whether to include "and" in the output.</param>
     static void CollectPartsUnderAThousand(List<string> parts, long number, bool isOrdinal = false, bool addAnd = true)
     {
         if (number >= 100)
@@ -99,9 +152,20 @@ class EnglishNumberToWordsConverter : GenderlessNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Gets the unit value in word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The word representation of the unit value.</returns>
     static string GetUnitValue(long number, bool isOrdinal) =>
         isOrdinal ? UnitsMapTh[number] : UnitsMap[number];
 
+    /// <summary>
+    /// Converts a number to its tuple word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The tuple word representation of the number.</returns>
     public override string ConvertToTuple(int number) =>
         number switch
         {

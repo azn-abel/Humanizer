@@ -1,7 +1,7 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Humanizes DateTime into human readable sentence
+/// Humanizes DateTime into human readable sentence.
 /// </summary>
 public static class DateToOrdinalWordsExtensions
 {

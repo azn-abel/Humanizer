@@ -1,7 +1,16 @@
 namespace Humanizer;
 
+/// <summary>
+/// Registry for number to words converters, allowing for localization of number representations.
+/// </summary>
 class NumberToWordsConverterRegistry : LocaliserRegistry<INumberToWordsConverter>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NumberToWordsConverterRegistry"/> class.
+    /// </summary>
+    /// <remarks>
+    /// The constructor registers various number to words converters for different languages.
+    /// </remarks>
     public NumberToWordsConverterRegistry()
         : base(_ => new EnglishNumberToWordsConverter())
     {

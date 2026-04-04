@@ -1,7 +1,7 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// ApplyCase method to allow changing the case of a sentence easily
+/// Provides extension methods for transforming the casing of strings.
 /// </summary>
 public static class CasingExtensions
 {
