@@ -1,17 +1,17 @@
 namespace Humanizer;
 
 /// <summary>
-/// Style for the cardinal direction humanization
+/// Style for the cardinal direction humanization.
 /// </summary>
 public enum HeadingStyle
 {
     /// <summary>
-    /// Returns an abbreviated format
+    /// Returns an abbreviated format.
     /// </summary>
     Abbreviated,
 
     /// <summary>
-    /// Returns the full format
+    /// Returns the full format.
     /// </summary>
     Full
 }
@@ -32,10 +32,10 @@ public static class HeadingExtensions
     ///
     /// This representation has a maximum deviation of 11.25 degrees.
     /// </summary>
-    /// <returns>A textual representation of the heading</returns>
-    /// <param name="heading">The heading value</param>
-    /// <param name="style">Whether to return a short result or not. <see cref="HeadingStyle"/></param>
-    /// <param name="culture">The culture to return the textual representation in</param>
+    /// <param name="heading">The heading value.</param>
+    /// <param name="style">Whether to return a short result or not. <see cref="HeadingStyle"/>.</param>
+    /// <param name="culture">The culture to return the textual representation in.</param>
+    /// <returns>A textual representation of the heading.</returns>
     public static string ToHeading(this double heading, HeadingStyle style = HeadingStyle.Abbreviated, CultureInfo? culture = null)
     {
         var val = (int)(heading / 22.5 + .5);
@@ -53,6 +53,7 @@ public static class HeadingExtensions
     /// This representation has a maximum deviation of 22.5 degrees.
     /// </summary>
     /// <returns>The heading arrow.</returns>
+    /// <param name="heading">The heading value.</param>
     public static char ToHeadingArrow(this double heading)
     {
         var val = (int)(heading / 45 + .5);
@@ -63,7 +64,7 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the short textual representation of the heading.
     /// </summary>
-    /// <param name="heading">The short textual representation of a heading</param>
+    /// <param name="heading">The short textual representation of a heading.</param>
     /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromAbbreviatedHeading(this string heading) =>
         heading.FromAbbreviatedHeading(null);
@@ -71,8 +72,8 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the short textual representation of the heading.
     /// </summary>
-    /// <param name="heading">The short textual representation of a heading</param>
-    /// <param name="culture">The culture of the heading</param>
+    /// <param name="heading">The short textual representation of a heading.</param>
+    /// <param name="culture">The culture of the heading.</param>
     /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromAbbreviatedHeading(this string heading, CultureInfo? culture = null)
     {
@@ -96,6 +97,8 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the heading arrow.
     /// </summary>
+    /// <param name="heading">The heading arrow character.</param>
+    /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromHeadingArrow(this char heading)
     {
         var index = Array.IndexOf(HeadingArrows, heading);
@@ -111,6 +114,8 @@ public static class HeadingExtensions
     /// <summary>
     /// Returns a heading based on the heading arrow.
     /// </summary>
+    /// <param name="heading">The heading arrow as a string.</param>
+    /// <returns>The heading. -1 if the heading could not be parsed.</returns>
     public static double FromHeadingArrow(this string heading)
     {
         ArgumentNullException.ThrowIfNull(heading);

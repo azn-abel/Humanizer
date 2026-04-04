@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts English words representing numbers into their numeric form.
+/// </summary>
 internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberConverter
 {
     private const string OrdinalSuffixPattern = @"\b(\d+)(st|nd|rd|th)\b";
@@ -8,10 +11,18 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
     [GeneratedRegex(OrdinalSuffixPattern)]
     private static partial Regex OrdinalSuffixRegexGenerated();
     
+    /// <summary>
+    /// Gets the generated regular expression for matching ordinal suffixes.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> that matches ordinal suffixes.</returns>
     private static Regex OrdinalSuffixRegex() => OrdinalSuffixRegexGenerated();
 #else
     private static readonly Regex OrdinalSuffixRegexField = new(OrdinalSuffixPattern, RegexOptions.Compiled);
 
+    /// <summary>
+    /// Gets the compiled regular expression for matching ordinal suffixes.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> that matches ordinal suffixes.</returns>
     private static Regex OrdinalSuffixRegex() => OrdinalSuffixRegexField;
 #endif
 
@@ -38,6 +49,12 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         {"eightieth",80}, {"ninetieth",90}, {"hundredth",100}, {"thousandth",1000}
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts the specified words into a numeric value.
+    /// </summary>
+    /// <param name="words">The words representing a number.</param>
+    /// <returns>The numeric value represented by the words.</returns>
+    /// <exception cref="ArgumentException">Thrown when the words cannot be recognized as a number.</exception>
     public override int Convert(string words)
     {
         if (!TryConvert(words, out var result, out var unrecognizedword))
@@ -48,8 +65,22 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         return result;
     }
 
+    /// <summary>
+    /// Tries to convert the specified words into a numeric value.
+    /// </summary>
+    /// <param name="words">The words representing a number.</param>
+    /// <param name="result">The resulting numeric value if the conversion is successful.</param>
+    /// <returns><c>true</c> if the conversion was successful; otherwise, <c>false</c>.</returns>
     public override bool TryConvert(string words, out int result) => TryConvert(words, out result, out _);
 
+    /// <summary>
+    /// Tries to convert the specified words into a numeric value and provides information about unrecognized words.
+    /// </summary>
+    /// <param name="words">The words representing a number.</param>
+    /// <param name="parsedValue">The resulting numeric value if the conversion is successful.</param>
+    /// <param name="unrecognizedWord">The unrecognized word if the conversion fails; otherwise, <c>null</c>.</param>
+    /// <returns><c>true</c> if the conversion was successful; otherwise, <c>false</c>.</returns>
+    /// <exception cref="ArgumentException">Thrown when the input words are empty.</exception>
     public override bool TryConvert(string words, out int parsedValue, out string? unrecognizedWord)
     {
         if (string.IsNullOrWhiteSpace(words))
@@ -96,6 +127,13 @@ internal partial class EnglishWordsToNumberConverter : GenderlessWordsToNumberCo
         return false;
     }
 
+    /// <summary>
+    /// Tries to convert the specified words into a numeric value.
+    /// </summary>
+    /// <param name="words">The words representing a number.</param>
+    /// <param name="result">The resulting numeric value if the conversion is successful.</param>
+    /// <param name="unrecognizedWord">The unrecognized word if the conversion fails; otherwise, <c>null</c>.</param>
+    /// <returns><c>true</c> if the conversion was successful; otherwise, <c>false</c>.</returns>
     private static bool TryConvertWordsToNumber(string words, out int result, out string? unrecognizedWord)
     {
         var wordsArray = words.Split(' ', StringSplitOptions.RemoveEmptyEntries);

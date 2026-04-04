@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts Arabic numbers to their corresponding words representation.
+/// </summary>
 class ArabicNumberToWordsConverter :
     GenderedNumberToWordsConverter
 {
@@ -14,6 +17,14 @@ class ArabicNumberToWordsConverter :
 
     static readonly string[] FeminineOnesGroup = ["", "واحدة", "اثنتان", "ثلاث", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر", "إحدى عشرة", "اثنتا عشرة", "ثلاث عشرة", "أربع عشرة", "خمس عشرة", "ست عشرة", "سبع عشرة", "ثمان عشرة", "تسع عشرة"];
 
+    /// <summary>
+    /// Converts a number to its Arabic words representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The Arabic words representation of the number.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the number is less than <c>long.MinValue</c> or greater than <c>long.MaxValue</c>.</exception>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -224,6 +235,12 @@ class ArabicNumberToWordsConverter :
         },
     };
 
+    /// <summary>
+    /// Converts a number to its Arabic ordinal words representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The Arabic ordinal words representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 0)

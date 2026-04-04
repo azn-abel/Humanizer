@@ -1,9 +1,9 @@
-﻿#if NET6_0_OR_GREATER
+#if NET6_0_OR_GREATER
 
 namespace Humanizer;
 
 /// <summary>
-/// Humanizes TimeOnly into human readable sentence
+/// Provides extension methods to humanize <see cref="TimeOnly"/> into human-readable clock notation.
 /// </summary>
 public static class TimeOnlyToClockNotationExtensions
 {
@@ -11,7 +11,7 @@ public static class TimeOnlyToClockNotationExtensions
     /// Converts a <see cref="TimeOnly"/> value to its clock notation string representation
     /// (e.g., "three o'clock", "half past four", "quarter to six").
     /// </summary>
-    /// <param name="input">The time to be converted to clock notation.</param>
+    /// <param name="input">The <see cref="TimeOnly"/> time to be converted to clock notation.</param>
     /// <param name="roundToNearestFive">
     /// Specifies whether and how to round the minutes. Default is <see cref="ClockNotationRounding.None"/>.
     /// - <see cref="ClockNotationRounding.None"/>: Use exact minutes

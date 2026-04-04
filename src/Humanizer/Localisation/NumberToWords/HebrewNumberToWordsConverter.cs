@@ -1,5 +1,8 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Hebrew word representation.
+/// </summary>
 class HebrewNumberToWordsConverter(CultureInfo culture) :
     GenderedNumberToWordsConverter(GrammaticalGender.Feminine)
 {
@@ -7,6 +10,10 @@ class HebrewNumberToWordsConverter(CultureInfo culture) :
     static readonly string[] UnitsMasculine = ["אפס", "אחד", "שניים", "שלושה", "ארבעה", "חמישה", "שישה", "שבעה", "שמונה", "תשעה", "עשרה"];
     static readonly string[] TensUnit = ["עשר", "עשרים", "שלושים", "ארבעים", "חמישים", "שישים", "שבעים", "שמונים", "תשעים"];
 
+    /// <summary>
+    /// Attribute to describe a group of numbers.
+    /// </summary>
+    /// <param name="description">The description of the group.</param>
     [AttributeUsage(AttributeTargets.Field)]
     class DescriptionAttribute(string description) :
         Attribute
@@ -14,18 +21,42 @@ class HebrewNumberToWordsConverter(CultureInfo culture) :
         public string Description { get; set; } = description;
     }
 
+    /// <summary>
+    /// Represents the groups of numbers used in conversion.
+    /// </summary>
     enum Group
     {
+        /// <summary>
+        /// Represents hundreds (100).
+        /// </summary>
         Hundreds = 100,
+
+        /// <summary>
+        /// Represents thousands (1000).
+        /// </summary>
         Thousands = 1000,
 
+        /// <summary>
+        /// Represents millions (1,000,000).
+        /// </summary>
         [Description("מיליון")]
         Millions = 1000000,
 
+        /// <summary>
+        /// Represents billions (1,000,000,000).
+        /// </summary>
         [Description("מיליארד")]
         Billions = 1000000000
     }
 
+    /// <summary>
+    /// Converts a number to its Hebrew word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The Hebrew word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is outside the range of int.</exception>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -114,9 +145,21 @@ class HebrewNumberToWordsConverter(CultureInfo culture) :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Hebrew.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal representation of the number in Hebrew.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender) =>
         number.ToString(culture);
 
+    /// <summary>
+    /// Converts a large number (million and above) to its Hebrew word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="group">The group of the number (e.g., millions, billions).</param>
+    /// <param name="parts">The list of parts to which the converted number will be added.</param>
     void ToBigNumber(int number, Group group, List<string> parts)
     {
         // Big numbers (million and above) always use the masculine form
@@ -135,6 +178,11 @@ class HebrewNumberToWordsConverter(CultureInfo culture) :
         parts.Add(group.Humanize());
     }
 
+    /// <summary>
+    /// Converts a number in the thousands range to its Hebrew word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="parts">The list of parts to which the converted number will be added.</param>
     void ToThousands(int number, List<string> parts)
     {
         var thousands = number / (int)Group.Thousands;
@@ -161,6 +209,11 @@ class HebrewNumberToWordsConverter(CultureInfo culture) :
         }
     }
 
+    /// <summary>
+    /// Converts a number in the hundreds range to its Hebrew word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="parts">The list of parts to which the converted number will be added.</param>
     static void ToHundreds(int number, List<string> parts)
     {
         // For hundreds, Hebrew is using the feminine form

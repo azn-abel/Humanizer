@@ -1,26 +1,49 @@
-﻿namespace Humanizer;
-
-class HebrewFormatter(CultureInfo culture) :
-    DefaultFormatter(culture)
+﻿namespace Humanizer
 {
-    const string DualPostfix = "_Dual";
-    const string PluralPostfix = "_Plural";
-
-    protected override string GetResourceKey(string resourceKey, int number)
+    /// <summary>
+    /// Provides formatting for Hebrew localization.
+    /// </summary>
+    class HebrewFormatter : DefaultFormatter
     {
-        //In Hebrew pluralization 2 entities gets a different word.
-        if (number == 2)
+        private const string DualPostfix = "_Dual";
+        private const string PluralPostfix = "_Plural";
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HebrewFormatter"/> class.
+        /// </summary>
+        /// <param name="culture">The culture information associated with the formatter.</param>
+        public HebrewFormatter(CultureInfo culture) : base(culture)
         {
-            return resourceKey + DualPostfix;
         }
 
-        //In Hebrew pluralization entities where the count is between 3 and 10 gets a different word.
-        //See http://lib.cet.ac.il/pages/item.asp?item=21585 for explanation
-        if (number is >= 3 and <= 10)
+        /// <summary>
+        /// Gets the resource key based on the number for Hebrew pluralization rules.
+        /// </summary>
+        /// <param name="resourceKey">The base resource key.</param>
+        /// <param name="number">The number to determine the appropriate resource key.</param>
+        /// <returns>
+        /// The modified resource key based on the number provided.
+        /// </returns>
+        /// <remarks>
+        /// In Hebrew pluralization, the word used for 2 entities is different from that used for other counts.
+        /// For counts between 3 and 10, a different word is also used.
+        /// </remarks>
+        protected override string GetResourceKey(string resourceKey, int number)
         {
-            return resourceKey + PluralPostfix;
-        }
+            // In Hebrew pluralization 2 entities gets a different word.
+            if (number == 2)
+            {
+                return resourceKey + DualPostfix;
+            }
 
-        return resourceKey;
+            // In Hebrew pluralization entities where the count is between 3 and 10 gets a different word.
+            // See http://lib.cet.ac.il/pages/item.asp?item=21585 for explanation
+            if (number is >= 3 and <= 10)
+            {
+                return resourceKey + PluralPostfix;
+            }
+
+            return resourceKey;
+        }
     }
 }

@@ -1,14 +1,38 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Tamil word representation.
+/// </summary>
 class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of unit values in Tamil.
+    /// </summary>
     static readonly string[] UnitsMap = ["சுழியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது", "பத்து", "பதினொன்று", "பனிரெண்டு", "பதிமூன்று", "பதினான்கு", "பதினைந்து", "பதினாறு", "பதினேழு", "பதினெட்டு", "பத்தொன்பது"];
+
+    /// <summary>
+    /// The mapping of tens values in Tamil.
+    /// </summary>
     static readonly string[] TensMap = ["சுழியம்", "பத்து", "இருப", "முப்ப", "நாற்ப", "ஐம்ப", "அறுப", "எழுப", "எண்ப", "தொண்ணூ"];
+
+    /// <summary>
+    /// The mapping of hundreds values in Tamil.
+    /// </summary>
     static readonly string[] HundredsMap = ["நூ", "இருநூ", "முன்னூ", "நானூ", "ஐந்நூ", "அறுநூ", "எழுநூ", "எண்ணூ", "தொள்ளாயிர"];
+
+    /// <summary>
+    /// The mapping of thousands values in Tamil.
+    /// </summary>
     static readonly string[] ThousandsMap = ["ஆ", "இரண்டா", "மூன்றா", "நான்கா", "ஐந்தா", "ஆறா", "ஏழா", "எட்டா", "ஒன்பதா", "பத்தா", "பதினொன்றா", "பனிரெண்டா", "பதிமூன்றா", "பதினான்கா", "பதினைந்தா", "பதினாறா", "பதினேழா", "பதினெட்டா", "பத்தொன்பதா"];
 
+    /// <summary>
+    /// The mapping of lakh values in Tamil.
+    /// </summary>
     static readonly string[] LakhsMap = ["இலட்ச"];
 
+    /// <summary>
+    /// The exceptions for ordinal numbers in Tamil.
+    /// </summary>
     static readonly FrozenDictionary<long, string> OrdinalExceptions = new Dictionary<long, string>
     {
         {
@@ -37,12 +61,28 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number) =>
         ConvertImpl(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         ConvertImpl(number, true);
 
+    /// <summary>
+    /// Converts a number to its word representation, with an option for ordinal.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The word representation of the number.</returns>
     string ConvertImpl(long number, bool isOrdinal)
     {
         if (number == 0)
@@ -126,6 +166,12 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return toWords;
     }
 
+    /// <summary>
+    /// Gets the unit value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The unit value in words.</returns>
     static string GetUnitValue(long number, bool isOrdinal)
     {
         if (isOrdinal)
@@ -141,6 +187,13 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return UnitsMap[number];
     }
 
+    /// <summary>
+    /// Gets the tens value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <param name="isThousand">Indicates whether the value is part of a thousand.</param>
+    /// <returns>The tens value in words.</returns>
     static string GetTensValue(long number, bool isOrdinal, bool isThousand = false)
     {
         var local_word = "";
@@ -208,6 +261,12 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return local_word;
     }
 
+    /// <summary>
+    /// Gets the lakhs value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The lakhs value in words.</returns>
     static string GetLakhsValue(ref long number, bool isOrdinal)
     {
         var num_above_10 = number / 100000;
@@ -239,6 +298,11 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return local_word;
     }
 
+    /// <summary>
+    /// Gets the crores value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The crores value in words.</returns>
     static string GetCroresValue(ref long number)
     {
         var local_word = "";
@@ -291,6 +355,11 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return local_word;
     }
 
+    /// <summary>
+    /// Gets the thousands value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The thousands value in words.</returns>
     static string GetThousandsValue(ref long number)
     {
         var num_above_10 = number / 1000;
@@ -327,6 +396,11 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return local_word;
     }
 
+    /// <summary>
+    /// Gets the hundreds value in words.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The hundreds value in words.</returns>
     static string GetHundredsValue(ref long number)
     {
         var local_word = HundredsMap[number / 100 - 1];
@@ -355,6 +429,11 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return local_word;
     }
 
+    /// <summary>
+    /// Removes the prefix "one" from the word representation if present.
+    /// </summary>
+    /// <param name="toWords">The word representation to modify.</param>
+    /// <returns>The modified word representation.</returns>
     static string RemoveOnePrefix(string toWords)
     {
         // one hundred => hundredth
@@ -366,6 +445,12 @@ class TamilNumberToWordsConverter : GenderlessNumberToWordsConverter
         return toWords;
     }
 
+    /// <summary>
+    /// Checks if the number has an exception in the ordinal mapping.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <param name="words">The corresponding words if an exception exists.</param>
+    /// <returns>True if an exception exists; otherwise, false.</returns>
     static bool ExceptionNumbersToWords(long number, [NotNullWhen(true)] out string? words) =>
         OrdinalExceptions.TryGetValue(number, out words);
 }

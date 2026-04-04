@@ -21,8 +21,9 @@ public static partial class EnglishArticle
     /// <summary>
     /// Removes the prefixed article and appends it to the same string.
     /// </summary>
-    /// <param name="items">The input array of strings</param>
-    /// <returns>Sorted string array</returns>
+    /// <param name="items">The input array of strings.</param>
+    /// <returns>Sorted string array with articles appended.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the input array is empty.</exception>
     public static string[] AppendArticlePrefix(string[] items)
     {
         if (items.Length == 0)
@@ -60,8 +61,8 @@ public static partial class EnglishArticle
     /// <summary>
     /// Removes the previously appended article and prepends it to the same string.
     /// </summary>
-    /// <param name="appended">Sorted string array</param>
-    /// <returns>String array</returns>
+    /// <param name="appended">Sorted string array with articles appended.</param>
+    /// <returns>String array with articles prepended.</returns>
     public static string[] PrependArticleSuffix(string[] appended)
     {
         var inserted = new string[appended.Length];
@@ -110,6 +111,13 @@ public static partial class EnglishArticle
         return inserted;
     }
 
+    /// <summary>
+    /// Rearranges the article in the given item string.
+    /// </summary>
+    /// <param name="item">The original string item.</param>
+    /// <param name="suffixLength">The length of the suffix (article) to be rearranged.</param>
+    /// <param name="totalLength">The total length of the suffix including the space.</param>
+    /// <returns>The rearranged string with the article prepended.</returns>
     static string RearrangeArticle(string item, int suffixLength, int totalLength)
     {
 #if NET6_0_OR_GREATER

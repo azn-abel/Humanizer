@@ -1,18 +1,18 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Can truncate a string.
+/// Provides functionality to truncate a string.
 /// </summary>
 public interface ITruncator
 {
     /// <summary>
-    /// Truncate a string
+    /// Truncates a string to a specified length, appending a truncation string if necessary.
     /// </summary>
-    /// <param name="value">The string to truncate</param>
-    /// <param name="length">The length to truncate to</param>
-    /// <param name="truncationString">The string used to truncate with</param>
-    /// <param name="truncateFrom">The enum value used to determine from where to truncate the string</param>
-    /// <returns>The truncated string</returns>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="length">The maximum length of the truncated string.</param>
+    /// <param name="truncationString">The string to append when truncating, if the original string exceeds the specified length.</param>
+    /// <param name="truncateFrom">Specifies the direction from which to truncate the string.</param>
+    /// <returns>The truncated string, or null if the input string is null.</returns>
     [return: NotNullIfNotNull(nameof(value))]
     string? Truncate(string? value, int length, string? truncationString, TruncateFrom truncateFrom = TruncateFrom.Right);
 }

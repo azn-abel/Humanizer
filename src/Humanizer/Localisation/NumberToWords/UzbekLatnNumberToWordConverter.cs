@@ -1,12 +1,31 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Uzbek (Latin script).
+/// </summary>
 class UzbekLatnNumberToWordConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of unit numbers to their word representations.
+    /// </summary>
     static readonly string[] UnitsMap = ["nol", "bir", "ikki", "uch", "to`rt", "besh", "olti", "yetti", "sakkiz", "to`qqiz"];
+    
+    /// <summary>
+    /// The mapping of tens numbers to their word representations.
+    /// </summary>
     static readonly string[] TensMap = ["nol", "o`n", "yigirma", "o`ttiz", "qirq", "ellik", "oltmish", "yetmish", "sakson", "to`qson"];
 
+    /// <summary>
+    /// The suffixes used for ordinal numbers.
+    /// </summary>
     static readonly string[] OrdinalSuffixes = ["inchi", "nchi"];
 
+    /// <summary>
+    /// Converts a long integer to its word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is outside the range of int.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -23,6 +42,12 @@ class UzbekLatnNumberToWordConverter : GenderlessNumberToWordsConverter
         return Convert(number, true);
     }
 
+    /// <summary>
+    /// Converts an integer to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="checkForHundredRule">A flag indicating whether to check for the hundred rule.</param>
+    /// <returns>The word representation of the number.</returns>
     static string Convert(int number, bool checkForHundredRule)
     {
         if (number == 0)
@@ -79,6 +104,11 @@ class UzbekLatnNumberToWordConverter : GenderlessNumberToWordsConverter
             .Trim();
     }
 
+    /// <summary>
+    /// Converts an integer to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);

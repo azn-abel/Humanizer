@@ -3,16 +3,23 @@
 public partial class ResourceKeys
 {
     /// <summary>
-    /// Encapsulates the logic required to get the resource keys for TimeUnit.ToSymbol
+    /// Encapsulates the logic required to get the resource keys for TimeUnit.ToSymbol.
     /// </summary>
     public static class TimeUnitSymbol
     {
         /// <summary>
         /// Generates Resource Keys according to convention.
-        /// Examples: TimeUnit_Minute, TimeUnit_Hour.
         /// </summary>
-        /// <param name="unit">Time unit, <see cref="TimeUnit"/>.</param>
-        /// <returns>Resource key, like TimeSpanHumanize_SingleMinute</returns>
+        /// <remarks>
+        /// Examples: TimeUnit_Minute, TimeUnit_Hour.
+        /// </remarks>
+        /// <param name="unit">The time unit for which to generate the resource key, <see cref="TimeUnit"/>.</param>
+        /// <returns>
+        /// A string representing the resource key, like TimeSpanHumanize_SingleMinute.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Thrown when the provided <paramref name="unit"/> is not a valid <see cref="TimeUnit"/>.
+        /// </exception>
         public static string GetResourceKey(TimeUnit unit) =>
             unit switch
             {

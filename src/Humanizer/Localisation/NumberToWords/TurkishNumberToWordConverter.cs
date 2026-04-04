@@ -1,11 +1,24 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Turkish word representation.
+/// </summary>
 class TurkishNumberToWordConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps single-digit numbers to their Turkish word equivalents.
+    /// </summary>
     static readonly string[] UnitsMap = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
+
+    /// <summary>
+    /// Maps tens to their Turkish word equivalents.
+    /// </summary>
     static readonly string[] TensMap = ["sıfır", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
 
+    /// <summary>
+    /// Maps characters to their ordinal suffixes in Turkish.
+    /// </summary>
     static readonly FrozenDictionary<char, string> OrdinalSuffix = new Dictionary<char, string>
     {
         {
@@ -34,6 +47,9 @@ class TurkishNumberToWordConverter :
         },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Maps characters to their tuple suffixes in Turkish.
+    /// </summary>
     static readonly FrozenDictionary<char, string> TupleSuffix = new Dictionary<char, string>
     {
         {
@@ -62,6 +78,11 @@ class TurkishNumberToWordConverter :
         },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a long integer to its Turkish word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Turkish word representation of the number.</returns>
     public override string Convert(long input)
     {
         var number = input;
@@ -137,6 +158,11 @@ class TurkishNumberToWordConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Converts an integer to its ordinal form in Turkish.
+    /// </summary>
+    /// <param name="number">The number to convert to ordinal.</param>
+    /// <returns>The Turkish ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = Convert(number);
@@ -165,6 +191,11 @@ class TurkishNumberToWordConverter :
         return $"{word}{wordSuffix}";
     }
 
+    /// <summary>
+    /// Converts an integer to its tuple form in Turkish.
+    /// </summary>
+    /// <param name="number">The number to convert to tuple.</param>
+    /// <returns>The Turkish tuple representation of the number.</returns>
     public override string ConvertToTuple(int number)
     {
         switch (number)

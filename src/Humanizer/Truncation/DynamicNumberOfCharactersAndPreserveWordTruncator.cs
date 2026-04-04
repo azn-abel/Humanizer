@@ -10,7 +10,14 @@ namespace Humanizer;
 /// </summary>
 public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
 {
-    [return: NotNullIfNotNull(nameof(value))]
+    /// <summary>
+    /// Truncates the specified string to a specified total length, preserving whole words.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The maximum number of letters or digits allowed in the truncated string.</param>
+    /// <param name="delimiter">The string to append if truncation occurs.</param>
+    /// <param name="truncateFrom">Specifies whether to truncate from the left or right.</param>
+    /// <returns>A truncated version of the input string, or the delimiter if no complete word fits.</returns>
     public string? Truncate(string? value, int totalLength, string? delimiter, TruncateFrom truncateFrom = TruncateFrom.Right)
     {
         if (value == null)
@@ -43,6 +50,13 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
             : TruncateLeft(value, totalLength, delimiter);
     }
 
+    /// <summary>
+    /// Truncates the specified string from the right side.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The maximum number of letters or digits allowed in the truncated string.</param>
+    /// <param name="delimiter">The string to append if truncation occurs.</param>
+    /// <returns>A truncated version of the input string from the right side.</returns>
     static string TruncateRight(string value, int totalLength, string delimiter)
     {
         var dLen = delimiter.Length;
@@ -132,6 +146,13 @@ public class DynamicNumberOfCharactersAndPreserveWordsTruncator : ITruncator
         return prefix + delimiter;
     }
 
+    /// <summary>
+    /// Truncates the specified string from the left side.
+    /// </summary>
+    /// <param name="value">The string to truncate.</param>
+    /// <param name="totalLength">The maximum number of letters or digits allowed in the truncated string.</param>
+    /// <param name="delimiter">The string to append if truncation occurs.</param>
+    /// <returns>A truncated version of the input string from the left side.</returns>
     static string TruncateLeft(string value, int totalLength, string delimiter)
     {
         var dLen = delimiter.Length;

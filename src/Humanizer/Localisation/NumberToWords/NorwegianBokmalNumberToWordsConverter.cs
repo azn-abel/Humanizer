@@ -1,41 +1,44 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Norwegian Bokmål word representation.
+/// </summary>
 class NorwegianBokmalNumberToWordsConverter : GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of unit numbers to their Norwegian Bokmål word representations.
+    /// </summary>
     static readonly string[] UnitsMap = ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv", "tretten", "fjorten", "femten", "seksten", "sytten", "atten", "nitten"];
+    
+    /// <summary>
+    /// A mapping of tens numbers to their Norwegian Bokmål word representations.
+    /// </summary>
     static readonly string[] TensMap = ["null", "ti", "tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number representations.
+    /// </summary>
     static readonly FrozenDictionary<int, string> OrdinalExceptions = new Dictionary<int, string>
     {
-        {
-            0, "nullte"
-        },
-        {
-            1, "første"
-        },
-        {
-            2, "andre"
-        },
-        {
-            3, "tredje"
-        },
-        {
-            4, "fjerde"
-        },
-        {
-            5, "femte"
-        },
-        {
-            6, "sjette"
-        },
-        {
-            11, "ellevte"
-        },
-        {
-            12, "tolvte"
-        }
+        { 0, "nullte" },
+        { 1, "første" },
+        { 2, "andre" },
+        { 3, "tredje" },
+        { 4, "fjerde" },
+        { 5, "femte" },
+        { 6, "sjette" },
+        { 11, "ellevte" },
+        { 12, "tolvte" }
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its word representation in Norwegian Bokmål.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is outside the range of int.</exception>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number is > int.MaxValue or < int.MinValue)
@@ -46,9 +49,22 @@ class NorwegianBokmalNumberToWordsConverter : GenderedNumberToWordsConverter
         return Convert((int)number, false, gender);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Norwegian Bokmål.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender) =>
         Convert(number, true, gender);
 
+    /// <summary>
+    /// Converts a number to its word representation in Norwegian Bokmål.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The word representation of the number.</returns>
     string Convert(int number, bool isOrdinal, GrammaticalGender gender)
     {
         if (number == 0)
@@ -155,6 +171,12 @@ class NorwegianBokmalNumberToWordsConverter : GenderedNumberToWordsConverter
         return toWords;
     }
 
+    /// <summary>
+    /// Gets the unit value in words for a given number.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The word representation of the unit value.</returns>
     static string GetUnitValue(int number, bool isOrdinal)
     {
         if (isOrdinal)
@@ -176,9 +198,23 @@ class NorwegianBokmalNumberToWordsConverter : GenderedNumberToWordsConverter
         return UnitsMap[number];
     }
 
+    /// <summary>
+    /// Checks if a number has an exception representation in words.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <param name="words">The word representation if it exists.</param>
+    /// <returns>True if the number has an exception representation; otherwise, false.</returns>
     static bool ExceptionNumbersToWords(int number, [NotNullWhen(true)] out string? words) =>
         OrdinalExceptions.TryGetValue(number, out words);
 
+    /// <summary>
+    /// Formats a part of the number in words based on its value.
+    /// </summary>
+    /// <param name="pluralFormat">The format string for plural representation.</param>
+    /// <param name="singular">The singular word representation.</param>
+    /// <param name="number">The number to format.</param>
+    /// <param name="postfixSpace">Indicates whether to add a space after the postfix.</param>
+    /// <returns>The formatted word representation of the part.</returns>
     string Part(string pluralFormat, string singular, int number, bool postfixSpace = false)
     {
         var postfix = postfixSpace ? " " : "";
