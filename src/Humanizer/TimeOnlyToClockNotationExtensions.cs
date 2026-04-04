@@ -3,7 +3,7 @@
 namespace Humanizer;
 
 /// <summary>
-/// Humanizes TimeOnly into human readable sentence
+/// Humanizes TimeOnly into human readable sentence.
 /// </summary>
 public static class TimeOnlyToClockNotationExtensions
 {
@@ -14,8 +14,8 @@ public static class TimeOnlyToClockNotationExtensions
     /// <param name="input">The time to be converted to clock notation.</param>
     /// <param name="roundToNearestFive">
     /// Specifies whether and how to round the minutes. Default is <see cref="ClockNotationRounding.None"/>.
-    /// - <see cref="ClockNotationRounding.None"/>: Use exact minutes
-    /// - <see cref="ClockNotationRounding.NearestFiveMinutes"/>: Round to nearest 5 minutes
+    /// - <see cref="ClockNotationRounding.None"/>: Use exact minutes.
+    /// - <see cref="ClockNotationRounding.NearestFiveMinutes"/>: Round to nearest 5 minutes.
     /// </param>
     /// <returns>
     /// A culture-specific string representation of the time in clock notation.

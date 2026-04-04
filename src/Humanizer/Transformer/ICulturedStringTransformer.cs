@@ -1,13 +1,15 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Can transform a string with the given culture
+/// Can transform a string with the given culture.
 /// </summary>
 public interface ICulturedStringTransformer : IStringTransformer
 {
     /// <summary>
-    /// Transform the input
+    /// Transforms the input string based on the specified culture.
     /// </summary>
-    /// <param name="input">String to be transformed</param>
+    /// <param name="input">The string to be transformed.</param>
+    /// <param name="culture">The culture information that influences the transformation.</param>
+    /// <returns>The transformed string.</returns>
     string Transform(string input, CultureInfo culture);
 }

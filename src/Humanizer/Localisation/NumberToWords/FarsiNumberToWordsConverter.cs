@@ -1,11 +1,30 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Farsi word representation.
+/// </summary>
 class FarsiNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The mapping of hundreds in Farsi.
+    /// </summary>
     static readonly string[] FarsiHundredsMap = ["صفر", "صد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد"];
+
+    /// <summary>
+    /// The mapping of tens in Farsi.
+    /// </summary>
     static readonly string[] FarsiTensMap = ["صفر", "ده", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
+
+    /// <summary>
+    /// The mapping of units in Farsi.
+    /// </summary>
     static readonly string[] FarsiUnitsMap = ["صفر", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده"];
 
+    /// <summary>
+    /// Converts a number to its Farsi word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Farsi word representation of the number.</returns>
     public override string Convert(long number)
     {
         if (number < 0)
@@ -67,6 +86,11 @@ class FarsiNumberToWordsConverter : GenderlessNumberToWordsConverter
         return string.Join(" و ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal Farsi word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Farsi word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         if (number == 1)

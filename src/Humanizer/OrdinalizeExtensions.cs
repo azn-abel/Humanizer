@@ -9,6 +9,7 @@ public static class OrdinalizeExtensions
     /// Turns a number into an ordinal string used to denote the position in an ordered sequence such as 1st, 2nd, 3rd, 4th.
     /// </summary>
     /// <param name="numberString">The number, in string, to be ordinalized</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this string numberString) =>
         Configurator.Ordinalizer.Convert(int.Parse(numberString), numberString);
 
@@ -33,6 +34,7 @@ public static class OrdinalizeExtensions
     /// </summary>
     /// <param name="numberString">The number, in string, to be ordinalized</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this string numberString, CultureInfo culture) =>
         Configurator.Ordinalizers.ResolveForCulture(culture).Convert(int.Parse(numberString, culture), numberString);
 
@@ -61,6 +63,7 @@ public static class OrdinalizeExtensions
     /// </summary>
     /// <param name="numberString">The number, in string, to be ordinalized</param>
     /// <param name="gender">The grammatical gender to use for output words</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this string numberString, GrammaticalGender gender) =>
         Configurator.Ordinalizer.Convert(int.Parse(numberString), numberString, gender);
 
@@ -92,6 +95,7 @@ public static class OrdinalizeExtensions
     /// <param name="numberString">The number, in string, to be ordinalized</param>
     /// <param name="gender">The grammatical gender to use for output words</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this string numberString, GrammaticalGender gender, CultureInfo culture) =>
         Configurator.Ordinalizers.ResolveForCulture(culture).Convert(int.Parse(numberString, culture), numberString, gender);
 
@@ -119,6 +123,7 @@ public static class OrdinalizeExtensions
     /// Turns a number into an ordinal number used to denote the position in an ordered sequence such as 1st, 2nd, 3rd, 4th.
     /// </summary>
     /// <param name="number">The number to be ordinalized</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this int number) =>
         Configurator.Ordinalizer.Convert(number, number.ToString(CultureInfo.InvariantCulture));
 
@@ -143,6 +148,7 @@ public static class OrdinalizeExtensions
     /// </summary>
     /// <param name="number">The number to be ordinalized</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this int number, CultureInfo culture) =>
         Configurator.Ordinalizers.ResolveForCulture(culture).Convert(number, number.ToString(culture));
 
@@ -171,6 +177,7 @@ public static class OrdinalizeExtensions
     /// </summary>
     /// <param name="number">The number to be ordinalized</param>
     /// <param name="gender">The grammatical gender to use for output words</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this int number, GrammaticalGender gender) =>
         Configurator.Ordinalizer.Convert(number, number.ToString(CultureInfo.InvariantCulture), gender);
 
@@ -202,6 +209,7 @@ public static class OrdinalizeExtensions
     /// <param name="number">The number to be ordinalized</param>
     /// <param name="gender">The grammatical gender to use for output words</param>
     /// <param name="culture">Culture to use. If null, current thread's UI culture is used.</param>
+    /// <returns>The ordinalized string representation of the number</returns>
     public static string Ordinalize(this int number, GrammaticalGender gender, CultureInfo culture) =>
         Configurator.Ordinalizers.ResolveForCulture(culture).Convert(number, number.ToString(culture), gender);
 

@@ -1,16 +1,49 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Brazilian Portuguese word representation.
+/// </summary>
 class BrazilianPortugueseNumberToWordsConverter :
     GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps units to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] UnitsMap = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    
+    /// <summary>
+    /// Maps tens to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] TensMap = ["zero", "dez", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    
+    /// <summary>
+    /// Maps hundreds to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] HundredsMap = ["zero", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
 
+    /// <summary>
+    /// Maps ordinal units to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] OrdinalUnitsMap = ["zero", "primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono"];
+    
+    /// <summary>
+    /// Maps ordinal tens to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] OrdinalTensMap = ["zero", "décimo", "vigésimo", "trigésimo", "quadragésimo", "quinquagésimo", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo"];
+    
+    /// <summary>
+    /// Maps ordinal hundreds to their corresponding words in Brazilian Portuguese.
+    /// </summary>
     static readonly string[] OrdinalHundredsMap = ["zero", "centésimo", "ducentésimo", "trecentésimo", "quadringentésimo", "quingentésimo", "sexcentésimo", "septingentésimo", "octingentésimo", "noningentésimo"];
 
+    /// <summary>
+    /// Converts a number to its word representation in Brazilian Portuguese.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is out of the supported range.</exception>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input is > 999999999999 or < -999999999999)
@@ -100,6 +133,12 @@ class BrazilianPortugueseNumberToWordsConverter :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Brazilian Portuguese.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         // N/A in Portuguese ordinal
@@ -157,6 +196,12 @@ class BrazilianPortugueseNumberToWordsConverter :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Applies grammatical gender to a given word in Brazilian Portuguese.
+    /// </summary>
+    /// <param name="toWords">The word to apply gender to.</param>
+    /// <param name="gender">The grammatical gender to apply.</param>
+    /// <returns>The word with the applied grammatical gender.</returns>
     static string ApplyGender(string toWords, GrammaticalGender gender)
     {
         if (gender != GrammaticalGender.Feminine)
@@ -182,6 +227,12 @@ class BrazilianPortugueseNumberToWordsConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Applies grammatical gender to a given ordinal word in Brazilian Portuguese.
+    /// </summary>
+    /// <param name="toWords">The ordinal word to apply gender to.</param>
+    /// <param name="gender">The grammatical gender to apply.</param>
+    /// <returns>The ordinal word with the applied grammatical gender.</returns>
     static string ApplyOrdinalGender(string toWords, GrammaticalGender gender)
     {
         if (gender == GrammaticalGender.Feminine)

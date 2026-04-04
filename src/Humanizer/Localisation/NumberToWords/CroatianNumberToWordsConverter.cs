@@ -1,8 +1,14 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their corresponding words in Croatian.
+/// </summary>
 class CroatianNumberToWordsConverter(CultureInfo culture)
     : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of unit numbers to their word representations in Croatian.
+    /// </summary>
     static readonly string[] UnitsMap =
     [
         "nula",
@@ -27,6 +33,9 @@ class CroatianNumberToWordsConverter(CultureInfo culture)
         "devetnaest"
     ];
 
+    /// <summary>
+    /// A mapping of tens numbers to their word representations in Croatian.
+    /// </summary>
     static readonly string[] TensMap =
     [
         "nula",
@@ -41,6 +50,11 @@ class CroatianNumberToWordsConverter(CultureInfo culture)
         "devedeset"
     ];
 
+    /// <summary>
+    /// Converts a number to its word representation in Croatian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number in Croatian.</returns>
     public override string Convert(long number)
     {
         switch (number)
@@ -309,6 +323,11 @@ class CroatianNumberToWordsConverter(CultureInfo culture)
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Croatian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal representation of the number in Croatian.</returns>
     public override string ConvertToOrdinal(int number) =>
         //TODO: In progress
         number.ToString(culture);

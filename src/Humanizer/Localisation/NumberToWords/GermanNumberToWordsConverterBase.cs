@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Abstract base class for converting numbers to words in German.
+/// </summary>
 abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
 {
     static readonly string[] UnitsMap = ["null", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
@@ -14,6 +17,13 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
     static readonly string[] BillionOrdinalSingular = ["einmilliard", "einemilliarde"];
     static readonly string[] BillionOrdinalPlural = ["{0}milliard", "{0}milliarden"];
 
+    /// <summary>
+    /// Converts a number to its German word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "und" for numbers less than 20.</param>
+    /// <returns>The German word representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -68,6 +78,12 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in German.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The German ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 0)
@@ -102,6 +118,15 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Collects parts of the number in words for the specified divisor.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="divisor">The divisor to use for conversion.</param>
+    /// <param name="addSpaceBeforeNextPart">Indicates whether to add a space before the next part.</param>
+    /// <param name="pluralFormat">The format string for plural representation.</param>
+    /// <param name="singular">The singular representation.</param>
     void CollectParts(List<string> parts, ref long number, long divisor, bool addSpaceBeforeNextPart, string pluralFormat, string singular)
     {
         if (number / divisor > 0)
@@ -115,6 +140,15 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects ordinal parts of the number in words for the specified divisor.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="divisor">The divisor to use for conversion.</param>
+    /// <param name="evaluateNoRest">Indicates whether to evaluate the remainder.</param>
+    /// <param name="pluralFormats">The plural format strings.</param>
+    /// <param name="singulars">The singular representations.</param>
     void CollectOrdinalParts(List<string> parts, ref int number, int divisor, bool evaluateNoRest, string[] pluralFormats, string[] singulars)
     {
         if (number / divisor > 0)
@@ -125,6 +159,13 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Formats a part of the number based on its plural or singular representation.
+    /// </summary>
+    /// <param name="pluralFormat">The format string for plural representation.</param>
+    /// <param name="singular">The singular representation.</param>
+    /// <param name="number">The number to format.</param>
+    /// <returns>The formatted string.</returns>
     string Part(string pluralFormat, string singular, long number)
     {
         if (number == 1)
@@ -135,9 +176,20 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
         return string.Format(pluralFormat, Convert(number));
     }
 
+    /// <summary>
+    /// Gets the index for no remainder.
+    /// </summary>
+    /// <param name="number">The number to evaluate.</param>
+    /// <returns>The index for no remainder.</returns>
     static int NoRestIndex(int number) =>
         number == 0 ? 0 : 1;
 
+    /// <summary>
+    /// Gets the ending for the specified grammatical gender.
+    /// </summary>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <returns>The ending string for the gender.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is out of range.</exception>
     static string GetEndingForGender(GrammaticalGender gender) =>
         gender switch
         {
@@ -147,6 +199,11 @@ abstract class GermanNumberToWordsConverterBase : GenderedNumberToWordsConverter
             _ => throw new ArgumentOutOfRangeException(nameof(gender))
         };
 
+    /// <summary>
+    /// Gets the German word representation for tens.
+    /// </summary>
+    /// <param name="tens">The tens value to convert.</param>
+    /// <returns>The German word representation of the tens.</returns>
     protected virtual string GetTens(long tens) =>
         TensMap[tens];
 }

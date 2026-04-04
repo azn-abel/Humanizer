@@ -1,7 +1,15 @@
 namespace Humanizer;
 
+/// <summary>
+/// Transforms a string to title case based on the specified culture.
+/// </summary>
 partial class ToTitleCase : ICulturedStringTransformer
 {
+    /// <summary>
+    /// Transforms the input string to title case using the current culture.
+    /// </summary>
+    /// <param name="input">The input string to transform.</param>
+    /// <returns>The transformed string in title case.</returns>
     public string Transform(string input) =>
         Transform(input, CultureInfo.CurrentCulture);
 
@@ -18,6 +26,12 @@ partial class ToTitleCase : ICulturedStringTransformer
     private static Regex WordRegex() => WordRegexDefinition;
 #endif
 
+    /// <summary>
+    /// Transforms the input string to title case using the specified culture.
+    /// </summary>
+    /// <param name="input">The input string to transform.</param>
+    /// <param name="culture">The culture to use for the transformation.</param>
+    /// <returns>The transformed string in title case.</returns>
     public string Transform(string input, CultureInfo culture)
     {
         var matches = WordRegex().Matches(input);
@@ -38,6 +52,12 @@ partial class ToTitleCase : ICulturedStringTransformer
         return builder.ToString();
     }
 
+    /// <summary>
+    /// Overwrites a portion of the StringBuilder with the specified replacement string.
+    /// </summary>
+    /// <param name="builder">The StringBuilder to modify.</param>
+    /// <param name="index">The starting index to overwrite.</param>
+    /// <param name="replacement">The string to replace with.</param>
     static void Overwrite(StringBuilder builder, int index, string replacement)
     {
         // Directly overwrite characters instead of Remove + Insert
@@ -47,6 +67,11 @@ partial class ToTitleCase : ICulturedStringTransformer
         }
     }
 
+    /// <summary>
+    /// Determines whether the specified string consists entirely of uppercase letters.
+    /// </summary>
+    /// <param name="input">The input string to check.</param>
+    /// <returns><c>true</c> if the input string is all capitals; otherwise, <c>false</c>.</returns>
     static bool AllCapitals(string input)
     {
         foreach (var ch in input)
@@ -60,6 +85,11 @@ partial class ToTitleCase : ICulturedStringTransformer
         return true;
     }
 
+    /// <summary>
+    /// Determines whether the specified word is an article, conjunction, or preposition.
+    /// </summary>
+    /// <param name="word">The word to check.</param>
+    /// <returns><c>true</c> if the word is an article, conjunction, or preposition; otherwise, <c>false</c>.</returns>
     private static bool IsArticleOrConjunctionOrPreposition(string word) =>
         word is
 

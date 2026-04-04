@@ -1,11 +1,27 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Serbian word representation.
+/// </summary>
 class SerbianNumberToWordsConverter(CultureInfo culture) :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps units to their Serbian word representation.
+    /// </summary>
     static readonly string[] UnitsMap = ["nula", "jedan", "dva", "tri", "četiri", "pet", "šest", "sedam", "osam", "devet", "deset", "jedanaest", "dvanaest", "trinaest", "četrnaest", "petnaest", "šestnaest", "sedemnaest", "osemnaest", "devetnaest"];
+    
+    /// <summary>
+    /// Maps tens to their Serbian word representation.
+    /// </summary>
     static readonly string[] TensMap = ["nula", "deset", "dvadeset", "trideset", "četrdeset", "petdeset", "šestdeset", "sedamdeset", "osamdeset", "devetdeset"];
 
+    /// <summary>
+    /// Converts a number to its Serbian word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Serbian word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is outside the range of int.</exception>
     public override string Convert(long input)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -98,10 +114,24 @@ class SerbianNumberToWordsConverter(CultureInfo culture) :
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Serbian.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal representation of the number as a string.</returns>
     public override string ConvertToOrdinal(int number) =>
         //TODO: In progress
         number.ToString(culture);
 
+    /// <summary>
+    /// Constructs the appropriate word form based on the number.
+    /// </summary>
+    /// <param name="singular">The singular form of the word.</param>
+    /// <param name="dual">The dual form of the word.</param>
+    /// <param name="trialQuadral">The trial/quadral form of the word.</param>
+    /// <param name="plural">The plural form of the word.</param>
+    /// <param name="number">The number to determine the form for.</param>
+    /// <returns>The appropriate word form based on the number.</returns>
     string Part(string singular, string dual, string trialQuadral, string plural, int number)
     {
         return number switch

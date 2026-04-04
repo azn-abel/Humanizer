@@ -1,20 +1,59 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Swedish word representation.
+/// </summary>
 class SwedishNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Maps units to their Swedish word representation.
+    /// </summary>
     static readonly string[] UnitsMap = ["noll", "ett", "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio", "tio", "elva", "tolv", "tretton", "fjorton", "femton", "sexton", "sjutton", "arton", "nitton"];
+    
+    /// <summary>
+    /// Maps tens to their Swedish word representation.
+    /// </summary>
     static readonly string[] TensMap = ["noll", "tio", "tjugo", "trettio", "fyrtio", "femtio", "sextio", "sjuttio", "åttio", "nittio", "hundra"];
 
+    /// <summary>
+    /// Represents a fact about a number in Swedish.
+    /// </summary>
     class Fact
     {
+        /// <summary>
+        /// Gets or sets the numeric value of the fact.
+        /// </summary>
         public int Value { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the fact in Swedish.
+        /// </summary>
         public required string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the prefix to be used with the fact's name.
+        /// </summary>
         public required string Prefix { get; set; }
+
+        /// <summary>
+        /// Gets or sets the postfix to be used with the fact's name.
+        /// </summary>
         public required string Postfix { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether to display the unit when its value is one.
+        /// </summary>
         public bool DisplayOneUnit { get; set; }
+
+        /// <summary>
+        /// Gets or sets the grammatical gender of the fact.
+        /// </summary>
         public GrammaticalGender Gender { get; set; } = GrammaticalGender.Neuter;
     }
 
+    /// <summary>
+    /// Maps hundreds to their corresponding facts in Swedish.
+    /// </summary>
     static readonly Fact[] Hunderds =
     [
         new()
@@ -51,8 +90,16 @@ class SwedishNumberToWordsConverter : GenderlessNumberToWordsConverter
             Postfix = "",
             DisplayOneUnit = false
         }
-    ];
+    };
 
+    /// <summary>
+    /// Converts a number to its Swedish word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the conversion.</param>
+    /// <returns>The Swedish word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the input number is outside the range of int.</exception>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input is > int.MaxValue or < int.MinValue)
@@ -137,9 +184,17 @@ class SwedishNumberToWordsConverter : GenderlessNumberToWordsConverter
         return word;
     }
 
+    /// <summary>
+    /// Converts a number to its Swedish word representation using the neuter gender.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <returns>The Swedish word representation of the number.</returns>
     public override string Convert(long input) =>
         Convert(input, GrammaticalGender.Neuter);
 
+    /// <summary>
+    /// Maps ordinal numbers to their Swedish word representation.
+    /// </summary>
     static readonly string[] OrdinalNumbers =
     [
         "nollte",
@@ -165,6 +220,11 @@ class SwedishNumberToWordsConverter : GenderlessNumberToWordsConverter
         "tjugonde"
     ];
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Swedish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Swedish ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var word = "";

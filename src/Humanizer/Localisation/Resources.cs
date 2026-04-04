@@ -3,7 +3,7 @@ using System.Resources;
 namespace Humanizer;
 
 /// <summary>
-/// Provides access to the resources of Humanizer
+/// Provides access to the resources of Humanizer.
 /// </summary>
 public static class Resources
 {
@@ -11,11 +11,12 @@ public static class Resources
         .Assembly);
 
     /// <summary>
-    /// Returns the value of the specified string resource
+    /// Returns the value of the specified string resource.
     /// </summary>
     /// <param name="resourceKey">The name of the resource to retrieve.</param>
     /// <param name="culture">The culture of the resource to retrieve. If not specified, current thread's UI culture is used.</param>
     /// <returns>The value of the resource localized for the specified culture.</returns>
+    /// <exception cref="ArgumentException">Thrown when the resource object with the specified key is not found.</exception>
     public static string GetResource(string resourceKey, CultureInfo? culture = null)
     {
         // When an explicit culture is provided, we must ensure the exact culture's resource set
@@ -50,7 +51,7 @@ public static class Resources
     }
 
     /// <summary>
-    /// Tries to get the value of the specified string resource, without fallback
+    /// Tries to get the value of the specified string resource, without fallback.
     /// </summary>
     /// <param name="resourceKey">The name of the resource to retrieve.</param>
     /// <param name="culture">The culture of the resource to retrieve. If not specified, current thread's UI culture is used.</param>

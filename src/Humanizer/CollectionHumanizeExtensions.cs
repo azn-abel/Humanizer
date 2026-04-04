@@ -1,7 +1,7 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Humanizes an IEnumerable into a human readable list
+/// Humanizes an IEnumerable into a human readable list.
 /// </summary>
 public static class CollectionHumanizeExtensions
 {

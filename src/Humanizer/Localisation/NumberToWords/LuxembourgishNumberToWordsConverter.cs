@@ -1,5 +1,8 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Luxembourgish word representation.
+/// </summary>
 class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
 {
     static readonly string[] UnitsMap = ["null", "een", "zwee", "dräi", "véier", "fënnef", "sechs", "siwen", "aacht", "néng", "zéng", "eelef", "zwielef", "dräizéng", "véierzéng", "fofzéng", "siechzéng", "siwwenzéng", "uechtzéng", "nonzéng"];
@@ -14,9 +17,24 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
     static readonly string[] BillionOrdinalSingular = ["eemilliard", "engmilliard"];
     static readonly string[] BillionOrdinalPlural = ["{0}milliard", "{0}milliarden"];
 
+    /// <summary>
+    /// Converts a number to its word representation in Luxembourgish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
         => Convert(number, WordForm.Normal, gender, addAnd);
 
+    /// <summary>
+    /// Converts a number to its word representation in Luxembourgish with specified word form.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="wordForm">The word form to use for the conversion.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number, WordForm wordForm, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -81,6 +99,12 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Luxembourgish.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number == 0)
@@ -115,6 +139,15 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Collects parts of the number in words based on the specified divisor.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="divisor">The divisor to use for the conversion.</param>
+    /// <param name="addSpaceBeforeNextPart">Indicates whether to add a space before the next part.</param>
+    /// <param name="pluralFormat">The format string for plural cases.</param>
+    /// <param name="singular">The singular form of the number.</param>
     private void CollectParts(List<string> parts, ref long number, long divisor, bool addSpaceBeforeNextPart, string pluralFormat, string singular)
     {
         if (number / divisor <= 0)
@@ -130,6 +163,15 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Collects ordinal parts of the number in words based on the specified divisor.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to process.</param>
+    /// <param name="divisor">The divisor to use for the conversion.</param>
+    /// <param name="evaluateNoRest">Indicates whether to evaluate the no rest condition.</param>
+    /// <param name="pluralFormats">The format strings for plural cases.</param>
+    /// <param name="singulars">The singular forms of the numbers.</param>
     private void CollectOrdinalParts(List<string> parts, ref int number, int divisor, bool evaluateNoRest, string[] pluralFormats, string[] singulars)
     {
         if (number / divisor <= 0)
@@ -142,6 +184,14 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
         number %= divisor;
     }
 
+    /// <summary>
+    /// Formats a part of the number based on its value and the specified formats.
+    /// </summary>
+    /// <param name="pluralFormat">The format string for plural cases.</param>
+    /// <param name="singular">The singular form of the number.</param>
+    /// <param name="number">The number to format.</param>
+    /// <param name="divisor">The divisor used for the conversion.</param>
+    /// <returns>The formatted part of the number.</returns>
     private string Part(string pluralFormat, string singular, long number, long divisor) =>
         number switch
         {
@@ -151,9 +201,20 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
             _ => string.Format(pluralFormat, Convert(number))
         };
 
+    /// <summary>
+    /// Determines the index for the no rest condition based on the number.
+    /// </summary>
+    /// <param name="number">The number to evaluate.</param>
+    /// <returns>The index for the no rest condition.</returns>
     private static int NoRestIndex(int number) =>
         number == 0 ? 0 : 1;
 
+    /// <summary>
+    /// Gets the appropriate ending for the specified grammatical gender.
+    /// </summary>
+    /// <param name="gender">The grammatical gender to evaluate.</param>
+    /// <returns>The ending string for the specified gender.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is out of range.</exception>
     private static string GetEndingForGender(GrammaticalGender gender) =>
         gender switch
         {
@@ -163,6 +224,13 @@ class LuxembourgishNumberToWordsConverter : GenderedNumberToWordsConverter
             _ => throw new ArgumentOutOfRangeException(nameof(gender))
         };
 
+    /// <summary>
+    /// Gets the part of the number with Eifeler rule applied.
+    /// </summary>
+    /// <param name="pluralFormat">The format string for plural cases.</param>
+    /// <param name="number">The number to format.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The formatted part of the number with Eifeler rule applied.</returns>
     private string GetPartWithEifelerRule(string pluralFormat, long number, GrammaticalGender gender)
     {
         var nextWord = pluralFormat

@@ -3,7 +3,7 @@
 public partial class ResourceKeys
 {
     /// <summary>
-    /// Encapsulates the logic required to get the resource keys for DateTime.Humanize
+    /// Encapsulates the logic required to get the resource keys for DateTime.Humanize.
     /// </summary>
     public static class DateHumanize
     {
@@ -18,12 +18,13 @@ public partial class ResourceKeys
         public const string Never = "DateHumanize_Never";
 
         /// <summary>
-        /// Generates Resource Keys according to convention.
+        /// Generates Resource Keys according to convention based on the specified time unit, tense, and count.
         /// </summary>
-        /// <param name="timeUnit">Time unit</param>
-        /// <param name="timeUnitTense">Is time unit in future or past</param>
-        /// <param name="count">Number of units, default is One.</param>
-        /// <returns>Resource key, like DateHumanize_SingleMinuteAgo</returns>
+        /// <param name="timeUnit">The time unit for which the resource key is generated.</param>
+        /// <param name="timeUnitTense">Indicates whether the time unit is in the future or past.</param>
+        /// <param name="count">The number of units. Default is One.</param>
+        /// <returns>Resource key, such as DateHumanize_SingleMinuteAgo or DateHumanize_MultipleMinutesFromNow.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when the time unit is not valid.</exception>
         public static string GetResourceKey(TimeUnit timeUnit, Tense timeUnitTense, int count = 1)
         {
             ValidateRange(count);
