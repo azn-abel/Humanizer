@@ -1,7 +1,25 @@
 namespace Humanizer;
 
-class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+/// <summary>
+/// Converts cardinal numbers to their Italian word representation.
+/// </summary>
+class ItalianCardinalNumberCruncher
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ItalianCardinalNumberCruncher"/> class.
+    /// </summary>
+    /// <param name="number">The number to convert to words.</param>
+    /// <param name="gender">The grammatical gender to use for conversion.</param>
+    public ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
+    {
+        this.fullNumber = number;
+        this.gender = gender;
+    }
+
+    /// <summary>
+    /// Converts the initialized number to its Italian word representation.
+    /// </summary>
+    /// <returns>The Italian word representation of the number.</returns>
     public string Convert()
     {
         // it's easier to treat zero as a completely distinct case
@@ -26,14 +44,14 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
         return words.TrimEnd();
     }
 
-    readonly int fullNumber = number;
+    readonly int fullNumber;
     readonly List<int> threeDigitParts = SplitEveryThreeDigits(number);
-    readonly GrammaticalGender gender = gender;
+    readonly GrammaticalGender gender;
 
     protected ThreeDigitSets _nextSet = ThreeDigitSets.Units;
 
     /// <summary>
-    /// Splits a number into a sequence of three-digits numbers, starting
+    /// Splits a number into a sequence of three-digit numbers, starting
     /// from units, then thousands, millions, and so on.
     /// </summary>
     /// <param name="number">The number to split.</param>
@@ -91,7 +109,7 @@ class ItalianCardinalNumberCruncher(int number, GrammaticalGender gender)
                 break;
 
             default:
-                throw new ArgumentOutOfRangeException("Unknow ThreeDigitSet: " + _nextSet);
+                throw new ArgumentOutOfRangeException("Unknown ThreeDigitSet: " + _nextSet);
         }
 
         return converter;

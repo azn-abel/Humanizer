@@ -1,11 +1,24 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Armenian word representation.
+/// </summary>
 class ArmenianNumberToWordsConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of unit numbers to their Armenian word representation.
+    /// </summary>
     static readonly string[] UnitsMap = ["զրո", "մեկ", "երկու", "երեք", "չորս", "հինգ", "վեց", "յոթ", "ութ", "ինը", "տաս", "տասնմեկ", "տասներկու", "տասներեք", "տասնչորս", "տասնհինգ", "տասնվեց", "տասնյոթ", "տասնութ", "տասնինը"];
+
+    /// <summary>
+    /// A mapping of tens numbers to their Armenian word representation.
+    /// </summary>
     static readonly string[] TensMap = ["զրո", "տաս", "քսան", "երեսուն", "քառասուն", "հիսուն", "վաթսուն", "յոթանասուն", "ութսուն", "իննսուն"];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number conversions.
+    /// </summary>
     static readonly FrozenDictionary<long, string> OrdinalExceptions = new Dictionary<long, string>
     {
         {
@@ -25,9 +38,19 @@ class ArmenianNumberToWordsConverter :
         }
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number) =>
         ConvertImpl(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         if (ExceptionNumbersToWords(number, out var exceptionString))
@@ -38,6 +61,12 @@ class ArmenianNumberToWordsConverter :
         return ConvertImpl(number, true);
     }
 
+    /// <summary>
+    /// Converts a number to its word representation, with an option for ordinal.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The word representation of the number.</returns>
     string ConvertImpl(long number, bool isOrdinal)
     {
         if (number == 0)
@@ -76,7 +105,6 @@ class ArmenianNumberToWordsConverter :
         }
 
         if (number / 1000000000000 > 0)
-
         {
             parts.Add($"{Convert(number / 1000000000000)} տրիլիոն");
             number %= 1000000000000;
@@ -158,6 +186,12 @@ class ArmenianNumberToWordsConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Gets the unit value in words for a given number.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether the conversion is for an ordinal number.</param>
+    /// <returns>The word representation of the unit value.</returns>
     static string GetUnitValue(long number, bool isOrdinal)
     {
         if (isOrdinal)
@@ -168,6 +202,12 @@ class ArmenianNumberToWordsConverter :
         return UnitsMap[number];
     }
 
+    /// <summary>
+    /// Checks if a number is an exception and retrieves its word representation if it is.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <param name="words">The word representation of the number if it is an exception.</param>
+    /// <returns>True if the number is an exception; otherwise, false.</returns>
     static bool ExceptionNumbersToWords(long number, [NotNullWhen(true)] out string? words) =>
         OrdinalExceptions.TryGetValue(number, out words);
 }

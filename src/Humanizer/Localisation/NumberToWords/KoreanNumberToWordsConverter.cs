@@ -1,81 +1,74 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Korean word representation.
+/// </summary>
 class KoreanNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of single-digit numbers to their Korean word equivalents.
+    /// </summary>
     static readonly string[] UnitsMap1 = ["", "", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
+
+    /// <summary>
+    /// A mapping of place values for tens, hundreds, and thousands in Korean.
+    /// </summary>
     static readonly string[] UnitsMap2 = ["", "십", "백", "천"];
+
+    /// <summary>
+    /// A mapping of larger place values in Korean.
+    /// </summary>
     static readonly string[] UnitsMap3 = ["", "만", "억", "조", "경", "해", "자", "양", "구", "간", "정", "재", "극", "항하사", "아승기", "나유타", "불가사의", "무량대수"];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number representations in Korean.
+    /// </summary>
     static readonly FrozenDictionary<long, string> OrdinalExceptions = new Dictionary<long, string>
     {
-        {
-            0, "영번째"
-        },
-        {
-            1, "첫번째"
-        },
-        {
-            2, "두번째"
-        },
-        {
-            3, "세번째"
-        },
-        {
-            4, "네번째"
-        },
-        {
-            5, "다섯번째"
-        },
-        {
-            6, "여섯번째"
-        },
-        {
-            7, "일곱번째"
-        },
-        {
-            8, "여덟번째"
-        },
-        {
-            9, "아홉번째"
-        },
-        {
-            10, "열번째"
-        },
-        {
-            11, "열한번째"
-        },
-        {
-            12, "열두번째"
-        },
-        {
-            13, "열세번째"
-        },
-        {
-            14, "열네번째"
-        },
-        {
-            15, "열다섯번째"
-        },
-        {
-            16, "열여섯번째"
-        },
-        {
-            17, "열일곱번째"
-        },
-        {
-            18, "열여덟번째"
-        },
-        {
-            19, "열아홉째"
-        },
+        { 0, "영번째" },
+        { 1, "첫번째" },
+        { 2, "두번째" },
+        { 3, "세번째" },
+        { 4, "네번째" },
+        { 5, "다섯번째" },
+        { 6, "여섯번째" },
+        { 7, "일곱번째" },
+        { 8, "여덟번째" },
+        { 9, "아홉번째" },
+        { 10, "열번째" },
+        { 11, "열한번째" },
+        { 12, "열두번째" },
+        { 13, "열세번째" },
+        { 14, "열네번째" },
+        { 15, "열다섯번째" },
+        { 16, "열여섯번째" },
+        { 17, "열일곱번째" },
+        { 18, "열여덟번째" },
+        { 19, "열아홉째" },
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its Korean word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Korean word representation of the number.</returns>
     public override string Convert(long number) =>
         ConvertImpl(number, false);
 
+    /// <summary>
+    /// Converts a number to its ordinal Korean word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Korean word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         ConvertImpl(number, true);
 
+    /// <summary>
+    /// Converts a number to its Korean word representation, with an option for ordinal representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The Korean word representation of the number.</returns>
     static string ConvertImpl(long number, bool isOrdinal)
     {
         if (isOrdinal && number < 20)

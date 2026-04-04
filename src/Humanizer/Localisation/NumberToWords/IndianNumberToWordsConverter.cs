@@ -1,7 +1,13 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their word representation in the Indian numbering system.
+/// </summary>
 class IndianNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// The words for numbers from one to nineteen.
+    /// </summary>
     static readonly string[] Tillnineteen =
     [
         "one", "two", "three", "four", "five", "six", "seven", "eight",
@@ -9,16 +15,29 @@ class IndianNumberToWordsConverter : GenderlessNumberToWordsConverter
         "seventeen", "eighteen", "nineteen"
     ];
 
+    /// <summary>
+    /// The words for the tens place in numbers.
+    /// </summary>
     static readonly string[] Tens =
     [
         "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
         "eighty", "ninety"
     ];
 
+    /// <summary>
+    /// Converts a number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number) =>
         NumberToText(number)
             .Trim();
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number)
     {
         var result = NumberToText(number)
@@ -26,6 +45,11 @@ class IndianNumberToWordsConverter : GenderlessNumberToWordsConverter
         return result;
     }
 
+    /// <summary>
+    /// Converts a long number to its word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The word representation of the number.</returns>
     static string NumberToText(long number)
     {
         if (number < 0)

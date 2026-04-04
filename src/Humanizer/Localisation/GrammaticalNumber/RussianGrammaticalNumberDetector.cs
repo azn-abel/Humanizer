@@ -1,7 +1,22 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// A static class that provides methods to detect the grammatical number in Russian based on a given number.
+/// </summary>
 static class RussianGrammaticalNumberDetector
 {
+    /// <summary>
+    /// Detects the grammatical number (singular, paucal, or plural) for a given number in Russian.
+    /// </summary>
+    /// <param name="number">The number to analyze for grammatical number detection.</param>
+    /// <returns>
+    /// Returns <see cref="RussianGrammaticalNumber.Singular"/> if the number is singular,
+    /// <see cref="RussianGrammaticalNumber.Paucal"/> if the number is paucal,
+    /// or <see cref="RussianGrammaticalNumber.Plural"/> if the number is plural.
+    /// </returns>
+    /// <remarks>
+    /// The method uses the rules of Russian grammar to determine the correct grammatical number.
+    /// </remarks>
     public static RussianGrammaticalNumber Detect(long number)
     {
         var tens = number % 100 / 10;

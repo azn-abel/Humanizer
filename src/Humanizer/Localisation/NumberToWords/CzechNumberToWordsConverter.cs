@@ -1,5 +1,8 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Czech word representation.
+/// </summary>
 class CzechNumberToWordsConverter(CultureInfo culture) :
     GenderedNumberToWordsConverter
 {
@@ -15,6 +18,13 @@ class CzechNumberToWordsConverter(CultureInfo culture) :
     static readonly string[] UnitsNeuterOverride = ["jedno", "dvě"];
     static readonly string[] UnitsIntraOverride = ["jedna", "dva"];
 
+    /// <summary>
+    /// Converts a number to its word representation in Czech.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to include the word "and" in the output.</param>
+    /// <returns>The word representation of the number.</returns>
     public override string Convert(long number, GrammaticalGender gender, bool addAnd = true)
     {
         if (number == 0)
@@ -38,9 +48,22 @@ class CzechNumberToWordsConverter(CultureInfo culture) :
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Czech.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender) =>
         number.ToString(culture);
 
+    /// <summary>
+    /// Gets the unit representation of a number based on its grammatical gender.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <returns>The unit representation of the number.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is out of range.</exception>
     static string UnitByGender(long number, GrammaticalGender? gender)
     {
         if (number != 1 && number != 2)
@@ -58,6 +81,12 @@ class CzechNumberToWordsConverter(CultureInfo culture) :
         };
     }
 
+    /// <summary>
+    /// Collects the word representation for numbers less than one thousand.
+    /// </summary>
+    /// <param name="parts">The list of parts to which the words will be added.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
     static void CollectLessThanThousand(List<string> parts, long number, GrammaticalGender? gender)
     {
         if (number >= 100)
@@ -78,6 +107,14 @@ class CzechNumberToWordsConverter(CultureInfo culture) :
         }
     }
 
+    /// <summary>
+    /// Collects the word representation for numbers in the thousands and above.
+    /// </summary>
+    /// <param name="parts">The list of parts to which the words will be added.</param>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="divisor">The divisor to use for the conversion.</param>
+    /// <param name="gender">The grammatical gender to use for the conversion.</param>
+    /// <param name="map">The map of words for the respective magnitude.</param>
     static void CollectThousandAndAbove(List<string> parts, ref long number, long divisor, GrammaticalGender gender, string[] map)
     {
         var n = number / divisor;

@@ -1,7 +1,7 @@
 ﻿namespace Humanizer;
 
 /// <summary>
-/// Contains extension methods for humanizing Enums
+/// Contains extension methods for humanizing Enums.
 /// </summary>
 public static class EnumHumanizeExtensions
 {

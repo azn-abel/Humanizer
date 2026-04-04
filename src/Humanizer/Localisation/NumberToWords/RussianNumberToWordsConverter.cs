@@ -1,15 +1,25 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Russian word representation.
+/// </summary>
 class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
 {
     static readonly string[] HundredsMap = ["ноль", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"];
     static readonly string[] TensMap = ["ноль", "десять", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"];
     static readonly string[] UnitsMap = ["ноль", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
     static readonly string[] UnitsOrdinalPrefixes = [string.Empty, string.Empty, "двух", "трёх", "четырёх", "пяти", "шести", "семи", "восьми", "девяти", "десяти", "одиннадцати", "двенадцати", "тринадцати", "четырнадцати", "пятнадцати", "шестнадцати", "семнадцати", "восемнадцати", "девятнадцати"];
-    static readonly string[] TensOrdinalPrefixes = [string.Empty, "десяти", "двадцати", "тридцати", "сорока", "пятидесяти", "шестидесяти", "семидесяти", "восьмидесяти", "девяносто"];
+    static readonly string[] TensOrdinalPrefixes = [string.Empty, "десяти", "двадцати", "тридцати", "сорока", "пятидесяти", "шестидесяти", "семидесят", "восьмидесяти", "девяносто"];
     static readonly string[] TensOrdinal = [string.Empty, "десят", "двадцат", "тридцат", "сороков", "пятидесят", "шестидесят", "семидесят", "восьмидесят", "девяност"];
     static readonly string[] UnitsOrdinal = [string.Empty, "перв", "втор", "трет", "четверт", "пят", "шест", "седьм", "восьм", "девят", "десят", "одиннадцат", "двенадцат", "тринадцат", "четырнадцат", "пятнадцат", "шестнадцат", "семнадцат", "восемнадцат", "девятнадцат"];
 
+    /// <summary>
+    /// Converts a number to its Russian word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The Russian word representation of the number.</returns>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         if (input == 0)
@@ -39,6 +49,12 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal Russian word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The ordinal Russian word representation of the number.</returns>
     public override string ConvertToOrdinal(int input, GrammaticalGender gender)
     {
         if (input == 0)
@@ -97,6 +113,12 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Join(" ", parts);
     }
 
+    /// <summary>
+    /// Collects parts of a number under one thousand and adds them to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to collect parts from.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
     static void CollectPartsUnderOneThousand(List<string> parts, long number, GrammaticalGender gender)
     {
         if (number >= 100)
@@ -134,6 +156,11 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Gets the prefix for a given number.
+    /// </summary>
+    /// <param name="number">The number to get the prefix for.</param>
+    /// <returns>The prefix as a string.</returns>
     static string GetPrefix(long number)
     {
         var parts = new List<string>();
@@ -167,6 +194,14 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         return string.Concat(parts);
     }
 
+    /// <summary>
+    /// Collects parts of a number and adds them to the parts list based on the divisor and forms.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to collect parts from.</param>
+    /// <param name="divisor">The divisor to use for collecting parts.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="forms">The forms to choose from based on grammatical number.</param>
     static void CollectParts(List<string> parts, ref long number, long divisor, GrammaticalGender gender, params string[] forms)
     {
         var result = Math.Abs(number / divisor);
@@ -180,6 +215,15 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         number = Math.Abs(number % divisor);
     }
 
+    /// <summary>
+    /// Collects ordinal parts of a number and adds them to the parts list.
+    /// </summary>
+    /// <param name="parts">The list of parts to add to.</param>
+    /// <param name="number">The number to collect parts from.</param>
+    /// <param name="divisor">The divisor to use for collecting parts.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="prefixedForm">The prefixed form to use if the number is a round number.</param>
+    /// <param name="forms">The forms to choose from based on grammatical number.</param>
     static void CollectOrdinalParts(List<string> parts, ref long number, int divisor, GrammaticalGender gender, string prefixedForm, params string[] forms)
     {
         if (number < divisor)
@@ -207,6 +251,11 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         }
     }
 
+    /// <summary>
+    /// Gets the index for the given Russian grammatical number.
+    /// </summary>
+    /// <param name="number">The Russian grammatical number.</param>
+    /// <returns>The index corresponding to the grammatical number.</returns>
     static int GetIndex(RussianGrammaticalNumber number)
     {
         if (number == RussianGrammaticalNumber.Singular)
@@ -222,9 +271,22 @@ class RussianNumberToWordsConverter : GenderedNumberToWordsConverter
         return 2;
     }
 
+    /// <summary>
+    /// Chooses the appropriate form based on the grammatical number.
+    /// </summary>
+    /// <param name="number">The number to determine the form for.</param>
+    /// <param name="forms">The forms to choose from.</param>
+    /// <returns>The chosen form as a string.</returns>
     static string ChooseOneForGrammaticalNumber(long number, string[] forms) =>
         forms[GetIndex(RussianGrammaticalNumberDetector.Detect(number))];
 
+    /// <summary>
+    /// Gets the ending for a given gender and number.
+    /// </summary>
+    /// <param name="gender">The grammatical gender.</param>
+    /// <param name="number">The number to determine the ending for.</param>
+    /// <returns>The ending as a string.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the gender is not recognized.</exception>
     static string GetEndingForGender(GrammaticalGender gender, long number)
     {
         switch (gender)

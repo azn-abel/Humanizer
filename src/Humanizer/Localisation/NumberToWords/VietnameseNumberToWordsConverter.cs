@@ -1,23 +1,51 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Vietnamese word representation.
+/// </summary>
 class VietnameseNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Represents the value of one billion.
+    /// </summary>
     const int OneBillion = 1000000000;
+
+    /// <summary>
+    /// Represents the value of one million.
+    /// </summary>
     const int OneMillion = 1000000;
 
+    /// <summary>
+    /// An array of Vietnamese verbal pairs for numbers 0 to 9.
+    /// </summary>
     static readonly string[] NumberVerbalPairs =
     [
         "", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"
     ];
 
+    /// <summary>
+    /// Converts a number to its Vietnamese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Vietnamese word representation of the number.</returns>
     public override string Convert(long number) =>
         number == 0
             ? "không"
             : ConvertImpl(number);
 
+    /// <summary>
+    /// Converts a number to its ordinal Vietnamese word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Vietnamese word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         $"thứ {ConvertToOrdinalImpl(number)}";
 
+    /// <summary>
+    /// Converts a number to its ordinal Vietnamese word representation (implementation).
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The ordinal Vietnamese word representation of the number.</returns>
     string ConvertToOrdinalImpl(int number) =>
         number switch
         {
@@ -27,6 +55,13 @@ class VietnameseNumberToWordsConverter : GenderlessNumberToWordsConverter
             _ => Convert(number)
         };
 
+    /// <summary>
+    /// Converts a number to its Vietnamese word representation (implementation).
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="hasTens">Indicates if the number has tens.</param>
+    /// <param name="isGreaterThanOneHundred">Indicates if the number is greater than one hundred.</param>
+    /// <returns>The Vietnamese word representation of the number.</returns>
     static string ConvertImpl(long number, bool hasTens = false, bool isGreaterThanOneHundred = false)
     {
         if (number < 0)

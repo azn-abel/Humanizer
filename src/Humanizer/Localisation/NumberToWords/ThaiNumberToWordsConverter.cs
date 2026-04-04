@@ -1,7 +1,20 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Thai word representation.
+/// </summary>
 class ThaiNumberToWordsConverter : GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// Converts a long integer to its Thai word representation.
+    /// </summary>
+    /// <param name="numbermoney">The number to convert.</param>
+    /// <returns>A string representing the number in Thai words.</returns>
+    /// <remarks>
+    /// This method handles negative numbers by prefixing the result with "ลบ" (minus).
+    /// It also handles numbers in the millions, hundreds of thousands, tens of thousands,
+    /// thousands, hundreds, tens, and units.
+    /// </remarks>
     public override string Convert(long numbermoney)
     {
         var Textreturn = "";
@@ -107,6 +120,11 @@ class ThaiNumberToWordsConverter : GenderlessNumberToWordsConverter
         return Textreturn;
     }
 
+    /// <summary>
+    /// Converts an integer to its ordinal Thai word representation.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>A string representing the ordinal number in Thai words.</returns>
     public override string ConvertToOrdinal(int number) =>
         Convert(number);
 }

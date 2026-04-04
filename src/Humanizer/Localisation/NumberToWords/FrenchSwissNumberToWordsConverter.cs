@@ -1,3 +1,8 @@
 ﻿namespace Humanizer;
 
-class FrenchSwissNumberToWordsConverter : FrenchNumberToWordsConverterBase;
+/// <summary>
+/// Converts numbers to their French Swiss word representation.
+/// </summary>
+class FrenchSwissNumberToWordsConverter : FrenchNumberToWordsConverterBase
+{
+}

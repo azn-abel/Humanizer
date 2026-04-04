@@ -1,7 +1,13 @@
 ﻿namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Maltese word representation.
+/// </summary>
 class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
 {
+    /// <summary>
+    /// A map of ordinal words for numbers 0 to 20.
+    /// </summary>
     static readonly string[] OrdinalOverrideMap =
     [
         "0", "l-ewwel", "it-tieni", "it-tielet", "ir-raba'", "il-ħames", "is-sitt", "is-seba'", "it-tmien", "id-disa'",
@@ -9,21 +15,33 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         "it-tmintax", "id-dsatax", "l-għoxrin"
     ];
 
+    /// <summary>
+    /// A map of unit words in Maltese.
+    /// </summary>
     static readonly string[] UnitsMap =
     [
         "żero", "wieħed", "tnejn", "tlieta", "erbgħa", "ħamsa", "sitta", "sebgħa", "tmienja", "disgħa", "għaxra",
         "ħdax", "tnax", "tlettax", "erbatax", "ħmistax", "sittax", "sbatax", "tmintax", "dsatax"
     ];
 
+    /// <summary>
+    /// A map of tens words in Maltese.
+    /// </summary>
     static readonly string[] TensMap =
         ["zero", "għaxra", "għoxrin", "tletin", "erbgħin", "ħamsin", "sittin", "sebgħin", "tmenin", "disgħin"];
 
+    /// <summary>
+    /// A map of hundreds words in Maltese.
+    /// </summary>
     static readonly string[] HundredsMap =
     [
         string.Empty, string.Empty, string.Empty, "tlett", "erbgħa", "ħames", "sitt", "sebgħa", "tminn", "disgħa",
         "għaxar"
     ];
 
+    /// <summary>
+    /// A map of prefix words in Maltese.
+    /// </summary>
     static readonly string[] PrefixMap =
     [
         string.Empty, string.Empty, string.Empty, "tlett", "erbat", "ħamest", "sitt", "sebat", "tmint", "disat",
@@ -31,6 +49,13 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         "tmintax-il", "dsatax-il"
     ];
 
+    /// <summary>
+    /// Converts a number to its Maltese word representation.
+    /// </summary>
+    /// <param name="input">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <param name="addAnd">Indicates whether to add "and" in the output.</param>
+    /// <returns>The Maltese word representation of the number.</returns>
     public override string Convert(long input, GrammaticalGender gender, bool addAnd = true)
     {
         var negativeNumber = false;
@@ -61,6 +86,12 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"{billionsText} u {millionsText}" + (negativeNumber ? " inqas minn żero" : string.Empty);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal representation in Maltese.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese ordinal representation of the number.</returns>
     public override string ConvertToOrdinal(int number, GrammaticalGender gender)
     {
         if (number <= 20)
@@ -89,6 +120,14 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"il-{Convert(number, gender)}";
     }
 
+    /// <summary>
+    /// Gets the tens representation of a number in Maltese.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <param name="usePrefixMap">Indicates whether to use the prefix map.</param>
+    /// <param name="usePrefixMapForLowerDigits">Indicates whether to use the prefix map for lower digits.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese word representation of the tens.</returns>
     static string GetTens(long value, bool usePrefixMap, bool usePrefixMapForLowerDigits, GrammaticalGender gender)
     {
         if (value == 1 && gender == GrammaticalGender.Feminine)
@@ -126,6 +165,14 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"{UnitsMap[single]} u {TensMap[numberOfTens]}";
     }
 
+    /// <summary>
+    /// Gets the hundreds representation of a number in Maltese.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <param name="usePrefixMap">Indicates whether to use the prefix map.</param>
+    /// <param name="usePrefixMapForLowerValueDigits">Indicates whether to use the prefix map for lower value digits.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese word representation of the hundreds.</returns>
     static string GetHundreds(long value, bool usePrefixMap, bool usePrefixMapForLowerValueDigits, GrammaticalGender gender)
     {
         if (value < 100)
@@ -158,6 +205,12 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"{hundredsText} u {GetTens(tens, usePrefixMap, usePrefixMapForLowerValueDigits, gender)}";
     }
 
+    /// <summary>
+    /// Gets the thousands representation of a number in Maltese.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese word representation of the thousands.</returns>
     static string GetThousands(long value, GrammaticalGender gender)
     {
         if (value < 1000)
@@ -181,6 +234,12 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"{thousandsInText} u {hundredsInText}";
     }
 
+    /// <summary>
+    /// Gets the millions representation of a number in Maltese.
+    /// </summary>
+    /// <param name="value">The value to convert.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese word representation of the millions.</returns>
     static string GetMillions(long value, GrammaticalGender gender)
     {
         if (value < 1000000)
@@ -203,6 +262,17 @@ class MalteseNumberToWordsConvertor : GenderedNumberToWordsConverter
         return $"{millionsText} u {thousandsText}";
     }
 
+    /// <summary>
+    /// Gets the prefix text for a number in Maltese.
+    /// </summary>
+    /// <param name="thousands">The thousands value.</param>
+    /// <param name="tensInThousands">The tens in thousands value.</param>
+    /// <param name="singular">The singular form of the prefix.</param>
+    /// <param name="dual">The dual form of the prefix.</param>
+    /// <param name="plural">The plural form of the prefix.</param>
+    /// <param name="usePrefixMapForLowerValueDigits">Indicates whether to use the prefix map for lower value digits.</param>
+    /// <param name="gender">The grammatical gender for the conversion.</param>
+    /// <returns>The Maltese word representation of the prefix.</returns>
     static string GetPrefixText(long thousands, long tensInThousands, string singular, string dual, string plural, bool usePrefixMapForLowerValueDigits, GrammaticalGender gender)
     {
         if (thousands == 1)

@@ -1,31 +1,8 @@
-// Wrote by Alois de Gouvello https://github.com/aloisdg
-
-// The MIT License (MIT)
-
-// Copyright (c) 2015 Alois de Gouvello
-
-// Permission is hereby granted, free of charge, to any person obtaining a copy of
-// this software and associated documentation files (the "Software"), to deal in
-// the Software without restriction, including without limitation the rights to
-// use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-// the Software, and to permit persons to whom the Software is furnished to do so,
-// subject to the following conditions:
-
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
-
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-// FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-// COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-// IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-// CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 namespace Humanizer;
 
 /// <summary>
 /// Contains extension methods for changing a number to Metric representation (ToMetric)
-/// and from Metric representation back to the number (FromMetric)
+/// and from Metric representation back to the number (FromMetric).
 /// </summary>
 public static class MetricNumeralExtensions
 {
@@ -35,7 +12,7 @@ public static class MetricNumeralExtensions
     static readonly double SmallLimit = Math.Pow(10, -Limit);
 
     /// <summary>
-    /// Symbols is a list of every symbols for the Metric system.
+    /// Symbols is a list of every symbol for the Metric system.
     /// </summary>
     static readonly List<char>[] Symbols =
     [
@@ -47,7 +24,7 @@ public static class MetricNumeralExtensions
     /// UnitPrefixes link a Metric symbol (as key) to its prefix (as value).
     /// </summary>
     /// <remarks>
-    /// We dont support :
+    /// We don't support:
     /// {'h', "hecto"},
     /// {'da', "deca" }, // !string
     /// {'d', "deci" },
@@ -79,7 +56,6 @@ public static class MetricNumeralExtensions
         {
             'k', new("kilo", "thousand")
         },
-
         {
             'm', new("milli", "thousandth")
         },
@@ -113,7 +89,7 @@ public static class MetricNumeralExtensions
     /// We don't support input in the format {number}{name} nor {number} {name}.
     /// We only provide a solution for {number}{symbol} and {number} {symbol}.
     /// </remarks>
-    /// <param name="input">Metric representation to convert to a number</param>
+    /// <param name="input">Metric representation to convert to a number.</param>
     /// <example>
     /// <code>
     /// "1k".FromMetric() => 1000d
@@ -129,7 +105,7 @@ public static class MetricNumeralExtensions
     }
 
     /// <summary>
-    /// Converts a number into a valid and Human-readable Metric representation.
+    /// Converts a number into a valid and human-readable Metric representation.
     /// </summary>
     /// <remarks>
     /// Inspired by a snippet from Thom Smith.
@@ -137,7 +113,7 @@ public static class MetricNumeralExtensions
     /// </remarks>
     /// <param name="input">Number to convert to a Metric representation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
     /// <example>
     /// <code>
     /// 1000.ToMetric() => "1k"
@@ -145,12 +121,12 @@ public static class MetricNumeralExtensions
     /// 1E-1.ToMetric() => "100m"
     /// </code>
     /// </example>
-    /// <returns>A valid Metric representation</returns>
+    /// <returns>A valid Metric representation.</returns>
     public static string ToMetric(this int input, MetricNumeralFormats? formats = null, int? decimals = null) =>
         ((double)input).ToMetric(formats, decimals);
 
     /// <summary>
-    /// Converts a number into a valid and Human-readable Metric representation.
+    /// Converts a number into a valid and human-readable Metric representation.
     /// </summary>
     /// <remarks>
     /// Inspired by a snippet from Thom Smith.
@@ -158,7 +134,7 @@ public static class MetricNumeralExtensions
     /// </remarks>
     /// <param name="input">Number to convert to a Metric representation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
     /// <example>
     /// <code>
     /// 1000.ToMetric() => "1k"
@@ -166,7 +142,7 @@ public static class MetricNumeralExtensions
     /// 1E-1.ToMetric() => "100m"
     /// </code>
     /// </example>
-    /// <returns>A valid Metric representation</returns>
+    /// <returns>A valid Metric representation.</returns>
     public static string ToMetric(this long input, MetricNumeralFormats? formats = null, int? decimals = null)
     {
         if (input.Equals(0) && (!decimals.HasValue || (decimals == 0)))
@@ -178,7 +154,7 @@ public static class MetricNumeralExtensions
     }
 
     /// <summary>
-    /// Converts a number into a valid and Human-readable Metric representation.
+    /// Converts a number into a valid and human-readable Metric representation.
     /// </summary>
     /// <remarks>
     /// Inspired by a snippet from Thom Smith.
@@ -186,7 +162,7 @@ public static class MetricNumeralExtensions
     /// </remarks>
     /// <param name="input">Number to convert to a Metric representation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
     /// <example>
     /// <code>
     /// 1000d.ToMetric() => "1k"
@@ -194,7 +170,7 @@ public static class MetricNumeralExtensions
     /// 1E-1.ToMetric() => "100m"
     /// </code>
     /// </example>
-    /// <returns>A valid Metric representation</returns>
+    /// <returns>A valid Metric representation.</returns>
     public static string ToMetric(this double input, MetricNumeralFormats? formats = null, int? decimals = null)
     {
         if (input.Equals(0))
@@ -211,10 +187,10 @@ public static class MetricNumeralExtensions
     }
 
     /// <summary>
-    /// Clean or handle any wrong input
+    /// Clean or handle any wrong input.
     /// </summary>
-    /// <param name="input">Metric representation to clean</param>
-    /// <returns>A cleaned representation</returns>
+    /// <param name="input">Metric representation to clean.</param>
+    /// <returns>A cleaned representation.</returns>
     static string CleanRepresentation(string input)
     {
         ArgumentNullException.ThrowIfNull(input);
@@ -230,22 +206,22 @@ public static class MetricNumeralExtensions
     }
 
     /// <summary>
-    /// Build a number from a metric representation or from a number
+    /// Build a number from a metric representation or from a number.
     /// </summary>
-    /// <param name="input">A Metric representation to parse to a number</param>
-    /// <param name="last">The last character of input</param>
-    /// <returns>A number build from a Metric representation</returns>
+    /// <param name="input">A Metric representation to parse to a number.</param>
+    /// <param name="last">The last character of input.</param>
+    /// <returns>A number built from a Metric representation.</returns>
     static double BuildNumber(string input, char last) =>
         char.IsLetter(last)
             ? BuildMetricNumber(input, last)
             : double.Parse(input);
 
     /// <summary>
-    /// Build a number from a metric representation
+    /// Build a number from a metric representation.
     /// </summary>
-    /// <param name="input">A Metric representation to parse to a number</param>
-    /// <param name="last">The last character of input</param>
-    /// <returns>A number build from a Metric representation</returns>
+    /// <param name="input">A Metric representation to parse to a number.</param>
+    /// <param name="last">The last character of input.</param>
+    /// <returns>A number built from a Metric representation.</returns>
     static double BuildMetricNumber(string input, char last)
     {
         var number = double.Parse(input[..^1]);
@@ -266,8 +242,8 @@ public static class MetricNumeralExtensions
     /// <summary>
     /// Replace every symbol's name by its symbol representation.
     /// </summary>
-    /// <param name="input">Metric representation with a name or a symbol</param>
-    /// <returns>A metric representation with a symbol</returns>
+    /// <param name="input">Metric representation with a name or a symbol.</param>
+    /// <returns>A metric representation with a symbol.</returns>
     static string ReplaceNameBySymbol(string input) =>
         UnitPrefixes.Aggregate(input, (current, unitPrefix) =>
             current.Replace(unitPrefix.Value.Name, unitPrefix.Key.ToString()));
@@ -277,8 +253,8 @@ public static class MetricNumeralExtensions
     /// </summary>
     /// <param name="input">Number to convert to a Metric representation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
-    /// <returns>A number in a Metric representation</returns>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
+    /// <returns>A number in a Metric representation.</returns>
     static string BuildRepresentation(long input, MetricNumeralFormats? formats, int? decimals)
     {
         var number = Math.Abs(input / 10);
@@ -308,10 +284,10 @@ public static class MetricNumeralExtensions
     /// Build a Metric representation of the number.
     /// </summary>
     /// <param name="input">Number to convert to a Metric representation.</param>
-    /// <param name="scale">Number of times number should be divided by 1000.</param>
+    /// <param name="scale">Number of times the number should be divided by 1000.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
-    /// <returns>A number in a Metric representation</returns>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
+    /// <returns>A number in a Metric representation.</returns>
     static string BuildMetricRepresentation(long input, int scale, MetricNumeralFormats? formats, int? decimals)
     {
         // Convert back to actual exponent (number of 10s places)
@@ -380,8 +356,8 @@ public static class MetricNumeralExtensions
     /// </summary>
     /// <param name="input">Number to convert to a Metric representation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
-    /// <returns>A number in a Metric representation</returns>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
+    /// <returns>A number in a Metric representation.</returns>
     static string BuildRepresentation(double input, MetricNumeralFormats? formats, int? decimals)
     {
         var exponent = (int)Math.Floor(Math.Log10(Math.Abs(input)) / 3);
@@ -404,10 +380,10 @@ public static class MetricNumeralExtensions
     /// Build a Metric representation of the number.
     /// </summary>
     /// <param name="input">Number to convert to a Metric representation.</param>
-    /// <param name="exponent">Exponent of the number in a scientific notation</param>
+    /// <param name="exponent">Exponent of the number in scientific notation.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <param name="decimals">If not null it is the numbers of decimals to round the number to</param>
-    /// <returns>A number in a Metric representation</returns>
+    /// <param name="decimals">If not null, it is the number of decimals to round the number to.</param>
+    /// <returns>A number in a Metric representation.</returns>
     static string BuildMetricRepresentation(double input, int exponent, MetricNumeralFormats? formats, int? decimals)
     {
         var number = input * Math.Pow(1000, -exponent);
@@ -430,11 +406,11 @@ public static class MetricNumeralExtensions
     }
 
     /// <summary>
-    /// Get the unit from a symbol of from the symbol's name.
+    /// Get the unit from a symbol or from the symbol's name.
     /// </summary>
-    /// <param name="symbol">The symbol linked to the unit</param>
+    /// <param name="symbol">The symbol linked to the unit.</param>
     /// <param name="formats">A bitwise combination of <see cref="MetricNumeralFormats"/> enumeration values that format the metric representation.</param>
-    /// <returns>A symbol, a symbol's name, a symbol's short scale word or a symbol's long scale word</returns>
+    /// <returns>A symbol, a symbol's name, a symbol's short scale word, or a symbol's long scale word.</returns>
     static string GetUnitText(char symbol, MetricNumeralFormats? formats)
     {
         if (formats.HasValue)
@@ -463,7 +439,7 @@ public static class MetricNumeralExtensions
     /// Check if a Metric representation is out of the valid range.
     /// </summary>
     /// <param name="input">A Metric representation that may be out of the valid range.</param>
-    /// <returns>True if input is out of the valid range.</returns>
+    /// <returns>True if input is out of the valid range; otherwise, false.</returns>
     static bool IsOutOfRange(this double input)
     {
         bool outside(double min, double max) => !(max > input && input > min);
@@ -478,10 +454,10 @@ public static class MetricNumeralExtensions
     /// where {0} is a number and {1} is an allowed symbol.
     /// </summary>
     /// <remarks>
-    /// ToDo: Performance: Use (string input, out number) to escape the double use of Parse()
+    /// ToDo: Performance: Use (string input, out number) to escape the double use of Parse().
     /// </remarks>
-    /// <param name="input">>A string that may contain an invalid Metric representation.</param>
-    /// <returns>True if input is not a valid Metric representation.</returns>
+    /// <param name="input">A string that may contain an invalid Metric representation.</param>
+    /// <returns>True if input is not a valid Metric representation; otherwise, false.</returns>
     static bool IsInvalidMetricNumeral(this string input)
     {
         var index = input.Length - 1;
@@ -490,10 +466,37 @@ public static class MetricNumeralExtensions
         return !double.TryParse(isSymbol ? input[..index] : input, out _);
     }
 
-    struct UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)
+    /// <summary>
+    /// Represents a unit prefix in the Metric system.
+    /// </summary>
+    struct UnitPrefix
     {
-        public string Name { get; } = name;
-        public string ShortScaleWord { get; } = shortScaleWord;
-        public readonly string LongScaleWord => longScaleWord ?? ShortScaleWord;
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UnitPrefix"/> struct.
+        /// </summary>
+        /// <param name="name">The name of the unit prefix.</param>
+        /// <param name="shortScaleWord">The short scale word for the unit prefix.</param>
+        /// <param name="longScaleWord">The long scale word for the unit prefix (optional).</param>
+        public UnitPrefix(string name, string shortScaleWord, string? longScaleWord = null)
+        {
+            Name = name;
+            ShortScaleWord = shortScaleWord;
+            LongScaleWord = longScaleWord ?? ShortScaleWord;
+        }
+
+        /// <summary>
+        /// Gets the name of the unit prefix.
+        /// </summary>
+        public string Name { get; }
+
+        /// <summary>
+        /// Gets the short scale word for the unit prefix.
+        /// </summary>
+        public string ShortScaleWord { get; }
+
+        /// <summary>
+        /// Gets the long scale word for the unit prefix.
+        /// </summary>
+        public string LongScaleWord { get; }
     }
 }

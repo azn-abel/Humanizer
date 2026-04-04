@@ -2,13 +2,28 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Humanizer;
 
+/// <summary>
+/// A static class that caches information about an enum type.
+/// </summary>
+/// <typeparam name="T">The enum type that is being cached. Must be a struct and an enum.</typeparam>
 static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] T>
     where T : struct, Enum
 {
+    /// <summary>
+    /// The type of the enum being cached.
+    /// </summary>
     [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)]
     static readonly Type TypeOfT = typeof(T);
+
+    /// <summary>
+    /// A tuple containing cached information about the enum, including the zero value, humanized names, dehumanized names, values, and whether it is a bit field enum.
+    /// </summary>
     static readonly (T Zero, FrozenDictionary<T, string> Humanized, FrozenDictionary<string, T> Dehumanized, FrozenSet<T> Values, bool IsBitFieldEnum) Info = CreateInfo();
 
+    /// <summary>
+    /// Creates the cached information for the enum type.
+    /// </summary>
+    /// <returns>A tuple containing the zero value, humanized names, dehumanized names, values, and whether it is a bit field enum.</returns>
     private static (T Zero, FrozenDictionary<T, string> Humanized, FrozenDictionary<string, T> Dehumanized, FrozenSet<T> Values, bool IsBitFieldEnum) CreateInfo()
     {
         var valuesArray = Enum.GetValues<T>();
@@ -32,12 +47,25 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
             isBitFieldEnum);
     }
 
+    /// <summary>
+    /// Gets the cached information about the enum.
+    /// </summary>
+    /// <returns>A tuple containing the zero value, humanized names, and values of the enum.</returns>
     public static (T Zero, FrozenDictionary<T, string> Humanized, FrozenSet<T> Values) GetInfo() =>
         (Info.Zero, Info.Humanized, Info.Values);
 
+    /// <summary>
+    /// Gets the dehumanized names of the enum.
+    /// </summary>
+    /// <returns>A frozen dictionary mapping humanized names to enum values.</returns>
     public static FrozenDictionary<string, T> GetDehumanized() =>
         Info.Dehumanized;
 
+    /// <summary>
+    /// Determines whether the specified enum value should be treated as a flags value.
+    /// </summary>
+    /// <param name="input">The enum value to check.</param>
+    /// <returns><c>true</c> if the value should be treated as a flags value; otherwise, <c>false</c>.</returns>
     public static bool TreatAsFlags(T input)
     {
         if (!Info.IsBitFieldEnum)
@@ -48,6 +76,11 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         return !Enum.IsDefined(TypeOfT, input);
     }
 
+    /// <summary>
+    /// Gets the description for the specified enum value.
+    /// </summary>
+    /// <param name="input">The enum value for which to get the description.</param>
+    /// <returns>The description of the enum value, or the humanized name if no description is found.</returns>
     static string GetDescription(T input)
     {
 #if NET5_0_OR_GREATER
@@ -65,6 +98,12 @@ static class EnumCache<[DynamicallyAccessedMembers(DynamicallyAccessedMemberType
         return caseName.Humanize();
     }
 
+    /// <summary>
+    /// Tries to get the description from the specified member.
+    /// </summary>
+    /// <param name="member">The member from which to get the description.</param>
+    /// <param name="description">When this method returns, contains the description if found; otherwise, <c>null</c>.</param>
+    /// <returns><c>true</c> if the description was found; otherwise, <c>false</c>.</returns>
     [UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "Reflection over attribute properties is intentional and documented.")]
     static bool TryGetDescription(MemberInfo member, [NotNullWhen(true)] out string? description)
     {

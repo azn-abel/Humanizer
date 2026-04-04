@@ -113,5 +113,4 @@ public static class WordsToNumberExtension
     /// </example>
     public static bool TryToNumber(this string words, out int parsedNumber, CultureInfo culture, out string? unrecognizedWord)
         => Configurator.GetWordsToNumberConverter(culture).TryConvert(words, out parsedNumber, out unrecognizedWord);
-
 }

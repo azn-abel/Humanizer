@@ -17,7 +17,7 @@ public enum WordForm
 
     /// <summary>
     /// Indicates the Eifeler Rule form of a word.
-    /// https://lb.wikipedia.org/wiki/Eifeler_Reegel
+    /// For more information, see <a href="https://lb.wikipedia.org/wiki/Eifeler_Reegel">Eifeler Reegel</a>.
     /// </summary>
     Eifeler,
 }

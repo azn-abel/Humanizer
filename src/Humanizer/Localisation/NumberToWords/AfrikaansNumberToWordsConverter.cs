@@ -1,11 +1,24 @@
 namespace Humanizer;
 
+/// <summary>
+/// Converts numbers to their Afrikaans word representation.
+/// </summary>
 class AfrikaansNumberToWordsConverter :
     GenderlessNumberToWordsConverter
 {
+    /// <summary>
+    /// A mapping of unit numbers to their Afrikaans word equivalents.
+    /// </summary>
     static readonly string[] UnitsMap = ["nul", "een", "twee", "drie", "vier", "vyf", "ses", "sewe", "agt", "nege", "tien", "elf", "twaalf", "dertien", "veertien", "vyftien", "sestien", "sewentien", "agtien", "negentien"];
+
+    /// <summary>
+    /// A mapping of tens numbers to their Afrikaans word equivalents.
+    /// </summary>
     static readonly string[] TensMap = ["nul", "tien", "twintig", "dertig", "veertig", "vyftig", "sestig", "sewentig", "tagtig", "negentig"];
 
+    /// <summary>
+    /// A dictionary of exceptions for ordinal number conversions.
+    /// </summary>
     static readonly FrozenDictionary<int, string> OrdinalExceptions = new Dictionary<int, string>
     {
         {
@@ -40,6 +53,12 @@ class AfrikaansNumberToWordsConverter :
         }
     }.ToFrozenDictionary();
 
+    /// <summary>
+    /// Converts a number to its word representation in Afrikaans.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Afrikaans word representation of the number.</returns>
+    /// <exception cref="NotImplementedException">Thrown when the number is outside the range of int.</exception>
     public override string Convert(long number)
     {
         if (number is > int.MaxValue or < int.MinValue)
@@ -50,9 +69,20 @@ class AfrikaansNumberToWordsConverter :
         return Convert((int)number, false);
     }
 
+    /// <summary>
+    /// Converts a number to its ordinal word representation in Afrikaans.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <returns>The Afrikaans ordinal word representation of the number.</returns>
     public override string ConvertToOrdinal(int number) =>
         Convert(number, true);
 
+    /// <summary>
+    /// Converts a number to its word representation in Afrikaans, with an option for ordinal.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The Afrikaans word representation of the number.</returns>
     string Convert(int number, bool isOrdinal)
     {
         if (number == 0)
@@ -93,9 +123,6 @@ class AfrikaansNumberToWordsConverter :
 
         if (number > 0)
         {
-            //if (parts.Count != 0)
-            //    parts.Add("en");
-
             if (number < 20)
             {
                 if (parts.Count > 0)
@@ -140,6 +167,12 @@ class AfrikaansNumberToWordsConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Gets the unit value in words for a given number.
+    /// </summary>
+    /// <param name="number">The number to convert.</param>
+    /// <param name="isOrdinal">Indicates whether to convert to ordinal form.</param>
+    /// <returns>The Afrikaans word representation of the unit value.</returns>
     static string GetUnitValue(int number, bool isOrdinal)
     {
         if (isOrdinal)
@@ -160,6 +193,11 @@ class AfrikaansNumberToWordsConverter :
         return UnitsMap[number];
     }
 
+    /// <summary>
+    /// Removes the prefix "one" from the word representation if applicable.
+    /// </summary>
+    /// <param name="toWords">The word representation to modify.</param>
+    /// <returns>The modified word representation.</returns>
     static string RemoveOnePrefix(string toWords)
     {
         // one hundred => hundredth
@@ -172,6 +210,12 @@ class AfrikaansNumberToWordsConverter :
         return toWords;
     }
 
+    /// <summary>
+    /// Checks if a number has an exception in the ordinal conversion and retrieves the corresponding word.
+    /// </summary>
+    /// <param name="number">The number to check.</param>
+    /// <param name="words">The word representation if an exception exists.</param>
+    /// <returns>True if an exception exists; otherwise, false.</returns>
     static bool ExceptionNumbersToWords(int number, [NotNullWhen(true)] out string? words) =>
         OrdinalExceptions.TryGetValue(number, out words);
 }

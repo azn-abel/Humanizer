@@ -1,7 +1,13 @@
 namespace Humanizer;
 
+/// <summary>
+/// A registry for formatting localizations, inheriting from the LocaliserRegistry for IFormatter.
+/// </summary>
 class FormatterRegistry : LocaliserRegistry<IFormatter>
 {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FormatterRegistry"/> class.
+    /// </summary>
     public FormatterRegistry()
         : base(c => new DefaultFormatter(c))
     {
@@ -58,9 +64,17 @@ class FormatterRegistry : LocaliserRegistry<IFormatter>
         Register("ca", c => new CatalanFormatter(c));
     }
 
+    /// <summary>
+    /// Registers a default formatter for the specified locale code.
+    /// </summary>
+    /// <param name="localeCode">The locale code for which to register the default formatter.</param>
     void RegisterDefaultFormatter(string localeCode) =>
         Register(localeCode, c => new DefaultFormatter(c));
 
+    /// <summary>
+    /// Registers a Czech, Slovak, or Polish formatter for the specified locale code.
+    /// </summary>
+    /// <param name="localeCode">The locale code for which to register the Czech, Slovak, or Polish formatter.</param>
     void RegisterCzechSlovakPolishFormatter(string localeCode) =>
         Register(localeCode, c => new CzechSlovakPolishFormatter(c));
 }

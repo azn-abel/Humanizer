@@ -18,7 +18,7 @@ public enum ShowQuantityAs
     Numeric,
 
     /// <summary>
-    /// Incidates that the quantity will be included in the output, formatted as
+    /// Indicates that the quantity will be included in the output, formatted as
     /// words (e.g. 123 => "one hundred and twenty three").
     /// </summary>
     Words
@@ -30,11 +30,12 @@ public enum ShowQuantityAs
 public static class ToQuantityExtensions
 {
     /// <summary>
-    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word
+    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word.
     /// </summary>
-    /// <param name="input">The word to be prefixed</param>
-    /// <param name="quantity">The quantity of the word</param>
-    /// <param name="showQuantityAs">How to show the quantity. Numeric by default</param>
+    /// <param name="input">The word to be prefixed.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <param name="showQuantityAs">How to show the quantity. Numeric by default.</param>
+    /// <returns>A formatted string representing the quantity and the word.</returns>
     /// <example>
     /// "request".ToQuantity(0) => "0 requests"
     /// "request".ToQuantity(1) => "1 request"
@@ -46,12 +47,13 @@ public static class ToQuantityExtensions
         input.ToQuantity(quantity, showQuantityAs, format: null, formatProvider: null);
 
     /// <summary>
-    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word
+    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word.
     /// </summary>
-    /// <param name="input">The word to be prefixed</param>
-    /// <param name="quantity">The quantity of the word</param>
+    /// <param name="input">The word to be prefixed.</param>
+    /// <param name="quantity">The quantity of the word.</param>
     /// <param name="format">A standard or custom numeric format string.</param>
     /// <param name="formatProvider">An object that supplies culture-specific formatting information.</param>
+    /// <returns>A formatted string representing the quantity and the word.</returns>
     /// <example>
     /// "request".ToQuantity(0) => "0 requests"
     /// "request".ToQuantity(10000, format: "N0") => "10,000 requests"
@@ -60,35 +62,14 @@ public static class ToQuantityExtensions
     public static string ToQuantity(this string input, long quantity, string? format, IFormatProvider? formatProvider = null) =>
         input.ToQuantity(quantity, showQuantityAs: ShowQuantityAs.Numeric, format: format, formatProvider: formatProvider);
 
-    static string ToQuantity(this string input, long quantity, ShowQuantityAs showQuantityAs = ShowQuantityAs.Numeric, string? format = null, IFormatProvider? formatProvider = null)
-    {
-        var transformedInput = quantity is 1 or -1
-            ? input.Singularize(inputIsKnownToBePlural: false)
-            : input.Pluralize(inputIsKnownToBeSingular: false);
-
-        if (showQuantityAs == ShowQuantityAs.None)
-        {
-            return transformedInput;
-        }
-
-        if (showQuantityAs == ShowQuantityAs.Numeric)
-        {
-            var quantityStr = quantity.ToString(format, formatProvider);
-            return formatProvider != null
-                ? string.Format(formatProvider, "{0} {1}", quantityStr, transformedInput)
-                : ConcatWithSpace(quantityStr, transformedInput);
-        }
-
-        return ConcatWithSpace(quantity.ToWords(), transformedInput);
-    }
-
     /// <summary>
-    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word
+    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word.
     /// </summary>
-    /// <param name="input">The word to be prefixed</param>
-    /// <param name="quantity">The quantity of the word</param>
+    /// <param name="input">The word to be prefixed.</param>
+    /// <param name="quantity">The quantity of the word.</param>
     /// <param name="format">A standard or custom numeric format string.</param>
     /// <param name="formatProvider">An object that supplies culture-specific formatting information.</param>
+    /// <returns>A formatted string representing the quantity and the word.</returns>
     /// <example>
     /// "request".ToQuantity(0.2) => "0.2 requests"
     /// "request".ToQuantity(10.6, format: "N0") => "10.6 requests"
@@ -110,16 +91,23 @@ public static class ToQuantityExtensions
     }
 
     /// <summary>
-    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word
+    /// Prefixes the provided word with the number and accordingly pluralizes or singularizes the word.
     /// </summary>
-    /// <param name="input">The word to be prefixed</param>
-    /// <param name="quantity">The quantity of the word</param>
+    /// <param name="input">The word to be prefixed.</param>
+    /// <param name="quantity">The quantity of the word.</param>
+    /// <returns>A formatted string representing the quantity and the word.</returns>
     /// <example>
     /// "request".ToQuantity(0.2) => "0.2 requests"
     /// </example>
     public static string ToQuantity(this string input, double quantity) =>
         ToQuantity(input, quantity, null, null);
 
+    /// <summary>
+    /// Concatenates two strings with a space in between.
+    /// </summary>
+    /// <param name="left">The first string to concatenate.</param>
+    /// <param name="right">The second string to concatenate.</param>
+    /// <returns>A concatenated string with a space between the two input strings.</returns>
     static string ConcatWithSpace(string left, string right)
     {
 #if NET6_0_OR_GREATER
